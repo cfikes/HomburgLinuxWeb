@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Homburg Support Tool</title>
+  <defs>
+    <linearGradient id="bezel" x2="0" y2="1">
+      <stop stop-color="#b63760"/>
+      <stop offset="1" stop-color="#821d41"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#f9f06b" />
+      <stop offset="1" stop-color="#e5a50a" />
+    </linearGradient>
+  </defs>
+  <rect x="46" y="82" width="25" height="23" rx="3" fill="#9a9996" />
+  <rect x="30" y="102" width="57" height="8" rx="4" fill="#77767b" />
+  <rect x="14" y="22" width="94" height="70" rx="11" fill="#52132a" />
+  <rect x="14" y="18" width="94" height="70" rx="11" fill="url(#bezel)" />
+  <rect x="21" y="25" width="80" height="54" rx="5" fill="#fff6df" />
+  <!-- Homburg Linux shared mark on the workstation screen. -->
+  <g transform="translate(25 23) scale(.225)">
+    <g fill="#2e3436">
+    <path d="M48 120 58 66Q64 38 93 43C121 48 135 48 163 43Q192 38 198 66L208 120Q128 145 48 120Z"/>
+    <path fill="#95234a" d="M46 129Q128 154 210 129L216 161Q128 194 40 161Z"/>
+    <path d="M11 141C53 203 203 203 245 141Q252 132 251 147C246 191 193 214 128 214S10 191 5 147Q4 132 11 141Z"/>
+    <g fill="#fff6df" transform="translate(162 141) rotate(-9) scale(1.16)">
+  <path d="M2 18 10 4a2.3 2.3 0 0 1 4 0l8 14a1.6 1.6 0 0 1-1.4 2.4h-2.4L12 9.2 5.8 20.4H3.4A1.6 1.6 0 0 1 2 18Z"/>
+  <rect x="9.25" y="15" width="5.5" height="5.5" rx="1.6"/>
+    </g></g>
+  </g>
+  <path d="M108 52l-9 9 6 6 9-9c4 13-4 24-17 23l-29 29c-4 4-10 4-14 0s-4-10 0-14l29-29c-1-13 11-21 25-15z" fill="#b5830a" />
+  <path d="M108 48l-9 9 6 6 9-9c4 13-4 24-17 23l-29 29c-4 4-10 4-14 0s-4-10 0-14l29-29c-1-13 11-21 25-15z" fill="url(#gold)" />
+  <circle cx="62" cy="99" r="3.5" fill="#9c6e03" />
+</svg>

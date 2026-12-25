@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homburg Fleet · Linux device management</title>
+<meta name="description" content="Tour Homburg Fleet. Group Linux machines, assign ASh desktop profiles, schedule updates and publish a Self Service catalog.">
+<link rel="icon" href="assets/fleet/icon.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="overview">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 13h18"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="index.html"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
+<nav id="nav" aria-label="Main">
+<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a>
+</nav>
+<a class="btn" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main class="detail fleet-page">
+<section class="hero"><div class="wrap split">
+<div class="copy">
+<div class="product-name"><img src="assets/fleet/icon.svg" alt="">Linux device management</div>
+<h1>Homburg <span>Fleet</span></h1>
+<p>Which laptops missed an update? Is the classroom ready for Monday? Check in on your Linux machines, manage their desktops and see who needs help from one web console.</p>
+<a class="btn more" href="#inventory">Tour the console <svg><use href="#arrow"/></svg></a>
+</div>
+<figure><a class="zoom" href="assets/fleet/dashboard.jpg"><img fetchpriority="high" src="assets/fleet/dashboard.jpg" alt="Fleet demo dashboard showing check-ins, configuration status and alerts for 128 machines"></a><figcaption>Demo dashboard · 128 machines</figcaption></figure>
+</div></section>
+<div class="tour"><a href="#inventory">Inventory</a><a href="#profiles">ASh profiles</a><a href="#software">Software &amp; updates</a><a href="#self-service">Self Service</a></div>
+<section class="wrap" id="inventory">
+<h2>Find the machine that needs attention</h2>
+<p class="intro">Install a Fleet Client package from your console and approve enrollment. Each client reports its inventory so you can look up a computer by its asset tag, hostname or assigned user.</p>
+<div class="showcase workflow">
+<div role="group" aria-label="Machine inventory">
+<button aria-pressed="true"><span>1</span>Machines</button>
+<button aria-pressed="false"><span>2</span>Device details</button>
+<button aria-pressed="false"><span>3</span>Smart Groups</button>
+</div>
+<div aria-live="polite">
+<figure><a class="zoom" href="assets/fleet/machines.jpg"><img loading="lazy" src="assets/fleet/machines.jpg" alt="Three enrolled machines in the Fleet console"></a><figcaption><strong>Three enrolled machines in the Fleet console</strong>Filter the list by group or search for a device. Check when it last reported before acting on its inventory.</figcaption></figure>
+<figure><a class="zoom" href="assets/fleet/machine.jpg"><img loading="lazy" src="assets/fleet/machine.jpg" alt="Hardware and system details for classroom-01"></a><figcaption><strong>Hardware and system details for classroom-01</strong>Open a machine to check its storage, operating system and network information. Follow the tabs to its applications, profiles and activity.</figcaption></figure>
+<figure><a class="zoom" href="assets/fleet/smartrules.jpg"><img loading="lazy" src="assets/fleet/smartrules.jpg" alt="A Smart Group with an inventory rule"></a><figcaption><strong>A Smart Group with an inventory rule</strong>Use a rule to collect machines with a shared characteristic. Preview the matching computers before you save the group.</figcaption></figure>
+</div></div>
+</section>
+<section class="band" id="profiles"><div class="wrap">
+<h2>Set up a classroom with one profile</h2>
+<p class="intro">Give students a familiar <a href="ash.html">ASh desktop</a> with the same launcher, shelf and widgets. Start in Fleet or import a profile from the <a href="support.html">Homburg Support Tool</a>.</p>
+<div class="showcase workflow">
+<div role="group" aria-label="ASh desktop profiles">
+<button aria-pressed="true"><span>1</span>Edit settings</button>
+<button aria-pressed="false"><span>2</span>Assign a group</button>
+<button aria-pressed="false"><span>3</span>Check results</button>
+</div>
+<div aria-live="polite">
+<figure><a class="zoom" href="assets/fleet/profile-editor.jpg"><img loading="lazy" src="assets/fleet/profile-editor.jpg" alt="Learning lab profile in the demo editor"></a><figcaption><strong>Learning lab profile in the demo editor</strong>Set a default shelf position and let students change it. Enforce a required setting or leave it unmanaged to preserve existing preferences.</figcaption></figure>
+<figure><a class="zoom" href="assets/fleet/group-profiles.jpg"><img loading="lazy" src="assets/fleet/group-profiles.jpg" alt="Profile assignments for the Classrooms group"></a><figcaption><strong>Profile assignments for the Classrooms group</strong>Try the profile on a pilot group first. Clients need permission to apply signed ASh profiles.</figcaption></figure>
+<figure><a class="zoom" href="assets/fleet/compliance.jpg"><img loading="lazy" src="assets/fleet/compliance.jpg" alt="Compliance results by machine and profile"></a><figcaption><strong>Compliance results by machine and profile</strong>Review each reported result before expanding the rollout. A pending machine may still need to check in.</figcaption></figure>
+</div></div>
+</div></section>
+<section class="wrap" id="software">
+<h2>Plan updates around working hours</h2>
+<p class="intro">Find out which machines run an older release of an app, then choose when to install updates for the group.</p>
+<div class="showcase workflow">
+<div role="group" aria-label="Software and patch management">
+<button aria-pressed="true"><span>1</span>App inventory</button>
+<button aria-pressed="false"><span>2</span>Review updates</button>
+<button aria-pressed="false"><span>3</span>Schedule</button>
+</div>
+<div aria-live="polite">
+<figure><a class="zoom" href="assets/fleet/software-home.jpg"><img loading="lazy" src="assets/fleet/software-home.jpg" alt="Software inventory by application and version"></a><figcaption><strong>Software inventory by application and version</strong>Select an application to find every machine reporting it. Select a version to narrow the list to a single release.</figcaption></figure>
+<figure><a class="zoom" href="assets/fleet/patch-updates.jpg"><img loading="lazy" src="assets/fleet/patch-updates.jpg" alt="Available RPM updates across enrolled machines"></a><figcaption><strong>Available RPM updates across enrolled machines</strong>Review packages and affected machines before scheduling work. Check the last inventory report if a laptop has been offline.</figcaption></figure>
+<figure><a class="zoom" href="assets/fleet/patch-window.jpg"><img loading="lazy" src="assets/fleet/patch-window.jpg" alt="Scheduling RPM updates for a group"></a><figcaption><strong>Scheduling RPM updates for a group</strong>Choose a group and an update window. Schedule scans and installations separately so you can review results between them.</figcaption></figure>
+</div></div>
+</section>
+<section class="band" id="self-service"><div class="wrap">
+<h2>Homburg Self Service</h2>
+<p class="intro">Publish a catalog for each group. People can install approved apps, request a printer or ask for help right from their desktop.</p>
+<div class="showcase workflow">
+<div role="group" aria-label="Self Service desktop and console">
+<button aria-pressed="true"><span>1</span>Catalog</button>
+<button aria-pressed="false"><span>2</span>Approvals</button>
+<button aria-pressed="false"><span>3</span>My requests</button>
+<button aria-pressed="false"><span>4</span>Announcements</button>
+</div>
+<div aria-live="polite">
+<figure><a class="zoom" href="assets/fleet/store-catalog.jpg"><img loading="lazy" src="assets/fleet/store-catalog.jpg" alt="The Northview Schools desktop catalog"></a><figcaption><strong>The Northview Schools desktop catalog</strong>Offer RPMs, Flatpaks, printers and support alongside each other. Choose which apps people can install immediately and which need approval.</figcaption></figure>
+<figure><a class="zoom" href="assets/fleet/request-review.jpg"><img loading="lazy" src="assets/fleet/request-review.jpg" alt="An administrator reviewing a request in Fleet"></a><figcaption><strong>An administrator reviewing a request in Fleet</strong>Open a request in the console to see what the user needs and approve or decline it.</figcaption></figure>
+<figure><a class="zoom" href="assets/fleet/store-requests.jpg"><img loading="lazy" src="assets/fleet/store-requests.jpg" alt="Request history on a school computer"></a><figcaption><strong>Request history on a school computer</strong>Users can follow their own requests on this computer, including pending installations and replies from support.</figcaption></figure>
+<figure><a class="zoom" href="assets/fleet/store-announcement-message.jpg"><img loading="lazy" src="assets/fleet/store-announcement-message.jpg" alt="A winter maintenance notice in Self Service"></a><figcaption><strong>A winter maintenance notice in Self Service</strong>Send a maintenance notice to the affected group. Each person has their own inbox and unread count.</figcaption></figure>
+</div></div>
+</div></section>
+<section class="wrap" data-packages="fleet" hidden><h2>Downloads</h2></section>
+</main>
+<footer>
+<div class="wrap credit" id="credits">
+<h3>Standing on the shoulders of open source</h3>
+<p>The <a href="https://rockylinux.org/">Rocky Linux community</a> and the <a href="https://fedoraproject.org/">Fedora Project</a> build, test and maintain the distributions behind Enterprise and Pulse. Their contributors deserve the credit for that work. We also thank the <a href="https://www.gnome.org/">GNOME community</a> for the desktop that makes ASh possible.</p>
+<p>Homburg makes independent community spins. We package the ASh experience, select the apps and prepare offline installation media. We develop Homburg Support Tool separately.</p>
+<small>Neither edition is an official release of, sponsored by or endorsed by either upstream project. Homburg does not own either name. <a href="https://docs.rockylinux.org/teams/web_design/branding/">Rocky Linux™</a> is a trademark of the Rocky Enterprise Software Foundation. <a href="https://fedoraproject.org/wiki/Legal/Licenses/LicenseAgreement20">Fedora</a> is a trademark of Red Hat, Inc.</small>
+</div><div class="wrap bar"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"><a href="#overview">Back to top ↑</a></div></footer>
+<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close screenshot">×</button></form><div class="viewer"><img alt=""></div><div><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div></dialog>
+</body></html>

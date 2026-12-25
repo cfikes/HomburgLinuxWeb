@@ -1,0 +1,67 @@
+{
+  "enabled": false,
+  "enterprise": {
+    "iso": {
+      "enabled": false,
+      "url": "downloads/Homburg-enterprise-offline-r7-x86_64.iso"
+    },
+    "sha256": {
+      "enabled": false,
+      "url": "downloads/Homburg-enterprise-offline-r7-x86_64.iso.sha256"
+    }
+  },
+  "pulse": {
+    "iso": {
+      "enabled": false,
+      "url": "downloads/Homburg-pulse-offline-r7-x86_64.iso"
+    },
+    "sha256": {
+      "enabled": false,
+      "url": "downloads/Homburg-pulse-offline-r7-x86_64.iso.sha256"
+    }
+  },
+  "studio": {
+    "sample": {
+      "enabled": false,
+      "url": "downloads/Desk-companion.widget.json"
+    }
+  },
+  "packages": {
+    "ash": {
+      "ASh Desktop · EL10": {
+        "enabled": false,
+        "url": ""
+      },
+      "ASh Desktop · Fedora 45": {
+        "enabled": false,
+        "url": ""
+      }
+    },
+    "support": {
+      "Homburg Support Tool · EL10": {
+        "enabled": false,
+        "url": ""
+      },
+      "Homburg Support Tool · Fedora 45": {
+        "enabled": false,
+        "url": ""
+      }
+    },
+    "studio": {
+      "Homburg Widget Studio · EL10": {
+        "enabled": false,
+        "url": ""
+      },
+      "ASh Desktop with Widget Studio support · EL10": {
+        "enabled": false,
+        "url": ""
+      }
+    },
+    "fleet": {
+      "Homburg Fleet Server": {
+        "enabled": false,
+        "url": ""
+      }
+    }
+  }
+}

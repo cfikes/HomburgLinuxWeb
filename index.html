@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homburg Linux · Enterprise &amp; Pulse</title>
+<meta name="description" content="Compare Homburg Enterprise and Pulse, tour the ASh desktop, explore the Homburg Support Tool and download offline Linux installers.">
+<link rel="icon" href="assets/HomburgMark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="overview">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 13h18"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="#overview"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
+<nav id="nav" aria-label="Main">
+<a href="#overview" aria-current="location">Overview</a><a href="#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a>
+</nav>
+<a class="btn" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap split">
+<div class="copy">
+<div class="label">Homburg Linux</div>
+<h1>One desktop.<br><span>Two editions.</span></h1>
+<p>Our two independent spins build on <a href="https://rockylinux.org/">Rocky Linux™</a> and <a href="https://fedoraproject.org/">Fedora</a>. Both include an offline installer and the ASh desktop with widgets and a floating shelf.</p>
+<div class="actions"><a href="#editions" class="btn">Compare editions <svg><use href="#arrow"/></svg></a>
+<a href="#screenshots" class="btn outline"><svg><use href="#photos"/></svg>Screenshots</a></div>
+</div>
+<div class="preview">
+<div class="laptop"><a class="screen zoom" href="assets/ash65/Enterprise-night.jpg"><img src="assets/ash65/Enterprise-night.jpg" alt="Homburg Enterprise desktop in dark mode" width="1440" height="900"></a></div>
+<div class="switch" role="group" aria-label="Desktop preview">
+<button aria-pressed="true">Enterprise</button><button aria-pressed="false">Pulse</button>
+</div>
+</div>
+</div>
+</section>
+<div class="wrap features">
+<article><i><svg><use href="#monitor"/></svg></i><div><h3><a href="ash.html">ASh Desktop <svg><use href="#arrow"/></svg></a></h3><p>Add widgets, pin apps to the floating shelf and snap windows into groups.</p></div></article>
+<article><i><svg><use href="#drive"/></svg></i><div><h3>Offline installation</h3><p>The installer checks every RPM before disk setup. Install from USB without a network connection.</p></div></article>
+<article><i><svg><use href="#headset"/></svg></i><div><h3><a href="support.html">Homburg Support Tool <svg><use href="#arrow"/></svg></a></h3><p>Diagnose a workstation, apply a profile and document the fix.</p></div></article>
+</div>
+<section class="ash-feature"><div class="wrap">
+<div class="label">ASh Desktop</div><h2>What belongs on your desktop?</h2>
+<p class="intro">Keep a checklist beside your calendar, follow system activity or make room for a favorite photo. Select a desktop to see the details.</p>
+<div class="gallery">
+<a class="zoom" href="assets/ash65/planner.jpg"><img loading="lazy" src="assets/ash65/planner.jpg" alt="Enterprise with a sticky note, Quick Launch and a checklist">Plan your day</a>
+<a class="zoom" href="assets/ash65/monitor.jpg"><img loading="lazy" src="assets/ash65/monitor.jpg" alt="Pulse with live CPU and network monitors">Watch your system</a>
+<a class="zoom" href="assets/ash65/photos.jpg"><img loading="lazy" src="assets/ash65/photos.jpg" alt="Pulse with a wide Photo Frame and Focus Timer">Set up a focus session</a>
+</div>
+<div class="feature-links"><a href="ash.html#widgets">Explore the widgets →</a><a href="ash.html#floating">See the floating shelf →</a><a href="studio.html">Build a custom widget →</a></div>
+</div></section>
+<section id="editions" class="band"><div class="wrap">
+<h2>Compare editions</h2>
+<p class="intro">Choose Enterprise for a long-lived operating system base or Pulse for newer desktop and kernel releases. Both include the same <a href="ash.html">ASh desktop</a>.</p>
+<div class="pair">
+<article><div class="art"><img src="assets/HomburgEnterpriseDark.svg" alt="Homburg Enterprise"></div>
+<div class="info"><h3>Enterprise 10.3</h3><p>For teams that standardize on Rocky Linux. Keep a familiar desktop across workstations and use logical volumes to manage storage.</p>
+<strong>Rocky Linux 10.3 · XFS on LVM</strong>
+<a class="link" href="downloads.html#enterprise">Get Enterprise <svg><use href="#arrow"/></svg></a></div></article>
+<article><div class="art"><img src="assets/HomburgPulseDark.svg" alt="Homburg Pulse"></div>
+<div class="info"><h3>Pulse 45</h3><p>For people who follow Fedora releases. Get a broader selection of desktop apps, including GNOME Calendar, Maps, Contacts and Weather.</p>
+<strong>Fedora 45 · Btrfs</strong>
+<a class="link" href="downloads.html#pulse">Get Pulse <svg><use href="#arrow"/></svg></a></div></article>
+</div>
+<table id="compare" aria-describedby="lifecycle">
+<caption>Inside the offline-r7 installers</caption>
+<thead><tr><th scope="col">Feature</th><th scope="col">Enterprise 10.3</th><th scope="col">Pulse 45</th></tr></thead>
+<tbody>
+<tr><th scope="row">Upstream base</th><td><a href="https://rockylinux.org/">Rocky Linux 10.3</a></td><td><a href="https://fedoraproject.org/">Fedora Linux 45</a></td></tr>
+<tr><th scope="row">Upstream support</th><td>Rocky Linux 10 has active support through May 31, 2030, then maintenance through May 31, 2035.</td><td>About 13 months per release. Fedora 45 support ends four weeks after Fedora 47 ships.</td></tr>
+<tr><th scope="row">Upgrade planning</th><td>Stay on the latest 10.x point release. Support for 10.3 ends when 10.4 ships.</td><td>New releases arrive about every six months. Plan a version upgrade before 45 reaches end of life.</td></tr>
+<tr><th scope="row">Linux kernel</th><td>6.12.0-264.25.1</td><td>7.3.9-300</td></tr>
+<tr><th scope="row">GNOME Shell</th><td>49.5</td><td>51.2</td></tr>
+<tr><th scope="row">ASh Desktop</th><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Automatic storage</th><td>XFS on LVM</td><td>Btrfs</td></tr>
+<tr><th scope="row">Desktop apps</th><td>GNOME essentials including Text Editor, Calculator and Disks</td><td>Also includes Calendar, Maps, Contacts and Weather</td></tr>
+<tr><th scope="row">Default PDF viewer</th><td>Chromium</td><td>GNOME Papers</td></tr>
+<tr><th scope="row">Default browser</th><td>Chromium 159</td><td>Chromium 159</td></tr>
+<tr><th scope="row">Package tools</th><td>DNF 4.20 · RPM 4.19</td><td>DNF 5.4 · RPM 6.1</td></tr>
+<tr><th scope="row">Graphics · Mesa</th><td>26.1.1</td><td>26.3.2</td></tr>
+<tr><th scope="row">Audio · PipeWire</th><td>1.4.11</td><td>1.6.12</td></tr>
+<tr><th scope="row">systemd</th><td>257</td><td>262.2</td></tr>
+<tr><th scope="row">Python</th><td>3.12.16</td><td>3.15.2</td></tr>
+<tr><th scope="row">glibc</th><td>2.39</td><td>2.44</td></tr>
+<tr><th scope="row">Offline installer</th><td><a href="downloads.html#enterprise">Enterprise · 2.2 GiB</a></td><td><a href="downloads.html#pulse">Pulse · 2.9 GiB</a></td></tr>
+</tbody></table>
+<p id="lifecycle">Versions reflect the x86_64 installation media and can change with updates. Support dates follow the <a href="https://docs.rockylinux.org/releases/">Rocky Linux release schedule</a> and <a href="https://docs.fedoraproject.org/en-US/releases/lifecycle/">Fedora release lifecycle</a>. These dates apply only to the upstream distributions. They do not guarantee support for Homburg or its companion tools.</p>
+</div></section>
+<section id="screenshots" class="wrap">
+<h2>Desktop screenshots</h2>
+<p class="intro">Explore ASh in light and dark styles. The examples use customized layouts and apps.</p>
+<div class="gallery">
+<a class="zoom" href="assets/ash65/Enterprise-night.jpg"><img loading="lazy" src="assets/ash65/Enterprise-night.jpg" alt="Enterprise · Evening desktop">Enterprise · Evening desktop</a>
+<a class="zoom" href="assets/ash65/launch-grid.jpg"><img loading="lazy" src="assets/ash65/launch-grid.jpg" alt="Enterprise · Launcher and widgets">Enterprise · Launcher and widgets</a>
+<a class="zoom" href="assets/ash65/quick.jpg"><img loading="lazy" src="assets/ash65/quick.jpg" alt="Enterprise · Quick Files">Enterprise · Quick Files</a>
+<a class="zoom" href="assets/ash65/Pulse-night.jpg"><img loading="lazy" src="assets/ash65/Pulse-night.jpg" alt="Pulse · Desktop icons">Pulse · Desktop icons</a>
+<a class="zoom" href="assets/ash65/gallery.jpg"><img loading="lazy" src="assets/ash65/gallery.jpg" alt="Pulse · Widget Gallery">Pulse · Widget Gallery</a>
+<a class="zoom" href="assets/ash65/shelf-left.jpg"><img loading="lazy" src="assets/ash65/shelf-left.jpg" alt="Pulse · Floating side shelf">Pulse · Floating side shelf</a>
+</div></section>
+<section id="support"><div class="wrap split">
+<div><div class="product-name"><img src="assets/support-icon.svg" alt="">Companion app · Testing preview</div>
+<h2>Homburg Support Tool</h2>
+<p>Find out why a workstation needs attention. Connect over SSH to check failed services, available updates and active desktop sessions in one place.</p>
+<p>Compare a saved Ansible profile with the selected machine, review each change and record the results in a support report.</p>
+<small>Separate testing builds for EL10 and Fedora 45. Desktop sharing is still under validation.</small><a class="btn more" href="support.html">Explore Homburg Support Tool <svg><use href="#arrow"/></svg></a></div>
+<a class="zoom" href="assets/device-dashboard.jpg"><img loading="lazy" src="assets/device-dashboard.jpg" alt="Homburg Support Tool · Device information for a demo machine"></a>
+</div></section>
+<section id="fleet" class="band"><div class="wrap">
+<div class="label">Device management</div><h2>Homburg Fleet</h2>
+<p>Set up a classroom of ASh desktops, schedule updates after hours and give people a catalog of apps and printers through Homburg Self Service.</p>
+<a class="btn more center" href="fleet.html">Tour Homburg Fleet <svg><use href="#arrow"/></svg></a>
+</div></section>
+<section class="wrap catalog-invite" id="downloads">
+<h2>Downloads</h2>
+<p>Find both Homburg Linux editions, desktop apps and management tools.</p>
+<a class="btn center more" href="downloads.html"><svg><use href="#download"/></svg>Browse downloads</a>
+</section>
+</main>
+<footer>
+<div class="wrap credit" id="credits">
+<h3>Standing on the shoulders of open source</h3>
+<p>The <a href="https://rockylinux.org/">Rocky Linux community</a> and the <a href="https://fedoraproject.org/">Fedora Project</a> build, test and maintain the distributions behind Enterprise and Pulse. Their contributors deserve the credit for that work. We also thank the <a href="https://www.gnome.org/">GNOME community</a> for the desktop that makes ASh possible.</p>
+<p>Homburg makes independent community spins. We package the ASh experience, select the apps and prepare offline installation media. We develop Homburg Support Tool separately.</p>
+<small>Neither edition is an official release of, sponsored by or endorsed by either upstream project. Homburg does not own either name. <a href="https://docs.rockylinux.org/teams/web_design/branding/">Rocky Linux™</a> is a trademark of the Rocky Enterprise Software Foundation. <a href="https://fedoraproject.org/wiki/Legal/Licenses/LicenseAgreement20">Fedora</a> is a trademark of Red Hat, Inc.</small>
+</div><div class="wrap bar"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"><a href="#overview">Back to top ↑</a></div></footer>
+<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close screenshot">×</button></form><div class="viewer"><img alt=""></div><div><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div></dialog>
+</body></html>

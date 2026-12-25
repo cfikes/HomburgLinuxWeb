@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASh Desktop · Homburg Linux</title>
+<meta name="description" content="Tour the ASh desktop with real screenshots of desktop widgets, the floating shelf, Quick Files, custom snap layouts and desktop management.">
+<link rel="icon" href="assets/ash65/logo.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="overview">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 13h18"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="index.html"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
+<nav id="nav" aria-label="Main">
+<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a>
+</nav>
+<a class="btn" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main class="detail">
+
+<section class="hero"><div class="wrap split">
+<div class="copy"><div class="product-name"><img src="assets/ash65/logo.svg" alt="">Enterprise &amp; Pulse</div><h1>ASh Desktop</h1>
+<p>Coming from ChromeOS or Windows? Start with a familiar launcher and a floating shelf. Add a focus timer, a favorite photo or a live system monitor right on your GNOME desktop.</p>
+<a class="btn more" href="#widgets">Explore widgets <svg><use href="#arrow"/></svg></a>
+<a class="link" href="#snap">Try the snap layouts →</a></div>
+<a class="zoom" href="assets/ash65/office.jpg"><img fetchpriority="high" src="assets/ash65/office.jpg" alt="ASh on Enterprise with six widgets and a floating shelf"></a>
+</div></section>
+<div class="tour"><a href="#widgets">Widgets</a><a href="#floating">Floating shelf</a><a href="#desktop">Desktop icons</a><a href="#studio">Widget Studio</a><a href="#snap">Snapping</a><a href="#launcher">Launcher</a><a href="#panels">Quick controls</a><a href="#profiles">Profiles</a></div>
+<section class="wrap" id="widgets">
+<h2>Make the desktop yours</h2>
+<p class="intro">On Wayland, Monthly Calendar is the first widget on a new desktop. Right-click the wallpaper or empty shelf space and choose <strong>Manage Widgets…</strong> to browse 19 built-in widgets.</p>
+<div class="showcase scene-picker"><div role="group" aria-label="ASh widget layouts"><button type="button" aria-pressed="true">Planner</button><button type="button" aria-pressed="false">Focus</button><button type="button" aria-pressed="false">System</button><button type="button" aria-pressed="false">First sign-in</button><button type="button" aria-pressed="false">Gallery</button></div>
+<div aria-live="polite"><figure><a class="zoom" href="assets/ash65/planner.jpg"><img loading="lazy" src="assets/ash65/planner.jpg" alt="ASh widget layouts · Planner"></a><figcaption>Type directly on a sticky note, check off tasks and open favorite apps, folders or websites with Quick Launch.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/photos.jpg"><img loading="lazy" src="assets/ash65/photos.jpg" alt="ASh widget layouts · Focus"></a><figcaption>Pair a 25-minute Focus Timer with a checklist and a wide Photo Frame. Pick one picture or play a slideshow from a local folder.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/monitor.jpg"><img loading="lazy" src="assets/ash65/monitor.jpg" alt="ASh widget layouts · System"></a><figcaption>System Monitor shows CPU, memory and disk use. Network Monitor graphs transfer rates over the past minute. Add Device Information to see your hostname and active connections.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/default.jpg"><img loading="lazy" src="assets/ash65/default.jpg" alt="ASh widget layouts · First sign-in"></a><figcaption>Monthly Calendar is the starting layout. Browse months with the arrows or right-click and choose Today to return to the current month.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/gallery.jpg"><img loading="lazy" src="assets/ash65/gallery.jpg" alt="ASh widget layouts · Gallery"></a><figcaption>Browse by category or search for a widget. Choose Add again to give a second copy its own settings. On Desktop lists the copies you have placed.</figcaption></figure></div></div>
+<div class="guide widget-guide">
+<article><h3>Time and weather</h3><p>Track two cities with separate Weather cards. Add Weekly Weather, Sunrise &amp; Sunset, Moon Phase or an analog clock. Count down to a date or see upcoming calendar events.</p></article>
+<article><h3>News and media</h3><p>Follow different publishers with multiple News cards, browse Hacker News or set up a stock watchlist. Use Now Playing to control compatible media apps. Online feeds need a connection.</p></article>
+<article><h3>More than one display</h3><p>Drag a widget to another screen. ASh remembers its position when you reconnect. Lock widget positions to keep the arrangement while you edit notes or browse the calendar.</p></article>
+</div>
+</section>
+<section id="floating"><div class="wrap">
+<div class="label">The floating shelf</div><h2>Watch the shelf meet the edge</h2>
+<p class="intro">A rounded shelf floats eight pixels from the screen edges. Snap or maximize a window and the shelf fills the gap on that display and workspace. Your windows keep the same usable space. Select a close-up to see the whole desktop.</p>
+<div class="showcase shelf-demo"><div role="group" aria-label="Shelf behavior"><button type="button" aria-pressed="true">Floating</button><button type="button" aria-pressed="false">Maximized</button><button type="button" aria-pressed="false">Fixed</button></div>
+<div aria-live="polite"><figure><a class="zoom" href="assets/ash65/monitor.jpg"><img loading="lazy" src="assets/ash65/monitor.jpg" alt="Shelf behavior · Floating"></a><figcaption>The default shelf floats above the wallpaper. A line marks each open app. The focused app gets a wider accent line.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/edge.jpg"><img loading="lazy" src="assets/ash65/edge.jpg" alt="Shelf behavior · Maximized"></a><figcaption>Image Viewer is maximized. The shelf reaches the edges until you restore the window. Snapping a window has the same effect.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/flush.jpg"><img loading="lazy" src="assets/ash65/flush.jpg" alt="Shelf behavior · Fixed"></a><figcaption>Turn off Floating Shelf in Shell Settings → Shelf for a fixed bar. Turn off Rounded Shelf for square corners.</figcaption></figure></div></div>
+<a class="link center" href="#shelf">Compare all four shelf positions →</a>
+</div></section>
+<section class="wrap" id="desktop">
+<h2>Organize the desktop</h2>
+<div class="gallery">
+<a class="zoom" href="assets/ash65/arrange-menu.jpg"><img loading="lazy" src="assets/ash65/arrange-menu.jpg" alt="ASh desktop Arrange menu with name, date, size and type options">Arrange files and folders</a>
+<a class="zoom" href="assets/ash65/widget-corner-preview.jpg"><img loading="lazy" src="assets/ash65/widget-corner-preview.jpg" alt="Resizing a checklist with the corner handle and grid preview">Resize a widget</a>
+<a class="zoom" href="assets/ash65/tour.jpg"><img loading="lazy" src="assets/ash65/tour.jpg" alt="The illustrated Desktop widgets step in the ASh welcome tour">Replay the welcome tour</a>
+</div>
+<div class="guide">
+<article><h3>Desktop icons</h3><p>Your Desktop folder appears on the primary display. Align icons left or right, drag a group together or sort by name, date, size or type. Press <kbd>Ctrl</kbd> + <kbd>Z</kbd> on the desktop to undo an arrangement.</p></article>
+<article><h3>Adjust the grid</h3><p>Right-click a card and choose <strong>Resize Widget</strong>. Drag a corner, check the preview and save. Icons arrange around widgets. Hide icons or widgets independently in Shell Settings → Desktop.</p></article>
+<article><h3>A tour that fits your setup</h3><p>Choose <strong>Shell Settings → Help → Replay Tour</strong>. The walkthrough uses your shortcuts and skips disabled features. Press Enter to continue or Escape to exit.</p></article>
+</div></section>
+<section class="band" id="studio"><div class="wrap split">
+<div><div class="label">Companion app</div><h2>Homburg Widget Studio</h2>
+<p>Build a clock with a shortcut, a system dashboard or a storage alert. Start with a template, drag components into place and preview the result as you work.</p>
+<p>Save a portable <strong>.widget.json</strong> file. Studio is separate from the offline installers. Adding a Studio design to the desktop requires a Studio-compatible ASh build.</p>
+<p>In the ASh widget gallery, use <strong>Developers → Download Template</strong> to create a message or countdown, then import the JSON and add it from My Widgets.</p><a class="btn more" href="studio.html">Explore Widget Studio <svg><use href="#arrow"/></svg></a></div>
+<div class="showcase studio-demo"><div role="group" aria-label="Homburg Widget Studio"><button type="button" aria-pressed="true">Clock</button><button type="button" aria-pressed="false">System</button><button type="button" aria-pressed="false">Rules</button></div>
+<div aria-live="polite"><figure><a class="zoom" href="assets/ash65/studio-dark.jpg"><img loading="lazy" src="assets/ash65/studio-dark.jpg" alt="Homburg Widget Studio · Clock"></a><figcaption>A morning clock with a message and a shortcut to Files.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/studio.jpg"><img loading="lazy" src="assets/ash65/studio.jpg" alt="Homburg Widget Studio · System"></a><figcaption>Build a dashboard using live readings and meters.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/studio-rules.jpg"><img loading="lazy" src="assets/ash65/studio-rules.jpg" alt="Homburg Widget Studio · Rules"></a><figcaption>Preview how a storage alert changes its title, gauge and reminder when disk usage crosses a threshold.</figcaption></figure></div></div>
+</div></section>
+<section class="wrap" id="snap">
+<h2>Window Snap Bar</h2><p class="intro">Choose a layout to preview how your windows fit together. Try Main and Stack to write on the left while keeping a reference and notes in view.</p>
+<div class="demo">
+<div role="group" aria-label="Preview a window layout"><button aria-label="Halves" title="Halves" data-layout="0" aria-pressed="false"><b></b><b></b><b></b><b></b></button><button aria-label="Wide Left" title="Wide Left" data-layout="1" aria-pressed="false"><b></b><b></b><b></b><b></b></button><button aria-label="Wide Right" title="Wide Right" data-layout="2" aria-pressed="false"><b></b><b></b><b></b><b></b></button><button aria-label="Thirds" title="Thirds" data-layout="3" aria-pressed="false"><b></b><b></b><b></b><b></b></button><button aria-label="Main and Stack" title="Main and Stack" data-layout="4" aria-pressed="true"><b></b><b></b><b></b><b></b></button><button aria-label="Quarters" title="Quarters" data-layout="5" aria-pressed="false"><b></b><b></b><b></b><b></b></button></div>
+<div id="panes" data-layout="4" aria-hidden="true"><b>Document</b><b>Browser</b><b>Notes</b><b>Files</b></div>
+</div>
+<p id="layout-name" aria-live="polite">Main and Stack</p>
+<div class="guide">
+<article><h3>Place the first window</h3><p>Drag a window to the top center of the display. Keep dragging over a region on the Snap Bar, then release when the preview looks right.</p></article>
+<article><h3>Fill the gaps</h3><p>Snap Assist shows other windows on this display and workspace. Choose a thumbnail for the next space, press <kbd>Space</kbd> to skip it or <kbd>Esc</kbd> to finish.</p></article>
+<article><h3>Work as a group</h3><p>Drag a shared edge to resize neighboring panes together. Hover over a grouped app on the shelf and choose Restore group to bring both windows back.</p></article>
+</div>
+<h3 class="snap-title">Text Editor and Image Viewer in action</h3>
+<div class="gallery real-apps">
+<a class="zoom" href="assets/bar.jpg"><img loading="lazy" width="1440" height="900" src="assets/bar.jpg" alt="GNOME Text Editor over Image Viewer with the Snap Bar open">Choose a region</a><a class="zoom" href="assets/assist.jpg"><img loading="lazy" width="1440" height="900" src="assets/assist.jpg" alt="Snap Assist offers the open Blue wave image for the right pane">Pick Image Viewer</a><a class="zoom" href="assets/group.jpg"><img loading="lazy" width="1440" height="900" src="assets/group.jpg" alt="ASh shelf preview with Restore group for Text Editor and Image Viewer">Restore both windows</a>
+</div>
+<p class="shortcut"><b>From the keyboard</b> Press <kbd>Super</kbd> + <kbd>Z</kbd> to open the bar. Use <kbd>Tab</kbd> to change layouts, the arrow keys to pick a region and <kbd>Enter</kbd> to snap.</p>
+</section>
+<section class="band"><div class="wrap split">
+<div><div class="label">Shell Settings</div><h2>Design your own layout</h2>
+<p>Right-click the shelf and choose <strong>Shell Settings → Window Snap Bar</strong>. Split a region horizontally or vertically, drag the divider or enter a percentage. Save when it fits your work.</p>
+<p>Keep up to 12 layouts with up to eight regions each. Reorder them or hide the ones you use less often. Each window still needs enough space for its minimum size.</p></div>
+<a class="zoom" href="assets/layout-editor.jpg"><img src="assets/layout-editor.jpg" alt="ASh layout editor with a large pane and two stacked regions"></a>
+</div></section>
+
+<section id="launcher" class="wrap split">
+<div><div class="label">Shell Settings · Launcher</div><h2>How do you find an app?</h2>
+<p>Use the button beside search to switch between Grid, List and Categories. Right-click a folder to change its color. Prefer a wider panel in the middle of the screen? Turn on <strong>Apps Style Launcher</strong>.</p>
+<p>Put folders first or turn on Continue to see up to four recent apps and when you last used them. History stays in this session and follows GNOME privacy settings.</p>
+<p><small>These screenshots show a customized ASh session. Your app list depends on what you install.</small></p></div>
+<div class="showcase"><div role="group" aria-label="Launcher examples"><button type="button" aria-pressed="true">Grid</button><button type="button" aria-pressed="false">List</button><button type="button" aria-pressed="false">Category</button><button type="button" aria-pressed="false">Centered grid</button></div><div aria-live="polite"><figure><a class="zoom" href="assets/ash65/launch-grid.jpg"><img loading="lazy" width="1440" height="900" src="assets/ash65/launch-grid.jpg" alt="Grid puts app icons and names in rows. Drag one app onto another to create a folder."></a><figcaption>Grid puts app icons and names in rows. Drag one app onto another to create a folder.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/launch-list.jpg"><img loading="lazy" width="1440" height="900" src="assets/ash65/launch-list.jpg" alt="List shows one app per row in alphabetical order. Search stays at the top."></a><figcaption>List shows one app per row in alphabetical order. Search stays at the top.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/launch-category.jpg"><img loading="lazy" width="1440" height="900" src="assets/ash65/launch-category.jpg" alt="Category groups apps by purpose, from Graphics to Utilities."></a><figcaption>Category groups apps by purpose, from Graphics to Utilities.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/launch-center.jpg"><img loading="lazy" width="1440" height="900" src="assets/ash65/launch-center.jpg" alt="Apps Style Launcher centers the panel and adds another column to the grid."></a><figcaption>Apps Style Launcher centers the panel and adds another column to the grid.</figcaption></figure></div></div>
+</section>
+<section id="shelf" class="band"><div class="wrap split">
+<div><div class="label">Shell Settings · Shelf</div><h2>Pick an edge and an icon size</h2>
+<p>Place the shelf on any edge. Align apps at the start, center or end. Choose Standard, Large or Extra Large icons independently of the shelf position.</p>
+<p>Drag favorites into order, turn app notification dots on or off and choose whether hovering shows live previews.</p>
+<p>Under <strong>Extension Icons</strong>, choose which indicators stay on the shelf, move to overflow or remain hidden. Hiding an icon keeps its extension running.</p></div>
+<div class="showcase"><div role="group" aria-label="Shelf position and icon size"><button type="button" aria-pressed="true">Bottom</button><button type="button" aria-pressed="false">Top</button><button type="button" aria-pressed="false">Left</button><button type="button" aria-pressed="false">Right</button></div><div aria-live="polite"><figure><a class="zoom" href="assets/ash65/shelf-bottom.jpg"><img loading="lazy" width="1440" height="900" src="assets/ash65/shelf-bottom.jpg" alt="Bottom shelf with Standard icons and centered favorites."></a><figcaption>Bottom shelf with Standard icons and centered favorites.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/shelf-top.jpg"><img loading="lazy" width="1440" height="900" src="assets/ash65/shelf-top.jpg" alt="Top shelf with Standard icons. The launcher opens downward."></a><figcaption>Top shelf with Standard icons. The launcher opens downward.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/shelf-left.jpg"><img loading="lazy" width="1440" height="900" src="assets/ash65/shelf-left.jpg" alt="Left shelf with Large icons. Start alignment places apps at the top."></a><figcaption>Left shelf with Large icons. Start alignment places apps at the top.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/shelf-right.jpg"><img loading="lazy" width="1440" height="900" src="assets/ash65/shelf-right.jpg" alt="Right shelf with Extra Large icons. Start alignment places apps at the top."></a><figcaption>Right shelf with Extra Large icons. Start alignment places apps at the top.</figcaption></figure></div></div>
+</div>
+<div class="wrap icon-samples" aria-label="Text Editor shelf icon sizes">
+<figure><span></span><figcaption>Standard <small>36 px</small></figcaption></figure>
+<figure><span></span><figcaption>Large <small>45 px</small></figcaption></figure>
+<figure><span></span><figcaption>Extra Large <small>54 px</small></figcaption></figure>
+</div>
+</section>
+<section id="panels" class="wrap">
+<h2>Quick controls on the shelf</h2>
+<p class="intro">Check a reminder, change a setting or pin a document without leaving your desktop. Select a screenshot to see the full desktop.</p>
+<div class="panel-grid">
+<article>
+<a class="zoom" href="assets/notifications-open.jpg"><img loading="lazy" src="assets/notifications-open.jpg" alt="Calendar and file notifications beside the monthly calendar"></a>
+<h3>Notifications and calendar</h3>
+<p>Select the date and time to see recent notifications alongside the calendar. Dismiss an alert or clear the list.</p>
+</article>
+<article>
+<a class="zoom" href="assets/settings-open.jpg"><img loading="lazy" src="assets/settings-open.jpg" alt="Quick Settings open with Wi-Fi, Power Mode, Dark Style and Do Not Disturb"></a>
+<h3>Quick Settings</h3>
+<p>Select the system icons at the end of the shelf to change Wi-Fi networks, switch to Dark Style or turn on Do Not Disturb.</p>
+</article>
+<article>
+<a class="zoom" href="assets/files-pin.jpg"><img loading="lazy" src="assets/files-pin.jpg" alt="Quick Files showing the Pin action for Plan.txt in Downloads"></a>
+<h3>Pin a document</h3>
+<p>Open Quick Files, right-click a download and choose <strong>Pin</strong>. You can also drag a local document onto the Quick Files button on the shelf.</p>
+</article>
+<article>
+<a class="zoom" href="assets/files-pinned.jpg"><img loading="lazy" src="assets/files-pinned.jpg" alt="Plan.txt pinned next to Notes.txt above Downloads and Screenshots"></a>
+<h3>Find it again</h3>
+<p>Plan.txt now appears beside Notes.txt under <strong>Pinned Files</strong>. Open it from there, or right-click and choose <strong>Unpin</strong> to remove the shortcut.</p>
+</article>
+</div>
+</section>
+<section class="band" id="quick-files"><div class="wrap split">
+<div><div class="label">Quick Files</div><h2>Pin a whole folder</h2>
+<p>Choose <strong>+ → Pin Folders…</strong> or drag a folder onto Quick Files. Reorder pinned cards by dragging or with Ctrl + Up or Down. Hover for a larger preview.</p>
+<p>Use <strong>Locate File…</strong> or <strong>Locate Folder…</strong> to reconnect a moved item. Unpin removes the shortcut and leaves the original in place.</p></div>
+<a class="zoom" href="assets/ash65/quick.jpg"><img loading="lazy" src="assets/ash65/quick.jpg" alt="Quick Files with a pinned Projects folder, a document, a download and screenshots"></a>
+</div></section>
+<section id="profiles"><div class="wrap">
+<div class="label">Managed desktops</div><h2>One profile for a familiar desktop</h2>
+<p>Build a reusable ASh profile in <a href="support.html">Homburg Support Tool</a>. For example, give a classroom a centered grid launcher, a bottom shelf with Large icons and the same snap layouts. Keep the shelf position fixed while letting each student change the icon size.</p>
+<div class="guide">
+<article><h3>1. Build the profile</h3><p>Choose <strong>Profiles → Add Step → ASh Desktop settings</strong>. Set launcher style, shelf position, icon size and order, extension icon placement, shortcuts and snapping behavior.</p></article>
+<article><h3>2. Choose what stays fixed</h3><p>Use <strong>Set a default</strong> for preferences users can change. Choose <strong>Enforce this value</strong> to lock a setting. Leave other choices unmanaged.</p></article>
+<article><h3>3. Apply to a desktop</h3><p>Select a machine, open <strong>Configuration → Apply Profile</strong> and compare the saved version with the device. Review all ASh settings before applying. The step replaces the tool’s existing ASh policy.</p></article>
+</div>
+<div class="widget-policy">
+<h3>Manage widgets and the floating shelf</h3>
+<p>In Homburg Support Tool, open the ASh Desktop settings step. Choose visible widgets, set their sizes and decide whether people can move or resize them. Exact positions, monitor assignments and personal checklist entries stay with each user.</p>
+<div class="gallery">
+<a class="zoom" href="assets/ash65/profile-desktop-widgets.jpg"><img loading="lazy" src="assets/ash65/profile-desktop-widgets.jpg" alt="Support Tool profile with four visible widgets enforced">Choose visible widgets</a>
+<a class="zoom" href="assets/ash65/profile-widget-sizes.jpg"><img loading="lazy" src="assets/ash65/profile-widget-sizes.jpg" alt="Support Tool setting a default four-by-two Photo Frame">Set widget dimensions</a>
+<a class="zoom" href="assets/ash65/profile-floating-shelf.jpg"><img loading="lazy" src="assets/ash65/profile-floating-shelf.jpg" alt="Support Tool setting Floating shelf as a default">Enable the floating shelf</a>
+</div></div>
+<div class="profile-demo" id="profile-tour">
+<h3>From a new profile to a managed desktop</h3>
+<p>Follow the Classroom desktop profile through Homburg Support Tool. These screenshots show the actual editor and a simulated deployment to Classroom 12. Select any image to enlarge it.</p>
+<div class="showcase workflow">
+<div role="group" aria-label="ASh profile walkthrough">
+<button type="button" aria-pressed="true"><span>1</span>Create a profile</button>
+<button type="button" aria-pressed="false"><span>2</span>Add ASh settings</button>
+<button type="button" aria-pressed="false"><span>3</span>Lock the shelf</button>
+<button type="button" aria-pressed="false"><span>4</span>Set the launcher</button>
+<button type="button" aria-pressed="false"><span>5</span>Enable snapping</button>
+<button type="button" aria-pressed="false"><span>6</span>Save the version</button>
+<button type="button" aria-pressed="false"><span>7</span>Select a desktop</button>
+<button type="button" aria-pressed="false"><span>8</span>Review changes</button>
+<button type="button" aria-pressed="false"><span>9</span>Confirm the target</button>
+<button type="button" aria-pressed="false"><span>10</span>Follow progress</button>
+<button type="button" aria-pressed="false"><span>11</span>Check the result</button>
+</div>
+<div aria-live="polite">
+<figure><a class="zoom" href="assets/profiles/profile-new.jpg"><img loading="lazy" src="assets/profiles/profile-new.jpg" width="1360" height="960" alt="Classroom desktop · Create a profile"></a><figcaption><strong>1. Create a profile</strong> In Profiles, choose New Profile. Name it Classroom desktop and describe how the workstations should look.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-add.jpg"><img loading="lazy" src="assets/profiles/profile-add.jpg" width="1360" height="960" alt="Classroom desktop · Add ASh settings"></a><figcaption><strong>2. Add ASh settings</strong> Choose Add Configuration Step and search for ASh. Select ASh Desktop settings to manage an existing installation.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-shelf-position.jpg"><img loading="lazy" src="assets/profiles/profile-shelf-position.jpg" width="1360" height="960" alt="Classroom desktop · Lock the shelf"></a><figcaption><strong>3. Lock the shelf</strong> Set Shelf position to Bottom and choose Enforce this value. Set Shelf size to Large as a default so students can still change the icon size.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-launcher-view.jpg"><img loading="lazy" src="assets/profiles/profile-launcher-view.jpg" width="1360" height="960" alt="Classroom desktop · Set the launcher"></a><figcaption><strong>4. Set the launcher</strong> Choose Grid and Set a default. The Apps Style Launcher setting centers the panel. Users can still switch views.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-snap-assist.jpg"><img loading="lazy" src="assets/profiles/profile-snap-assist.jpg" width="1360" height="960" alt="Classroom desktop · Enable snapping"></a><figcaption><strong>5. Enable snapping</strong> Filter for snap. Turn on Snap Assist to suggest the next window. Snap Groups and Resize together control how the windows behave as a pair.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-saved.jpg"><img loading="lazy" src="assets/profiles/profile-saved.jpg" width="1360" height="960" alt="Classroom desktop · Save the version"></a><figcaption><strong>6. Save the version</strong> Return to the profile details and save. Version 1 contains a single ASh Desktop settings step with eight configured preferences.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-target.jpg"><img loading="lazy" src="assets/profiles/profile-target.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Select a desktop"></a><figcaption><strong>7. Select a desktop</strong> Open Classroom 12 in Machines, choose Apply Profile and select Classroom desktop. Use Compare &amp; Review to check the current device first.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-review.jpg"><img loading="lazy" src="assets/profiles/profile-review.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Review changes"></a><figcaption><strong>8. Review changes</strong> Check the destination, profile version and ordered changes. This step replaces the ASh policy previously managed by the tool, so review any omitted settings.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-confirm.jpg"><img loading="lazy" src="assets/profiles/profile-confirm.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Confirm the target"></a><figcaption><strong>9. Confirm the target</strong> Confirm that Classroom 12 is the intended machine, then choose Apply Profile. This demonstration uses a simulated target.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-activity.jpg"><img loading="lazy" src="assets/profiles/profile-activity.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Follow progress"></a><figcaption><strong>10. Follow progress</strong> Open Activity to follow the ASh settings step while it runs. The job shown here is simulated.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-result.jpg"><img loading="lazy" src="assets/profiles/profile-result.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Check the result"></a><figcaption><strong>11. Check the result</strong> The simulated job shows where the tool reports verification for each step. On a real deployment, check the result before moving to another desktop.</figcaption></figure>
+</div></div></div>
+<p class="shortcut"><strong>Managing a group?</strong> Use <a href="fleet.html#profiles">Homburg Fleet</a> to assign ASh settings to groups and review compliance. The Support Tool applies a profile to one selected machine at a time.</p>
+</div></section>
+<section class="wrap"><h2>Find your way around</h2>
+<div class="guide">
+<article><h3>Start with search</h3><p>Press <kbd>Super</kbd> (the Windows key on many PCs) and type. Search apps, files and settings using GNOME’s enabled search providers. Drag apps together to make a folder.</p></article>
+<article><h3>Set up your shelf</h3><p>Drag apps from the launcher to pin them. Hover for live window previews. Move the shelf to any edge and choose where the apps line up.</p></article>
+<article><h3>Keep files nearby</h3><p>Open <a href="#panels">Quick Files</a> for downloads and screenshots. Drag a file onto the button to pin it, or right-click an image to copy it.</p></article>
+<article><h3>Switch workspaces</h3><p>Press <kbd>Super</kbd> + <kbd>Tab</kbd> for GNOME Activities. See open windows across workspaces and select the one you want.</p></article>
+<article><h3>Make it yours</h3><p>Choose a grid, list or category launcher. Adjust shelf alignment, rounded corners and transparency. ASh follows GNOME’s light, dark and high-contrast styles.</p></article>
+<article><h3>Present on one screen</h3><p>Set fullscreen hiding to <strong>Fullscreen Display Only</strong> to keep the shelf on your other monitor. Check notifications and your calendar there while presenting.</p></article>
+</div>
+<a class="btn more center" href="index.html#editions">Compare Homburg editions <svg><use href="#arrow"/></svg></a>
+</section>
+<section class="wrap" data-packages="ash" hidden><h2>Downloads</h2></section>
+</main>
+<footer>
+<div class="wrap credit" id="credits">
+<h3>Standing on the shoulders of open source</h3>
+<p>The <a href="https://rockylinux.org/">Rocky Linux community</a> and the <a href="https://fedoraproject.org/">Fedora Project</a> build, test and maintain the distributions behind Enterprise and Pulse. Their contributors deserve the credit for that work. We also thank the <a href="https://www.gnome.org/">GNOME community</a> for the desktop that makes ASh possible.</p>
+<p>Homburg makes independent community spins. We package the ASh experience, select the apps and prepare offline installation media. We develop Homburg Support Tool separately.</p>
+<small>Neither edition is an official release of, sponsored by or endorsed by either upstream project. Homburg does not own either name. <a href="https://docs.rockylinux.org/teams/web_design/branding/">Rocky Linux™</a> is a trademark of the Rocky Enterprise Software Foundation. <a href="https://fedoraproject.org/wiki/Legal/Licenses/LicenseAgreement20">Fedora</a> is a trademark of Red Hat, Inc.</small>
+</div><div class="wrap bar"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"><a href="#overview">Back to top ↑</a></div></footer>
+<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close screenshot">×</button></form><div class="viewer"><img alt=""></div><div><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div></dialog>
+</body></html>

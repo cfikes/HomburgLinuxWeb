@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homburg Support Tool · Homburg Linux</title>
+<meta name="description" content="Explore Homburg Support Tool for individual Linux workstations, from SSH diagnostics and Ansible profiles to support reports.">
+<link rel="icon" href="assets/HomburgMark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="overview">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 13h18"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="index.html"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
+<nav id="nav" aria-label="Main">
+<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a>
+</nav>
+<a class="btn" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main class="detail">
+
+<section class="hero"><div class="wrap split">
+<div class="copy"><div class="product-name"><img src="assets/support-icon.svg" alt="">Companion app · Testing preview</div><h1>Homburg<br><span>Support Tool</span></h1>
+<p>See what changed on a Linux workstation, review a fix and record the result. Work on one selected machine at a time from a native GNOME console.</p>
+<a class="btn more" href="#tools">Explore the tools <svg><use href="#arrow"/></svg></a></div>
+<a class="zoom" href="assets/device-dashboard.jpg"><img src="assets/device-dashboard.jpg" alt="Homburg Support Tool · Device information and health checks"></a>
+</div></section>
+<section class="wrap"><h2>From a support call to a report</h2>
+<div class="guide">
+<article><h3>1. Find the machine</h3><p>Search saved devices and favorites, import a machine list, discover advertised workstations or connect manually. Confirm the machine and SSH account in the header.</p></article>
+<article><h3>2. Investigate</h3><p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to find a tool. For a printing problem, check the queue, inspect the service and filter the journal for errors. Capture the current state before making changes.</p></article>
+<article><h3>3. Document the fix</h3><p>Refresh the checks, add the ticket and resolution, then select the observations and job history to include. Review the report and export PDF, HTML or JSON, or copy a summary.</p></article>
+</div></section>
+<section class="band"><div class="wrap split">
+<div><div class="label">Configuration profiles</div><h2>Reuse a setup you trust</h2>
+<p>Prepare a workstation profile offline. For example, combine browser bookmarks, desktop defaults and the apps a new team member needs. Put the steps in order and save a version.</p>
+<p>Choose <strong>Compare with Device</strong> to check the current settings. Review the destination, version and steps before applying the profile through Ansible. Follow each step in Activity.</p>
+<p>Export profiles as JSON or ordinary Ansible projects. Each application targets one machine you select.</p><a class="link" href="#profile-tour">Walk through an ASh profile ↓</a></div>
+<a class="zoom" href="assets/individual-profiles.jpg"><img src="assets/individual-profiles.jpg" alt="A saved workstation profile with ordered configuration steps"></a>
+</div></section>
+<section class="wrap support-tour" aria-label="Managing ASh desktop profiles">
+<div class="profile-demo" id="profile-tour">
+<h3>From a new profile to a managed desktop</h3>
+<p>Follow the Classroom desktop profile through Homburg Support Tool. These screenshots show the actual editor and a simulated deployment to Classroom 12. Select any image to enlarge it.</p>
+<div class="showcase workflow">
+<div role="group" aria-label="ASh profile walkthrough">
+<button type="button" aria-pressed="true"><span>1</span>Create a profile</button>
+<button type="button" aria-pressed="false"><span>2</span>Add ASh settings</button>
+<button type="button" aria-pressed="false"><span>3</span>Lock the shelf</button>
+<button type="button" aria-pressed="false"><span>4</span>Set the launcher</button>
+<button type="button" aria-pressed="false"><span>5</span>Enable snapping</button>
+<button type="button" aria-pressed="false"><span>6</span>Save the version</button>
+<button type="button" aria-pressed="false"><span>7</span>Select a desktop</button>
+<button type="button" aria-pressed="false"><span>8</span>Review changes</button>
+<button type="button" aria-pressed="false"><span>9</span>Confirm the target</button>
+<button type="button" aria-pressed="false"><span>10</span>Follow progress</button>
+<button type="button" aria-pressed="false"><span>11</span>Check the result</button>
+</div>
+<div aria-live="polite">
+<figure><a class="zoom" href="assets/profiles/profile-new.jpg"><img loading="lazy" src="assets/profiles/profile-new.jpg" width="1360" height="960" alt="Classroom desktop · Create a profile"></a><figcaption><strong>1. Create a profile</strong> In Profiles, choose New Profile. Name it Classroom desktop and describe how the workstations should look.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-add.jpg"><img loading="lazy" src="assets/profiles/profile-add.jpg" width="1360" height="960" alt="Classroom desktop · Add ASh settings"></a><figcaption><strong>2. Add ASh settings</strong> Choose Add Configuration Step and search for ASh. Select ASh Desktop settings to manage an existing installation.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-shelf-position.jpg"><img loading="lazy" src="assets/profiles/profile-shelf-position.jpg" width="1360" height="960" alt="Classroom desktop · Lock the shelf"></a><figcaption><strong>3. Lock the shelf</strong> Set Shelf position to Bottom and choose Enforce this value. Set Shelf size to Large as a default so students can still change the icon size.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-launcher-view.jpg"><img loading="lazy" src="assets/profiles/profile-launcher-view.jpg" width="1360" height="960" alt="Classroom desktop · Set the launcher"></a><figcaption><strong>4. Set the launcher</strong> Choose Grid and Set a default. The Apps Style Launcher setting centers the panel. Users can still switch views.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-snap-assist.jpg"><img loading="lazy" src="assets/profiles/profile-snap-assist.jpg" width="1360" height="960" alt="Classroom desktop · Enable snapping"></a><figcaption><strong>5. Enable snapping</strong> Filter for snap. Turn on Snap Assist to suggest the next window. Snap Groups and Resize together control how the windows behave as a pair.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-saved.jpg"><img loading="lazy" src="assets/profiles/profile-saved.jpg" width="1360" height="960" alt="Classroom desktop · Save the version"></a><figcaption><strong>6. Save the version</strong> Return to the profile details and save. Version 1 contains a single ASh Desktop settings step with eight configured preferences.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-target.jpg"><img loading="lazy" src="assets/profiles/profile-target.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Select a desktop"></a><figcaption><strong>7. Select a desktop</strong> Open Classroom 12 in Machines, choose Apply Profile and select Classroom desktop. Use Compare &amp; Review to check the current device first.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-review.jpg"><img loading="lazy" src="assets/profiles/profile-review.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Review changes"></a><figcaption><strong>8. Review changes</strong> Check the destination, profile version and ordered changes. This step replaces the ASh policy previously managed by the tool, so review any omitted settings.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-confirm.jpg"><img loading="lazy" src="assets/profiles/profile-confirm.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Confirm the target"></a><figcaption><strong>9. Confirm the target</strong> Confirm that Classroom 12 is the intended machine, then choose Apply Profile. This demonstration uses a simulated target.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-activity.jpg"><img loading="lazy" src="assets/profiles/profile-activity.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Follow progress"></a><figcaption><strong>10. Follow progress</strong> Open Activity to follow the ASh settings step while it runs. The job shown here is simulated.</figcaption></figure>
+<figure><a class="zoom" href="assets/profiles/profile-result.jpg"><img loading="lazy" src="assets/profiles/profile-result.jpg" width="1360" height="960" alt="Simulated deployment · Classroom desktop · Check the result"></a><figcaption><strong>11. Check the result</strong> The simulated job shows where the tool reports verification for each step. On a real deployment, check the result before moving to another desktop.</figcaption></figure>
+</div></div></div>
+</section>
+<section class="band"><div class="wrap"><div class="widget-policy">
+<h3>Manage widgets and the floating shelf</h3>
+<p>In Homburg Support Tool, open the ASh Desktop settings step. Choose visible widgets, set their sizes and decide whether people can move or resize them. Exact positions, monitor assignments and personal checklist entries stay with each user.</p>
+<div class="gallery">
+<a class="zoom" href="assets/ash65/profile-desktop-widgets.jpg"><img loading="lazy" src="assets/ash65/profile-desktop-widgets.jpg" alt="Support Tool profile with four visible widgets enforced">Choose visible widgets</a>
+<a class="zoom" href="assets/ash65/profile-widget-sizes.jpg"><img loading="lazy" src="assets/ash65/profile-widget-sizes.jpg" alt="Support Tool setting a default four-by-two Photo Frame">Set widget dimensions</a>
+<a class="zoom" href="assets/ash65/profile-floating-shelf.jpg"><img loading="lazy" src="assets/ash65/profile-floating-shelf.jpg" alt="Support Tool setting Floating shelf as a default">Enable the floating shelf</a>
+</div></div><a class="link" href="ash.html#widgets">See these widgets on the desktop →</a></div></section>
+<section class="wrap" id="tools"><h2>Inside the toolbox</h2>
+<p class="intro">Open a tool to inspect the selected machine over SSH. Some checks and changes require administrator access. Use Refresh for a new reading.</p>
+<div class="guide">
+<article><h3>Health and hardware</h3><p>Review processes, memory, CPU load and storage. Inspect displays, drivers, USB devices, audio, firmware and battery information where available.</p></article>
+<article><h3>Services and logs</h3><p>Identify failed services, check their state and review service actions. Filter journal entries or follow new messages while reproducing an issue.</p></article>
+<article><h3>Networks and printers</h3><p>Trace connectivity through interfaces, routes, gateways and DNS. Review wireless and VPN profiles, inspect printers and check queued jobs.</p></article>
+<article><h3>Software and updates</h3><p>Check installed packages and pending updates. Install RPMs and Flatpaks, manage DNF repositories and Flatpak remotes, and review package signing keys.</p></article>
+<article><h3>Users and sign-in</h3><p>Manage local users and groups, inspect desktop sessions and check directory membership. Review SSSD, Kerberos and Google Login configuration.</p></article>
+<article><h3>Browser policies</h3><p>Configure managed bookmarks, extensions, proxy and privacy settings for native Chrome, Chromium and Firefox installations.</p></article>
+<article><h3>Desktop settings</h3><p>Set GNOME preferences, inspect the installed <a href="ash.html#profiles">ASh Desktop</a> version and manage defaults and locks for the shelf, launcher, window snapping and welcome tour.</p></article>
+<article><h3>System maintenance</h3><p>Review time settings, package caches, disk usage and restart needs. Notify a signed-in user before scheduling a restart.</p></article>
+<article><h3>Security checks</h3><p>Inspect SELinux, Secure Boot, disk encryption indicators, firewall zones and automatic update timers. Review local trust anchors and password policy.</p></article>
+<article><h3>Remote workspace</h3><p>Open a remote shell, browse files or launch Cockpit where available. Device readiness checks help identify missing prerequisites before a task.</p></article>
+<article><h3>Playbook library</h3><p>Import trusted Ansible playbooks and AnsiBUILT packs. Save common settings as playbooks and keep frequently used scripts in the Administrator Toolbox.</p></article>
+<article><h3>Activity and history</h3><p>Check Recent Jobs by machine and account, inspect output or cancel an active job. Switching pages leaves running tasks tied to their original machine.</p></article>
+</div>
+<div class="gallery"><a class="zoom" href="assets/find-tool.jpg"><img src="assets/find-tool.jpg" alt="Find a tool by name">Find a tool by name</a><a class="zoom" href="assets/individual-profiles.jpg"><img src="assets/individual-profiles.jpg" alt="Build a workstation profile">Build a workstation profile</a><a class="zoom" href="assets/profile-step-progress.jpg"><img src="assets/profile-step-progress.jpg" alt="Review progress by step">Review progress by step</a></div>
+</section>
+<section class="band"><div class="wrap"><h2>What’s available today</h2>
+<p class="intro">Homburg Support Tool has separate testing builds for Enterprise Linux 10 and Fedora 45. It is not bundled with the Homburg installers.</p>
+<div class="pair">
+<article class="info"><h3>Desktop access in testing</h3><p>Remote Support is designed to share a user’s active GNOME desktop temporarily. Remote Session targets a separate GNOME sign-in screen. Live connections, expiry and cleanup are still under validation.</p></article>
+<article class="info"><h3>Homburg Fleet</h3><p>Ready to use a configuration across a group? Import a profile into Fleet, assign it to a pilot group and check the results on each machine.</p><a class="link" href="fleet.html">Homburg Fleet <svg><use href="#arrow"/></svg></a></article>
+</div></div></section>
+<section class="wrap" data-packages="support" hidden><h2>Downloads</h2></section>
+</main>
+<footer>
+<div class="wrap credit" id="credits">
+<h3>Standing on the shoulders of open source</h3>
+<p>The <a href="https://rockylinux.org/">Rocky Linux community</a> and the <a href="https://fedoraproject.org/">Fedora Project</a> build, test and maintain the distributions behind Enterprise and Pulse. Their contributors deserve the credit for that work. We also thank the <a href="https://www.gnome.org/">GNOME community</a> for the desktop that makes ASh possible.</p>
+<p>Homburg makes independent community spins. We package the ASh experience, select the apps and prepare offline installation media. We develop Homburg Support Tool separately.</p>
+<small>Neither edition is an official release of, sponsored by or endorsed by either upstream project. Homburg does not own either name. <a href="https://docs.rockylinux.org/teams/web_design/branding/">Rocky Linux™</a> is a trademark of the Rocky Enterprise Software Foundation. <a href="https://fedoraproject.org/wiki/Legal/Licenses/LicenseAgreement20">Fedora</a> is a trademark of Red Hat, Inc.</small>
+</div><div class="wrap bar"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"><a href="#overview">Back to top ↑</a></div></footer>
+<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close screenshot">×</button></form><div class="viewer"><img alt=""></div><div><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div></dialog>
+</body></html>

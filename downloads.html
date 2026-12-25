@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads · Homburg Linux</title>
+<meta name="description" content="Find Homburg Linux installers, ASh Desktop, Widget Studio and its sample widget, Homburg Support Tool and Fleet Server.">
+<link rel="icon" href="assets/HomburgMark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="overview">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 13h18"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="index.html"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
+<nav id="nav" aria-label="Main">
+<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a>
+</nav>
+<a class="btn" aria-current="page" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main class="catalog">
+<section class="hero"><div class="wrap">
+<h1>Downloads</h1>
+<p>Choose a Homburg Linux edition or find the tools for your existing desktop.</p>
+</div></section>
+<div class="tour"><a href="#linux">Homburg Linux</a><a href="#ash-desktop">ASh Desktop</a><a href="#widget-studio">Widget Studio</a><a href="#support-tool">Support Tool</a><a href="#fleet-server">Fleet</a></div>
+<div class="wrap catalog-list">
+<section id="linux">
+<h2><img src="assets/HomburgMark.svg" alt="">Homburg Linux</h2>
+<p>Install Homburg Linux with the ASh desktop and a selection of apps. Both offline-r7 ISO images run on x86_64 computers and can be written to a USB drive.</p>
+<a class="link" href="index.html#editions">Compare editions <svg><use href="#arrow"/></svg></a>
+<div id="enterprise" class="row"><h3>Enterprise 10.3<small>Rocky Linux 10.3 base · Long-term support · 2.2 GiB</small></h3><a data-download="enterprise.sha256" hidden download>SHA-256</a><a class="btn" data-download="enterprise.iso" hidden download><svg><use href="#download"/></svg>Download ISO</a><span hidden>Download unavailable</span></div>
+<div id="pulse" class="row"><h3>Pulse 45<small>Fedora 45 base · Frequent feature updates · 2.9 GiB</small></h3><a data-download="pulse.sha256" hidden download>SHA-256</a><a class="btn" data-download="pulse.iso" hidden download><svg><use href="#download"/></svg>Download ISO</a><span hidden>Download unavailable</span></div>
+<details><summary>How to install from USB</summary><ol>
+<li>Download the ISO and its SHA-256 file into the same folder. On Linux, run <code>sha256sum -c filename.iso.sha256</code> with the downloaded checksum filename. Continue only if the check passes.</li>
+<li>Back up your computer. Use an image writer to write the ISO to a spare USB drive. This erases the USB drive.</li>
+<li>Boot the USB drive in UEFI mode and choose <b>Test this media &amp; install Homburg</b>. Wait for the media and package checks to finish.</li>
+<li>Confirm the installation drive by model and size. Create an administrator and review partition changes before starting installation. Remove the USB drive when you reboot.</li>
+</ol></details>
+</section>
+<section id="ash-desktop">
+<h2><img src="assets/ash65/logo.svg" alt="">ASh Desktop</h2>
+<p>Add a launcher, floating shelf, window snapping and desktop widgets to GNOME. Choose the build for your operating system. Both Homburg Linux installers already include ASh.</p>
+<a class="link" href="ash.html">Explore ASh Desktop <svg><use href="#arrow"/></svg></a>
+<div data-packages="ash" hidden></div>
+</section>
+<section id="widget-studio">
+<h2><img src="assets/studio/icon.svg" alt="">Homburg Widget Studio</h2>
+<p>Design and save custom widgets in the EL10 editor. To publish them on your desktop, install the Studio-compatible build of ASh. The offline installers include a build of ASh that supports basic widgets only.</p>
+<a class="link" href="studio.html">See how to build a widget <svg><use href="#arrow"/></svg></a>
+<div data-packages="studio" hidden></div>
+<div class="row"><h3>Desk companion<small>Editable .widget.json sample with local system readings and a Files shortcut.</small></h3><a class="btn" data-download="studio.sample" hidden download><svg><use href="#download"/></svg>Download .widget.json</a></div>
+</section>
+<section id="support-tool">
+<h2><img src="assets/support-icon.svg" alt="">Homburg Support Tool</h2>
+<p>Connect to one Linux workstation over SSH, investigate problems and apply a configuration profile. Choose the testing build for the computer you’ll run the support console on.</p>
+<a class="link" href="support.html">Explore Support Tool <svg><use href="#arrow"/></svg></a>
+<div data-packages="support" hidden></div>
+</section>
+<section id="fleet-server">
+<h2><img src="assets/fleet/icon.svg" alt="">Homburg Fleet</h2>
+<p>Host a web console to manage groups of Linux machines, assign profiles and schedule updates. Administrators create client packages for enrolled computers inside their own Fleet console.</p>
+<a class="link" href="fleet.html">Tour Fleet <svg><use href="#arrow"/></svg></a>
+<div data-packages="fleet" hidden></div>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap credit" id="credits">
+<h3>Standing on the shoulders of open source</h3>
+<p>The <a href="https://rockylinux.org/">Rocky Linux community</a> and the <a href="https://fedoraproject.org/">Fedora Project</a> build, test and maintain the distributions behind Enterprise and Pulse. Their contributors deserve the credit for that work. We also thank the <a href="https://www.gnome.org/">GNOME community</a> for the desktop that makes ASh possible.</p>
+<p>Homburg makes independent community spins. We package the ASh experience, select the apps and prepare offline installation media. We develop Homburg Support Tool separately.</p>
+<small>Neither edition is an official release of, sponsored by or endorsed by either upstream project. Homburg does not own either name. <a href="https://docs.rockylinux.org/teams/web_design/branding/">Rocky Linux™</a> is a trademark of the Rocky Enterprise Software Foundation. <a href="https://fedoraproject.org/wiki/Legal/Licenses/LicenseAgreement20">Fedora</a> is a trademark of Red Hat, Inc.</small>
+</div><div class="wrap bar"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"><a href="#overview">Back to top ↑</a></div></footer>
+<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close screenshot">×</button></form><div class="viewer"><img alt=""></div><div><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div></dialog>
+</body></html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Homburg Linux</title>
+  <g fill="#2e3436">
+    <path d="M48 120 58 66Q64 38 93 43C121 48 135 48 163 43Q192 38 198 66L208 120Q128 145 48 120Z"/>
+    <path fill="#95234a" d="M46 129Q128 154 210 129L216 161Q128 194 40 161Z"/>
+    <path d="M11 141C53 203 203 203 245 141Q252 132 251 147C246 191 193 214 128 214S10 191 5 147Q4 132 11 141Z"/>
+    <g fill="#fff6df" transform="translate(162 141) rotate(-9) scale(1.16)">
+  <path d="M2 18 10 4a2.3 2.3 0 0 1 4 0l8 14a1.6 1.6 0 0 1-1.4 2.4h-2.4L12 9.2 5.8 20.4H3.4A1.6 1.6 0 0 1 2 18Z"/>
+  <rect x="9.25" y="15" width="5.5" height="5.5" rx="1.6"/>
+    </g></g></svg>
