@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "enterprise": {
     "iso": {
       "enabled": false,
@@ -28,13 +28,13 @@
   },
   "packages": {
     "ash": {
-      "ASh Desktop · EL10": {
-        "enabled": false,
-        "url": ""
+      "ASh Desktop 75 · Enterprise 10 (Rocky Linux 10)": {
+        "enabled": true,
+        "url": "https://repo.homburglinux.com/enterprise/10/stable/x86_64/Packages/ash-desktop-75-1.el10.noarch.rpm"
       },
-      "ASh Desktop · Fedora 45": {
-        "enabled": false,
-        "url": ""
+      "ASh Desktop 75 · Pulse 45 (Fedora 45)": {
+        "enabled": true,
+        "url": "https://repo.homburglinux.com/pulse/45/stable/x86_64/Packages/ash-desktop-75-1.fc45.noarch.rpm"
       }
     },
     "support": {
@@ -49,10 +49,6 @@
     },
     "studio": {
       "Homburg Widget Studio · EL10": {
-        "enabled": false,
-        "url": ""
-      },
-      "ASh Desktop with Widget Studio support · EL10": {
         "enabled": false,
         "url": ""
       }

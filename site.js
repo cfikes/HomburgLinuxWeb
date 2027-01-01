@@ -174,9 +174,9 @@ async function loadDownloads() {
   if (location.protocol === 'file:') {
     // Browsers restrict local JSON reads. Preview the catalog without live URLs.
     const labels = {
-      ash: ["ASh Desktop · EL10", "ASh Desktop · Fedora 45"],
+      ash: ["ASh Desktop 75 · Enterprise 10 (Rocky Linux 10)", "ASh Desktop 75 · Pulse 45 (Fedora 45)"],
       support: ["Homburg Support Tool · EL10", "Homburg Support Tool · Fedora 45"],
-      studio: ["Homburg Widget Studio · EL10", "ASh Desktop with Widget Studio support · EL10"],
+      studio: ["Homburg Widget Studio · EL10"],
       fleet: ["Homburg Fleet Server"],
     };
     config = {enabled: false, packages: {}};
