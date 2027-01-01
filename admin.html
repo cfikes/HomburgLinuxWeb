@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Documentation · Homburg Linux</title>
+<meta name="description" content="Step-by-step guides for Homburg Linux administrators. Install a workstation, configure ASh, publish widgets and manage computers and network services with Support Tool, Fleet and Cockpit.">
+<link rel="icon" href="assets/HomburgMark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="admin.css">
+<script defer src="admin.js"></script>
+</head>
+<body id="overview">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 13h18"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="index.html"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
+<nav id="nav" aria-label="Main">
+<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a><a href="admin.html">Admin Documentation</a>
+</nav>
+<a class="btn" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+
+<main class="manual">
+<div class="hero"><div class="wrap">
+<h1>Admin <span>Documentation</span></h1>
+<p>Set up desktops, manage devices with Fleet and run network services in Cockpit.</p>
+<label class="lookup" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" aria-label="Search admin guides" placeholder="Search guides, settings and commands" autocomplete="off">
+</label>
+<div class="manual-jumps"><a href="#fleet">Fleet administration →</a><a href="#cockpit">Cockpit applications →</a></div>
+</div></div>
+<div class="wrap library">
+<aside hidden>
+<h2>Browse by product</h2>
+<div id="topics" role="group" aria-label="Filter guides by product"></div>
+</aside>
+<div id="guides">
+<div class="results" hidden><span role="status"></span><button type="button" hidden>Clear filters</button></div>
+
+
+<section data-topic="linux" id="linux">
+<h2><img src="assets/HomburgMark.svg" width="38" height="38" alt="">Homburg Linux</h2>
+<details id="verify-iso" name="guide">
+<summary><strong>Verify an installer before writing a USB drive</strong><span>Check an Enterprise or Pulse ISO against its SHA-256 checksum.</span></summary>
+<div class="instructions">
+<ol>
+<li>Choose an edition on the <a href="index.html#editions">comparison page</a>. Enterprise follows Rocky Linux’s longer lifecycle. Pulse follows Fedora’s faster release schedule.</li>
+<li>When the media is available, get the ISO and its matching <strong>SHA-256</strong> file from <a href="downloads.html#linux">Downloads</a>. Put both in one folder. Keep the original ISO filename.</li>
+<li>Open a terminal in that folder. Run <code>sha256sum -c filename.iso.sha256</code>, replacing <code>filename.iso.sha256</code> with the exact checksum filename.</li>
+</ol>
+<p class="verify"><strong>Look for OK</strong> beside the expected ISO. If the file is missing, check its name and folder. If verification fails, stop and download the matching pair again before writing the USB drive.</p>
+<p><a href="#install-usb">Install from USB →</a></p>
+<a class="permalink" href="#verify-iso">Link to this guide</a>
+</div>
+</details>
+<details id="install-usb" name="guide">
+<summary><strong>Install Homburg Linux from USB</strong><span>Prepare a bootable drive and check the first sign-in on a pilot workstation.</span></summary>
+<div class="instructions">
+<ol>
+<li>Back up the target computer and anything on the USB drive. <a href="#verify-iso">Verify the ISO</a> before continuing.</li>
+<li>In a disk image writer, select the ISO as the source and the spare USB drive as the destination. Check its model and capacity before writing. <strong>Writing the image erases the USB drive.</strong></li>
+<li>Start the test computer from the USB drive in UEFI mode. Choose <strong>Test this media &amp; install Homburg</strong>. Wait for the media check to pass.</li>
+<li>Choose the internal installation disk by model and size. Review all partition changes and account settings before starting installation. After installation, remove the USB drive and restart.</li>
+</ol>
+<a class="zoom" href="assets/ash65/office.jpg"><img loading="lazy" src="assets/ash65/office.jpg" alt="Example of an ASh desktop with a floating shelf and widgets"></a>
+<p class="verify"><strong>First sign-in</strong> · Confirm the expected edition in Settings, check network access and launch an app from the ASh shelf. If the installer opens again, check the boot order and remove the USB drive.</p>
+<p><a href="#snap-windows">Try the window manager →</a></p>
+<a class="permalink" href="#install-usb">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="ash" id="ash">
+<h2><img src="assets/ash65/logo.svg" width="38" height="38" alt="">ASh Desktop</h2>
+<details id="snap-windows" name="guide">
+<summary><strong>Arrange and restore a window group</strong><span>Use the Snap Bar and Snap Assist to set up a two-app workspace.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open two resizable apps, such as Files and Text Editor, on the same display and workspace.</li>
+<li>Drag the first window by its title bar to the top center of the display. Keep dragging over a two-pane layout on the <strong>Snap Bar</strong>. Release over the first region when its preview appears.</li>
+<li>In <strong>Snap Assist</strong>, select the second app’s thumbnail. Press <kbd>Space</kbd> to skip a region or <kbd>Esc</kbd> to finish.</li>
+<li>Drag the shared edge to resize the panes together. Minimize the pair, hover over a grouped app on the shelf and choose <strong>Restore group</strong>.</li>
+</ol>
+<a class="zoom" href="assets/group.jpg"><img loading="lazy" src="assets/group.jpg" alt="Two running applications arranged together on the ASh desktop"></a>
+<p class="verify"><strong>Missing a thumbnail?</strong> Check the other app’s workspace and monitor. If no suggestions appear, check whether Snap Assist is enabled in the desktop profile.</p>
+<p><a href="ash.html#snap">Explore snap layouts →</a></p>
+<a class="permalink" href="#snap-windows">Link to this guide</a>
+</div>
+</details>
+<details id="pin-files" name="guide">
+<summary><strong>Pin documents and folders to Quick Files</strong><span>Keep frequently used files within reach without moving them.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Quick Files</strong> on the shelf. Right-click a recent download and choose <strong>Pin</strong>, or drag a local document onto the Quick Files button.</li>
+<li>For a directory, choose <strong>+ → Pin Folders…</strong> and select the folder. You can also drag the folder onto Quick Files.</li>
+<li>Open the pinned item. Reorder cards by dragging them or using <kbd>Ctrl</kbd> with the up or down arrow.</li>
+</ol>
+<a class="zoom" href="assets/ash65/quick.jpg"><img loading="lazy" src="assets/ash65/quick.jpg" alt="Quick Files showing a pinned Projects folder and a document"></a>
+<p class="verify"><strong>Remove a shortcut</strong> by right-clicking the pinned document and choosing <strong>Unpin</strong>. The original stays in its folder.</p>
+<p><a href="ash.html#quick-files">See Quick Files examples →</a></p>
+<a class="permalink" href="#pin-files">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="studio" id="studio">
+<h2><img src="assets/studio/icon.svg" width="38" height="38" alt="">Widget Studio</h2>
+<details id="publish-widget" name="guide">
+<summary><strong>Create and publish a desktop widget</strong><span>Save an editable design and update the copy running on ASh.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Homburg Widget Studio</strong> on EL10. You can edit without ASh. Publishing requires a <a href="downloads.html#ash-desktop">compatible ASh desktop</a> on the same machine.</li>
+<li>Choose <strong>New</strong> and select a template. Add a clock or a system reading to the preview. Choose the name, size and palette under <strong>Widget</strong>.</li>
+<li>Use <strong>Save As</strong> to save a <code>.widget.json</code> file. Before sharing it, check feed addresses and application targets. Saved URLs can contain private tokens.</li>
+<li>Choose <strong>Add to Desktop</strong>. Review the targets, then check the widget on the desktop. To change it, right-click the desktop widget, open <strong>Settings</strong>, edit and choose <strong>Update Desktop</strong>.</li>
+</ol>
+<a class="zoom" href="assets/studio/desk-published.jpg"><img loading="lazy" src="assets/studio/desk-published.jpg" alt="Widget Studio with the Desk companion design published"></a>
+<p class="verify"><strong>Still seeing the old design?</strong> Saving a file and updating the live widget are separate actions. Check that the installed ASh build supports Studio designs.</p>
+<p><a href="studio.html#build">Follow the illustrated walkthrough →</a></p>
+<a class="permalink" href="#publish-widget">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="support" id="support">
+<h2><img src="assets/support-icon.svg" width="38" height="38" alt="">Support Tool</h2>
+<details id="create-profile" name="guide">
+<summary><strong>Build an ASh profile for a classroom</strong><span>Choose which preferences students can change and which settings stay fixed.</span></summary>
+<div class="instructions">
+<ol>
+<li>In <strong>Homburg Support Tool → Profiles</strong>, create a profile named Classroom desktop. Describe which workstations should receive it.</li>
+<li>Select <strong>Add Configuration Step → ASh Desktop settings</strong>. Use an existing ASh step if the profile already has one.</li>
+<li>Choose <strong>Shelf position → Bottom → Enforce this value</strong>. For shelf size, choose <strong>Large</strong> and <strong>Set a default</strong>. Students can change the size, while the shelf stays at the bottom.</li>
+<li>For a floating shelf, turn on both <strong>Rounded shelf</strong> and <strong>Floating shelf</strong>. Leave unrelated settings unmanaged. Save a profile version.</li>
+</ol>
+<a class="zoom" href="assets/profiles/profile-shelf-position.jpg"><img loading="lazy" src="assets/profiles/profile-shelf-position.jpg" alt="Shelf position and policy choices in the ASh profile editor"></a>
+<p class="verify"><strong>Check the saved step</strong> for the expected defaults and locks. A snapped or maximized window temporarily closes the floating gap on its display.</p>
+<p><a href="#apply-profile">Test the profile on one workstation →</a></p>
+<a class="permalink" href="#create-profile">Link to this guide</a>
+</div>
+</details>
+<details id="apply-profile" name="guide">
+<summary><strong>Compare and apply a saved profile</strong><span>Review the destination and configuration changes before using Ansible.</span></summary>
+<div class="instructions">
+<ol>
+<li>Choose a pilot workstation under <strong>Machines</strong> or use <strong>Manual Connect</strong>. Confirm the host and user in the header and verify that you have authorized SSH and sudo access.</li>
+<li>Open <strong>Configuration → Apply Profile</strong>. Select the saved profile and revision, then choose <strong>Compare with Device</strong>.</li>
+<li>Review each difference. An ASh step replaces the policy previously managed by this tool. Preserve any settings you still need before continuing.</li>
+<li>Choose <strong>Review and Apply…</strong>. Check the destination and step order, select the credentials for this operation and confirm <strong>Apply Profile</strong>.</li>
+</ol>
+<a class="zoom" href="assets/profiles/profile-review.jpg"><img loading="lazy" src="assets/profiles/profile-review.jpg" alt="Review of an example profile deployment to a classroom computer"></a>
+<p class="verify"><strong>Verify the result</strong> in Activity and compare again. Check the actual user session for the expected shelf position and lock. If a setting is unavailable, check the installed ASh package before retrying.</p>
+<p><a href="support.html">See the Support Tool walkthrough →</a></p>
+<a class="permalink" href="#apply-profile">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="fleet" id="fleet">
+<h2><img src="assets/fleet/icon.svg" width="38" height="38" alt="">Homburg Fleet</h2>
+<p class="scope">Start with one pilot workstation, then review group changes and maintenance windows. For app approvals and announcements, see <a href="#self-service">Self Service</a>.</p>
+<details id="fleet-server" name="guide">
+<summary><strong>Set up a Fleet Server pilot</strong><span>Choose a local rehearsal or a networked pilot before initializing a new site.</span></summary>
+<div class="instructions">
+<ol>
+<li>Prepare an x86_64 host with rootless Podman and a dedicated unprivileged Fleet account. Reserve a stable private address for a networked pilot. Leave space for the server image and two additional copies of the data for migrations.</li>
+<li>Install the verified <strong>homburg-fleet-server</strong> RPM through DNF from your approved Homburg channel. This stages the server kit. Sign in as the Fleet service account and run <code>homburg-fleetctl version</code> to check for an existing active site.</li>
+<li>For a <strong>new site only</strong>, run <code>homburg-fleetctl install</code> for a local rehearsal. For a pilot with remote clients, use <code>homburg-fleetctl install --lan ADDRESS/PREFIX</code> instead. Replace the placeholder with the host’s reserved private IPv4 address and interface prefix. Limit access to the intended pilot network.</li>
+<li>Follow the prompts to create the first administrator. Run <code>homburg-fleetctl status</code> as the site owner. Open the local console on the host at <code>http://127.0.0.1:8080/</code> or use the trusted HTTPS address reported for the LAN site.</li>
+</ol>
+
+<p class="verify"><strong>Before enrollment</strong>, confirm the console shows the intended site and the LAN address is reachable from the pilot network. A loopback-only rehearsal cannot enroll remote machines. Keep existing sites on the upgrade path.</p>
+<p><a href="#fleet-package">Prepare a pilot client →</a></p>
+<a class="permalink" href="#fleet-server">Link to this guide</a>
+</div>
+</details>
+<details id="fleet-package" name="guide">
+<summary><strong>Prepare a signed Fleet Client package</strong><span>Build a manual enrollment RPM for a small group of test machines.</span></summary>
+<div class="instructions">
+<ol>
+<li>In the trusted HTTPS console, open <strong>Machines → Machine Groups</strong>. Create a manual pilot group. Review its permissions under <strong>Settings → Client Permissions</strong> before assigning computers.</li>
+<li>Open <strong>Enrollment → Client Packages → Create Client Package</strong>. Check the HTTPS address, embedded certificate authority and target architecture. Select <strong>Manual approval</strong> and scope the build to the pilot group.</li>
+<li>Download the RPM and public signing key. Treat the package as private enrollment material. Confirm the signing fingerprint with your administrator through a separate trusted channel.</li>
+<li>On the pilot workstation, import the verified key using <code>sudo rpm --import homburg-fleet.asc</code>. Run <code>rpm -Kv package.rpm</code>, substituting the downloaded filename. Continue only if the expected signature verifies. Install with <code>sudo dnf install ./package.rpm</code> using the same filename.</li>
+</ol>
+<a class="zoom" href="assets/fleet/packages.jpg"><img loading="lazy" src="assets/fleet/packages.jpg" alt="Fleet Client Packages with a list of builds and the create action"></a>
+<p class="verify"><strong>Check Enrollment</strong> for the pending machine. Stop if the origin, signing fingerprint or certificate differs from what you expected. Each device needs its own identity. Never clone an enrolled installation.</p>
+<p><a href="#approve-enrollment">Approve the expected machine →</a></p>
+<a class="permalink" href="#fleet-package">Link to this guide</a>
+</div>
+</details>
+<details id="approve-enrollment" name="guide">
+<summary><strong>Approve a pending Fleet enrollment</strong><span>Match a manual enrollment request to a physical workstation.</span></summary>
+<div class="instructions">
+<ol>
+<li>Start with a pilot machine whose Fleet Client has submitted a manual enrollment request. Obtain the machine ID, serial number and client identity fingerprint directly from trusted provisioning records or the workstation.</li>
+<li>In the Fleet console, open <strong>Enrollment</strong> and locate the pending request. Compare all three identifiers. A matching hostname alone is insufficient.</li>
+<li>If the identifiers match, approve the request. Wait for the client to check in, then open <strong>Machines</strong> and select the enrolled computer.</li>
+<li>Check its last report, hardware and operating system. Use <strong>Edit asset</strong> to record the asset tag and assigned user.</li>
+</ol>
+<a class="zoom" href="assets/fleet/machine.jpg"><img loading="lazy" src="assets/fleet/machine.jpg" alt="Fleet machine overview showing hardware, system information and check-in status"></a>
+<p class="verify"><strong>Unexpected identity?</strong> Leave the request unapproved and investigate the mismatch. If inventory is missing after approval, check the workstation’s connectivity and last check-in.</p>
+<p><a href="#find-app">Review installed applications →</a></p>
+<a class="permalink" href="#approve-enrollment">Link to this guide</a>
+</div>
+</details>
+<details id="fleet-groups" name="guide">
+<summary><strong>Change one machine’s group membership</strong><span>Review the profiles a computer will gain or lose before moving it.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Machines</strong>, choose the computer and confirm its asset tag and last check-in. Open <strong>Groups</strong> and check the current manual and automatic memberships.</li>
+<li>Select <strong>Add to Groups</strong> to choose a manual group. To leave a group, select the manual membership and choose <strong>Actions → Remove from Groups</strong>. For a Smart Group, inspect its rule and the matching inventory instead.</li>
+<li>Review the affected assignments. Check for <strong>Remove on Removal</strong> before confirming because leaving the group can uninstall managed applications.</li>
+<li>Confirm for the selected computer. Reopen the Groups tab and check the profile list after the next check-in.</li>
+</ol>
+<a class="zoom" href="assets/fleet/machine-groups.jpg"><img loading="lazy" src="assets/fleet/machine-groups.jpg" alt="Manual and automatic memberships for a classroom machine"></a>
+<p class="verify"><strong>Unexpected membership?</strong> Check the Smart Group rule, current inventory and any asset edits. All Machines is automatic. If membership changed during review, review the new scope again.</p>
+<p><a href="#fleet-profile">Review profile assignments →</a></p>
+<a class="permalink" href="#fleet-groups">Link to this guide</a>
+</div>
+</details>
+<details id="fleet-profile" name="guide">
+<summary><strong>Roll out an ASh profile to a pilot group</strong><span>Review effective settings and catch conflicting assignments before expanding the rollout.</span></summary>
+<div class="instructions">
+<ol>
+<li>In <strong>Profiles</strong>, open or import the classroom profile. Use <strong>Check Profile</strong>, inspect its enabled steps and publish the intended revision. Confirm that the pilot clients permit signed ASh profiles.</li>
+<li>Open the pilot group and choose <strong>Assign Profile</strong>. Select the published version and inspect the proposed settings, locks, rollout and removal behavior.</li>
+<li>Check every machine in the review. For <strong>Review</strong>, check inventory age and connectivity. For <strong>Blocked</strong>, inspect client permissions and prerequisites. For <strong>Conflict</strong>, open the competing assignment and resolve overlapping settings.</li>
+<li>Confirm the full target list. Filtering the review changes only what is displayed. After the clients check in, open <strong>Profiles → Compliance</strong> and compare the reported results with an actual user session.</li>
+</ol>
+<a class="zoom" href="assets/fleet/profile-picker.jpg"><img loading="lazy" src="assets/fleet/profile-picker.jpg" alt="Selecting a published profile for the Classrooms group"></a>
+<p class="verify"><strong>Before expanding</strong>, confirm that the required setting is locked and the user can change preferences intended as defaults. Group assignments also apply to future members.</p>
+<p><a href="#create-profile">Review the classroom profile example →</a></p>
+<a class="permalink" href="#fleet-profile">Link to this guide</a>
+</div>
+</details>
+<details id="fleet-patching" name="guide">
+<summary><strong>Schedule RPM scans and installations</strong><span>Give your team time to review available updates before maintenance starts.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Software → Patch Management</strong>. Check available updates and the group’s RPM patch permission. Start with a pilot group whose machines are likely to be online.</li>
+<li>Choose <strong>Schedule updates</strong> and select a scan. Enter the local start time, time zone and window. Use <strong>Once</strong> for a single plan or choose a repeat interval. A blank start on a one-time plan means the next eligible check-in.</li>
+<li>Review the scan results. Create a separate installation schedule for the approved maintenance window. Check the group and rollout percentage again. A recurring schedule evaluates membership at each run.</li>
+<li>Open <strong>Schedules</strong> to review the next run or skip a window. Use <strong>Plans</strong> to inspect work already created. Schedule any required restarts separately.</li>
+</ol>
+<a class="zoom" href="assets/fleet/patch-schedules.jpg"><img loading="lazy" src="assets/fleet/patch-schedules.jpg" alt="Separate repeating RPM scan and installation schedules"></a>
+<p class="verify"><strong>Missing a result?</strong> An offline machine must check in before the window closes. Compare the next inventory with the approved package list. The patch job does not reboot the computer.</p>
+<p><a href="#announce-maintenance">Notify users before maintenance →</a></p>
+<a class="permalink" href="#fleet-patching">Link to this guide</a>
+</div>
+</details>
+<details id="fleet-backups" name="guide">
+<summary><strong>Check Fleet backup health before an upgrade</strong><span>Distinguish a recent attempt from a verified backup and a working timer.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Server → Backup health</strong>. Review the database snapshot and full server backup separately. Record the last attempt, last verification, next UTC run and retained backup count.</li>
+<li>Check the host heartbeat. If the console reports <strong>Setup required</strong> or <strong>Timer overdue</strong>, sign in as the Fleet service owner and run <code>systemctl --user list-timers --all</code>. Confirm the configured timer is present and active.</li>
+<li>For <strong>Overdue</strong>, compare the scheduled window with host uptime and the system clock. For <strong>Check run</strong>, inspect the previous operation before starting another.</li>
+<li>Before an upgrade, retain a verified encrypted backup off the server and the exact signed package needed for recovery. Test restoration on an isolated replacement host.</li>
+</ol>
+<a class="zoom" href="assets/fleet/backup-recovery.jpg"><img loading="lazy" src="assets/fleet/backup-recovery.jpg" alt="Fleet backup schedules, retention and recovery settings"></a>
+<p class="verify"><strong>Do not run two live copies of a site.</strong> Check recovery access before maintenance. A stopped Fleet server cannot send its own health alerts, so monitor the host timer independently.</p>
+<p><a href="#fleet-server">Review server prerequisites →</a></p>
+<a class="permalink" href="#fleet-backups">Link to this guide</a>
+</div>
+</details>
+<details id="find-app" name="guide">
+<summary><strong>Find machines running an older app release</strong><span>Narrow software inventory by group, package format and version.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Software → Applications</strong> and select the group you want to investigate. Search for the application name.</li>
+<li>Filter by <strong>RPM</strong> or <strong>Flatpak</strong>. Choose <strong>Multiple versions</strong> to find applications with different releases in the selected group.</li>
+<li>Choose the application name to see machines across releases, or select a version to see only the computers reporting that release.</li>
+<li>Open a matching machine and check its last inventory report before including it in an update plan.</li>
+</ol>
+<a class="zoom" href="assets/fleet/software-home.jpg"><img loading="lazy" src="assets/fleet/software-home.jpg" alt="Fleet software inventory showing different releases of an application"></a>
+<p class="verify"><strong>Check for stale inventory.</strong> An offline computer can still appear with its last reported version. Confirm the version after its next inventory report.</p>
+<p><a href="fleet.html#software">Explore patch scheduling →</a></p>
+<a class="permalink" href="#find-app">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="self-service" id="self-service">
+<h2><img src="assets/fleet/icon.svg" width="38" height="38" alt="">Self Service</h2>
+<details id="publish-app" name="guide">
+<summary><strong>Offer an app through Self Service</strong><span>Make an application available to a pilot group and review install requests.</span></summary>
+<div class="instructions">
+<ol>
+<li>In Fleet, open <strong>Self Service → Catalog → Publish item</strong>. Select a repository app, uploaded RPM or Flatpak. Confirm its source and provide a recognizable display name and description.</li>
+<li>Choose a pilot group. Select <strong>Required Approval</strong> for a reviewed install, or <strong>Auto Approved</strong> for an app people may install directly. Confirm the audience and publish.</li>
+<li>Open <strong>Client preview</strong> and choose an enrolled pilot machine. Verify the offer is available. Previewing does not submit a request.</li>
+<li>On the workstation, open <strong>Homburg Self Service → Catalog</strong>. For a reviewed install choose <strong>Request install</strong>. In Fleet, open <strong>Requests → Review</strong> and check the source and target before approving.</li>
+</ol>
+<a class="zoom" href="assets/fleet/store-catalog.jpg"><img loading="lazy" src="assets/fleet/store-catalog.jpg" alt="Desktop Self Service catalog with install and request options"></a>
+<p class="verify"><strong>Verify installation</strong> through the resulting job and the next software inventory. If an item is missing, check group membership and client permissions in the preview.</p>
+<p><a href="#announce-maintenance">Send a maintenance notice →</a></p>
+<a class="permalink" href="#publish-app">Link to this guide</a>
+</div>
+</details>
+<details id="announce-maintenance" name="guide">
+<summary><strong>Send a maintenance announcement</strong><span>Tell a group when updates will run and how to prepare.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Self Service → Announcements → Publish item</strong> in Fleet. Confirm the type is <strong>Announcement</strong>.</li>
+<li>Write a short title and message. Include the maintenance window, time zone, affected apps and when users should save their work.</li>
+<li>Choose the target group and review its scope before publishing. Anyone using an eligible computer can read the notice.</li>
+<li>Open <strong>Homburg Self Service → Announcements</strong> on a pilot computer and open the message. After maintenance, select the notice in Fleet and choose <strong>Actions → Withdraw</strong>.</li>
+</ol>
+<a class="zoom" href="assets/fleet/store-announcement-message.jpg"><img loading="lazy" src="assets/fleet/store-announcement-message.jpg" alt="An opened maintenance announcement in Homburg Self Service"></a>
+<p class="verify"><strong>Read status is local.</strong> Opening the message clears its unread marker for that Linux account. Fleet receives no read receipt.</p>
+<p><a href="fleet.html#self-service">Tour Self Service →</a></p>
+<a class="permalink" href="#announce-maintenance">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section id="cockpit" data-topic="cockpit">
+<h2><img src="assets/HomburgMark.svg" width="38" height="38" alt="">Cockpit Applications</h2>
+<p class="scope">These server applications are test builds for Homburg Enterprise 10. Each one manages the host selected in Cockpit. Start with an isolated network and one test device. The screenshots use example data.</p>
+<details id="cockpit-start" name="guide">
+<summary><strong>Get started with Cockpit server applications</strong><span>Install a server module and learn which changes take effect immediately.</span></summary>
+<div class="instructions">
+<ol>
+<li>Use an Enterprise 10 pilot server with Cockpit web access and the required package repositories. Confirm the selected host and your administrative access. Keep a separate management connection available during network changes.</li>
+<li>Choose the approved test RPM for the role. The package names are <code>cockpit-homburg-dhcp</code>, <code>cockpit-homburg-dns</code>, <code>cockpit-homburg-ca</code> and <code>cockpit-homburg-radius</code>. Install only the module needed on this host with <code>sudo dnf install ./package.rpm</code>, replacing the filename with the verified local RPM.</li>
+<li>Run <code>cockpit-bridge --packages | grep homburg</code> on the host. Reload Cockpit and open the new application. Review the deployed configuration and running state before editing.</li>
+<li>Use <strong>Save Draft</strong> to keep pending work under your account on that host. <strong>Apply Settings</strong> opens a review. Check the full comparison and validate the intended changes before confirming. Reconcile a stale draft with the current host settings.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/overview.jpg"><img loading="lazy" src="assets/cockpit/overview.jpg" alt="DHCP overview showing deployed settings and service state"></a>
+<p class="verify"><strong>Service controls act immediately.</strong> Plan starts, restarts and firewall changes separately. An application can reload an already running service when applying a change. Check the resulting service status before testing a client.</p>
+<p><a href="#dhcp-scope">Configure a pilot subnet →</a></p>
+<a class="permalink" href="#cockpit-start">Link to this guide</a>
+</div>
+</details>
+<details id="dhcp-scope" name="guide">
+<summary><strong>DHCP · Configure a Kea IPv4 scope</strong><span>Choose a listening interface, define a lease pool and reserve an address for a printer.</span></summary>
+<div class="instructions">
+<ol>
+<li>On <strong>DHCP → Overview</strong>, check the active service, scopes and interfaces. Verify that no other DHCP server is serving the isolated test subnet.</li>
+<li>Choose <strong>Edit settings → Listening interface</strong>. Match the interface name and IPv4 address to the intended network. Set the default lease time.</li>
+<li>Under <strong>IPv4 scopes</strong>, choose <strong>Add scope</strong>. Enter the subnet, pool ranges and exclusions. Check the resulting pools. Set the gateway, DNS servers and any relay addresses for that network.</li>
+<li>Use <strong>Add reservation</strong> for the printer’s MAC and a free address within the subnet. Keep it outside the dynamic pool. Review the proposed Kea configuration in <strong>Apply Settings</strong> before confirming.</li>
+<li>Check the deployed settings and use <strong>Service</strong> to start Kea if needed. Renew one test client and look it up by MAC under <strong>Leases</strong>.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/scope.jpg"><img loading="lazy" src="assets/cockpit/scope.jpg" alt="Adding an IPv4 scope with a subnet, pool and gateway"></a>
+<p class="verify"><strong>Verify</strong> the assigned address, gateway, DNS servers and lease duration on the client. Test the reserved device separately. If the lease list is temporarily empty, refresh it after file rotation.</p>
+<p><a href="#dns-records">Create matching DNS records →</a></p>
+<a class="permalink" href="#dhcp-scope">Link to this guide</a>
+</div>
+</details>
+<details id="dns-records" name="guide">
+<summary><strong>DNS · Create forward and reverse records</strong><span>Configure a BIND zone and a matching A and PTR record on the primary server.</span></summary>
+<div class="instructions">
+<ol>
+<li>On the primary DNS host, choose <strong>Zones → Add zone → Forward lookup</strong>. Enter a domain your organization controls, the full primary nameserver name, administrator email and record lifetime. Supply the nameserver address if it belongs to this zone.</li>
+<li>Add a <strong>Reverse IPv4 lookup</strong> zone for the client network. The form supports /8, /16 and /24 networks.</li>
+<li>In <strong>Records</strong>, select the forward zone. Add an A record for the host and its IPv4 address. Select the option to create a PTR in the matching reverse zone.</li>
+<li>Open <strong>Apply Settings</strong>. Check the proposed names, file paths and network access. After validation, confirm the service is running. A stopped BIND service stays stopped.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/add-record.jpg"><img loading="lazy" src="assets/cockpit/add-record.jpg" alt="Adding an A record with the matching reverse record option"></a>
+<p class="verify"><strong>Verify both directions.</strong> Query the hostname and the address against the intended DNS server. Review the PTR separately whenever you later change or remove the A record.</p>
+<p><a href="#dns-replication">Check the secondary server →</a></p>
+<a class="permalink" href="#dns-records">Link to this guide</a>
+</div>
+</details>
+<details id="dns-replication" name="guide">
+<summary><strong>DNS · Troubleshoot a stale secondary</strong><span>Compare authoritative zone serials before requesting another transfer.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>DNS → Replication → Check serials</strong> on the configured server. Look up the affected zone and compare the primary and secondary SOA serials.</li>
+<li>If a server is unavailable, check its listener, network reachability and query permissions. A failed query does not tell you which copy is newer.</li>
+<li>For a secondary that is behind, choose <strong>Refresh zone</strong> on that secondary or <strong>Notify peers</strong> on the primary. Confirm the action and allow time for a transfer.</li>
+<li>Check serials again and query the affected name on both authoritative servers. Repeat for the reverse zone if it also changed.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/replication.jpg"><img loading="lazy" src="assets/cockpit/replication.jpg" alt="Replication health table comparing primary and secondary zone serials"></a>
+<p class="verify"><strong>If the secondary is ahead</strong>, investigate the primary and its restore history before making changes. A matching serial alone does not verify the expected record value.</p>
+<p><a href="#dhcp-registration">Investigate a missing DHCP record →</a></p>
+<a class="permalink" href="#dns-replication">Link to this guide</a>
+</div>
+</details>
+<details id="dhcp-registration" name="guide">
+<summary><strong>DHCP · Diagnose a missing DNS registration</strong><span>Trace a lease through Kea D2 and distinguish a missing record from a name conflict.</span></summary>
+<div class="instructions">
+<ol>
+<li>Confirm the client has an active lease on a subnet configured for DNS registration. Keep temporary provisioning addresses out of DNS.</li>
+<li>In <strong>DHCP → DNS Registration</strong>, select <strong>Check DNS</strong>. Use <strong>Find lease</strong> with a hostname or address. Compare the forward and reverse results and inspect the latest failures.</li>
+<li>For a duplicate name or conflicting owner, give the conflicting device a unique hostname and renew its lease. Do not overwrite another device’s record.</li>
+<li>Use <strong>Retry</strong> only for an active lease with missing records and clear ownership on a supported D2 configuration. Allow time for the asynchronous update and replication.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/registration.jpg"><img loading="lazy" src="assets/cockpit/registration.jpg" alt="Kea registration checks and recent DNS update results"></a>
+<p class="verify"><strong>Check DNS again</strong> and confirm both authoritative servers return the expected name and address. Expired leases and unsupported registration policies need separate review.</p>
+<p><a href="#dns-replication">Compare DNS replicas →</a></p>
+<a class="permalink" href="#dhcp-registration">Link to this guide</a>
+</div>
+</details>
+<details id="ca-create" name="guide">
+<summary><strong>Certificate Authority · Create a standalone CA</strong><span>Initialize a new authority and verify its public certificate before distribution.</span></summary>
+<div class="instructions">
+<ol>
+<li>Use an approved, backed-up Enterprise 10 test host. Check <strong>Certificate Authority → Overview</strong> for an existing authority. This workflow supports one standalone root per host. Stop if a CA already exists.</li>
+<li>Select <strong>Create CA</strong>. Enter the organization, authority name, DNS domain and approved lifetime. Choose a revocation list URL only if you can publish and maintain the signed list at that address.</li>
+<li>Choose <strong>Add to Draft → Apply Settings</strong>. Review the proposed names and lifetime. Enter and confirm a unique CA passphrase in the console and confirm the creation.</li>
+<li>Back up the authority immediately. Store the passphrase separately. Use <strong>Download CA certificate</strong> to export the public <code>root.pem</code>.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/create.jpg"><img loading="lazy" src="assets/cockpit/create.jpg" alt="Standalone certificate authority form with example school values"></a>
+<p class="verify"><strong>Verify before distribution.</strong> Compare the downloaded certificate’s SHA-256 fingerprint with Overview through an independent trusted channel. A configured revocation URL alone does not start a publisher.</p>
+<p><a href="#ca-enrollment">Plan device certificate enrollment →</a></p>
+<a class="permalink" href="#ca-create">Link to this guide</a>
+</div>
+</details>
+<details id="ca-enrollment" name="guide">
+<summary><strong>Certificate Authority · Prepare an EAP-TLS device</strong><span>Choose a delivery method and prepare a one-time enrollment profile for a wired computer.</span></summary>
+<div class="instructions">
+<ol>
+<li>Confirm automatic signing, the publisher and the trusted RADIUS server certificate are ready on the standalone CA. Install the Enterprise device enrollment agent on the intended computer. Never clone its <code>/etc/homburg-eap</code> state.</li>
+<li>Open <strong>Managed devices</strong>. Use automatic delivery for managed SSH deployments or <strong>Approve prepared devices</strong> for machines prepared by imaging or MDM. For a single exception, choose <strong>Enroll device</strong>.</li>
+<li>Enter the computer’s unique full DNS name and select the trusted RADIUS server name. Choose <strong>Download profile</strong> and independently verify the root fingerprint.</li>
+<li>Deliver the single-use profile to that computer over a confidential, authenticated channel. Use it within 24 hours. Have the device agent generate the key on the computer and complete enrollment on the prepared network.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/devices.jpg"><img loading="lazy" src="assets/cockpit/devices.jpg" alt="Managed devices view with enrollment choices and device certificate status"></a>
+<p class="verify"><strong>Check the issued identity.</strong> Compare the installed certificate serial with Managed devices → Details. Check the renewal timer and test a fresh wired authentication before removing temporary enrollment access.</p>
+<p><a href="#radius-provisioning">Review the provisioning network →</a></p>
+<a class="permalink" href="#ca-enrollment">Link to this guide</a>
+</div>
+</details>
+<details id="ca-renew" name="guide">
+<summary><strong>Certificate Authority · Review a certificate replacement</strong><span>Identify the active serial and verify a replacement before retiring an old credential.</span></summary>
+<div class="instructions">
+<ol>
+<li>In <strong>Certificates</strong>, locate the certificate by name. Open <strong>Details</strong> and compare its serial, expiration, profile and names with the deployed service.</li>
+<li>For a planned manual replacement, check the existing renewal arrangement. Disable automatic renewal for that certificate before using <strong>Renew</strong>. Provide a fresh certificate signing request or generate a new key for the same profile and names.</li>
+<li>Deploy the replacement and test a new connection. Check the presented serial and restore the intended renewal arrangement. A replacement does not invalidate the earlier certificate.</li>
+<li>When revocation is required, use <strong>Details → Revoke</strong>. Review the reason and every affected serial before applying. Revoking the latest managed device certificate may include earlier serials. Publish the updated signed revocation list and refresh relying services.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/certificates.jpg"><img loading="lazy" src="assets/cockpit/certificates.jpg" alt="Certificate inventory displaying the profile and expiration of each issued certificate"></a>
+<p class="verify"><strong>If a key is compromised</strong>, follow incident procedures immediately. Check the revocation list at the relying service. If an apply operation is interrupted, inspect the current inventory before retrying.</p>
+<p><a href="#ca-enrollment">Check a managed device →</a></p>
+<a class="permalink" href="#ca-renew">Link to this guide</a>
+</div>
+</details>
+<details id="radius-groups" name="guide">
+<summary><strong>RADIUS · Review device groups and VLAN policies</strong><span>Check which policies will change when a registered device moves groups.</span></summary>
+<div class="instructions">
+<ol>
+<li>Go to <strong>RADIUS → Device groups → Add group</strong>. Use a distinct name. Group names are case-sensitive. Review <strong>Referenced by</strong> for policies that name the group, including disabled rules.</li>
+<li>Open <strong>Members</strong> and locate a pilot device by name or permanent MAC. Checking it in another group moves its membership. Removing membership leaves the device registered.</li>
+<li>Check the counts of moves, additions and removals. Select <strong>Stage Changes</strong>. Under <strong>Policies</strong>, review the authentication method, source network and intended VLAN or denial for that device.</li>
+<li>Use <strong>Test policy</strong> for the expected match and a device that should not match. Inspect the proposed changes in <strong>Apply Settings</strong>. Plan any required Homburg RADIUS restart before service activation.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/groups.jpg"><img loading="lazy" src="assets/cockpit/groups.jpg" alt="RADIUS device groups with member counts and referenced policies"></a>
+<p class="verify"><strong>Verify at the switch or access point.</strong> Check the actual VLAN and lease on one test device. A policy preview cannot establish that the network equipment applied the assignment.</p>
+<p><a href="#radius-provisioning">Prepare temporary enrollment access →</a></p>
+<a class="permalink" href="#radius-groups">Link to this guide</a>
+</div>
+</details>
+<details id="radius-provisioning" name="guide">
+<summary><strong>RADIUS · Prepare an isolated provisioning VLAN</strong><span>Separate initial device enrollment from normal authenticated network access.</span></summary>
+<div class="instructions">
+<ol>
+<li>Coordinate a dedicated provisioning VLAN with the switch and DHCP administrators. Confirm client isolation, a restricted route to the enrollment publisher and an independent way to manage the workstation. Keep DNS registration off for this temporary scope.</li>
+<li>In Homburg RADIUS, confirm the correct switch or controller is registered. Open <strong>VLANs → Set up provisioning</strong>. Select the client and enter the dedicated VLAN, a new device group and the source SSID for Wi-Fi.</li>
+<li>Review the staged VLAN, group and scoped MAC policy. If the group or VLAN already exists, review a scoped rule in <strong>Policies</strong> instead. Test that enrollment access is restricted to the intended client and group.</li>
+<li>After approval, apply the changes and activate them in a maintenance window. Test one managed device. Confirm the temporary lease, then verify that EAP-TLS authentication places the machine on its assigned network.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/provisioning.jpg"><img loading="lazy" src="assets/cockpit/provisioning.jpg" alt="Provisioning setup form for a dedicated VLAN and device group"></a>
+<p class="verify"><strong>Finish the handoff.</strong> Remove the temporary MAC registration once final access is verified. Check that the temporary lease has been released or expired and that only the assigned address is registered in DNS.</p>
+<p><a href="#dhcp-registration">Check the registered address →</a></p>
+<a class="permalink" href="#radius-provisioning">Link to this guide</a>
+</div>
+</details>
+</section>
+</div>
+</div>
+</main>
+<footer>
+<div class="wrap credit" id="credits">
+<h3>Standing on the shoulders of open source</h3>
+<p>The <a href="https://rockylinux.org/">Rocky Linux community</a> and the <a href="https://fedoraproject.org/">Fedora Project</a> build, test and maintain the distributions behind Enterprise and Pulse. Their contributors deserve the credit for that work. We also thank the <a href="https://www.gnome.org/">GNOME community</a> for the desktop that makes ASh Desktop possible.</p>
+<p>Homburg makes independent community spins. We package the ASh Desktop experience, select the apps and prepare offline installation media. We develop Homburg Support Tool separately.</p>
+<small>Neither edition is an official release of, sponsored by or endorsed by either upstream project. Homburg does not own either name. <a href="https://docs.rockylinux.org/teams/web_design/branding/">Rocky Linux™</a> is a trademark of the Rocky Enterprise Software Foundation. <a href="https://fedoraproject.org/wiki/Legal/Licenses/LicenseAgreement20">Fedora</a> is a trademark of Red Hat, Inc.</small>
+</div><div class="wrap bar"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"><a href="#overview">Back to top ↑</a></div></footer>
+<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close screenshot">×</button></form><div class="viewer"><img alt=""></div><div><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div></dialog>
+</body></html>

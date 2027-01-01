@@ -398,3 +398,30 @@ button.btn:disabled{background:#e5e6e8;border-color:#d5d7db;color:#535962;cursor
 .catalog .row{flex-wrap:wrap;gap:12px}
 .catalog .row h3{width:100%}
 }
+
+/* Keep the full documentation label visible alongside the product links. */
+@media(min-width:1141px){
+  header nav{gap:clamp(14px,1.45vw,26px)}
+  header .wrap{width:min(94%,1320px)}
+}
+@media(min-width:1001px) and (max-width:1220px){
+  header .wrap{width:96%}
+  header .brand{width:140px}
+  header nav{font-size:14px;gap:13px}
+  header .btn{font-size:14px;padding:9px 12px}
+}
+@media(min-width:921px) and (max-width:1000px){
+  header .btn{margin-left:auto}
+  #menu{display:block;margin-left:20px}
+  header nav{display:none;position:absolute;inset:100% 0 auto;height:auto;background:white;padding:26px}
+  header nav.open{display:flex;flex-direction:column}
+}
+@media(max-width:1000px){
+  header nav.open{max-height:calc(100dvh - 84px);overflow:auto;gap:18px}
+}
+@media(max-width:370px){
+  header .brand{width:110px}
+  header .btn{font-size:13px;padding:8px;gap:5px}
+  #menu{margin-left:8px}
+}
+.manual-link{text-align:center;padding:28px 5%;border-top:1px solid var(--line);font-weight:600}

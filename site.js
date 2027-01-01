@@ -16,7 +16,7 @@ document.addEventListener('keydown', event => {
 function markLocation() {
   const hash = location.hash || '#overview';
   for (const link of nav.children) {
-    if (link.pathname === location.pathname && (link.hash || '#overview') === hash) link.setAttribute('aria-current', 'location');
+    if (link.pathname === location.pathname && (!link.hash || link.hash === hash)) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
 }
