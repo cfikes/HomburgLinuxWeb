@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homburg Support Tool guides · Homburg Linux</title>
+<meta name="description" content="Diagnose one workstation, review updates and document the repair.">
+<link rel="icon" href="assets/HomburgMark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="admin.css">
+<script defer src="admin.js"></script>
+</head>
+<body id="overview">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 13h18"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="index.html"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
+<nav id="nav" aria-label="Main">
+<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a><a href="admin.html">Admin Documentation</a>
+</nav>
+<a class="btn" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+
+<main class="manual book" data-product="support">
+<div class="hero"><div class="wrap">
+<a class="back" href="admin.html">← Admin Documentation</a>
+<h1><img src="assets/support-icon.svg" width="56" height="56" alt="">Homburg Support Tool</h1>
+<p>Diagnose one workstation, review updates and document the repair.</p>
+</div></div>
+<div class="wrap library">
+<aside hidden><h2>In this guide</h2>
+<label class="lookup" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" aria-label="Find a task" placeholder="Find a task" autocomplete="off">
+</label>
+<div id="topics"></div></aside>
+<div id="guides">
+<div class="results" hidden><span role="status"></span><button type="button">Clear search</button></div>
+<p class="scope">The examples use a simulated classroom workstation in the native Support Tool. Select a screenshot to enlarge it.</p>
+<section data-topic="support-0" id="chapter-1">
+<h2>Connect and diagnose</h2>
+<details id="connect-workstation" name="guide">
+<summary><strong>Connect to a workstation and check readiness</strong><span>Confirm the device, management account and prerequisites before making a change.</span></summary>
+<div class="instructions">
+<ol>
+<li>In <strong>Machines</strong>, choose a saved computer or open <strong>Manual Connect</strong>. For a one-time visit, enter the approved hostname or IP address, SSH port and management account. Verify the host identity against your organization’s records before accepting a new key.</li>
+<li>Open <strong>Device Information</strong>. Check the machine name, operating system and connection result. If the wrong machine appears, return to Machines before proceeding.</li>
+<li>Expand <strong>Device readiness</strong> and choose <strong>Check</strong>. Inspect SSH access, target Python and the prerequisites for the tool you plan to use. If the scan failed, review <strong>Connection</strong> and retry after correcting the cause.</li>
+<li>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to find a tool by name. Check the host in the header again when switching between machines.</li>
+</ol>
+<figure><a class="zoom" href="assets/device-dashboard.jpg"><img loading="lazy" src="assets/device-dashboard.jpg" alt="Device Information brings the connection result and readiness checks together."></a>
+<figcaption>Device Information brings the connection result and readiness checks together.</figcaption></figure>
+<p class="verify"><strong>Readiness is a snapshot.</strong> Finding sudo on the computer does not confirm that your account can use it. The readiness check does not install missing software or start a support session.</p>
+<p><a href="#health-check">Investigate a health warning →</a></p>
+<a class="permalink" href="#connect-workstation">Link to this guide</a>
+</div>
+</details>
+<details id="health-check" name="guide">
+<summary><strong>Triage a workstation with Health &amp; Diagnostics</strong><span>Start with the user’s symptom and follow a warning to the relevant tool.</span></summary>
+<div class="instructions">
+<ol>
+<li>Ask when the problem started and which applications are affected. In this example, a classroom printer has stopped accepting jobs.</li>
+<li>Choose <strong>Overview → Health &amp; Diagnostics</strong> and select <strong>Check Health</strong>. Confirm that the displayed check time corresponds to this visit.</li>
+<li>Look at <strong>Failed services</strong>. A warning tells you how many services need investigation. Select the row to open Services with the failed filter applied.</li>
+<li>Before making a change, open <strong>Overview → Support Reports</strong> and choose <strong>Capture Before</strong> to keep the current observations for this visit.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/diagnostics.jpg"><img loading="lazy" src="assets/support/diagnostics.jpg" alt="The failed-services row points to one service that needs attention."></a>
+<figcaption>The failed-services row points to one service that needs attention.</figcaption></figure>
+<p class="verify"><strong>After troubleshooting</strong>, run Check Health again. If the failed count clears, also repeat the user’s original task. A clear health check alone does not confirm the printer works.</p>
+<p><a href="#inspect-service">Identify the failed service →</a></p>
+<a class="permalink" href="#health-check">Link to this guide</a>
+</div>
+</details>
+<details id="inspect-service" name="guide">
+<summary><strong>Investigate a failed system service</strong><span>Check the running state and startup setting, then inspect the cause of failure.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Services</strong> for the selected machine. Choose Refresh and filter for failed units. Search for the service ID or its description, such as <code>cups.service</code> or CUPS Scheduler.</li>
+<li>Select the row and expand its details. Record the active state, startup setting, last result and exit status. A service can be enabled at startup and still fail to run.</li>
+<li>Select <strong>View Logs</strong>. Read the messages leading up to the failure before deciding whether to change anything. Return to Services after addressing the cause.</li>
+<li>If authorized, choose <strong>Start</strong> for a stopped unit or <strong>Restart</strong> for an active one. Review the host, account, unit and action. A restart can interrupt users or disconnect your own management session. Cancel if the impact is unclear.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/services.jpg"><img loading="lazy" src="assets/support/services.jpg" alt="CUPS Scheduler shows a failed state, its startup setting and the View Logs action."></a>
+<figcaption>CUPS Scheduler shows a failed state, its startup setting and the View Logs action.</figcaption></figure>
+<p class="verify"><strong>Refresh to verify</strong> the new state and try a test print. The Startup menu changes what happens at boot. It does not start or stop the service immediately.</p>
+<p><a href="#read-journal">Trace the failure in the journal →</a></p>
+<a class="permalink" href="#inspect-service">Link to this guide</a>
+</div>
+</details>
+<details id="read-journal" name="guide">
+<summary><strong>Read the system journal for one service</strong><span>Use unit, severity, boot and time filters to isolate the first useful error.</span></summary>
+<div class="instructions">
+<ol>
+<li>From Services, choose <strong>View Logs</strong>, or open <strong>System → Logs</strong>. Expand <strong>Journal filters</strong>. Enter the exact unit, such as <code>cups.service</code>. Leave it blank to include all accessible units.</li>
+<li>Select the relevant boot and time range. Start with errors in the last hour. If a problem occurred before a restart, switch to the previous boot and widen the range. Choose <strong>Refresh</strong>.</li>
+<li>Entries are newest first. Select the failure and read the earlier messages underneath it. In the example, an unreadable configuration file appears before the service exits. Record the UTC time, process ID and exact message.</li>
+<li>Use Search to narrow the loaded entries. Turn on <strong>Live</strong> briefly while reproducing the issue, then turn it off. Review any copied message for sensitive details before pasting it into a ticket.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/logs.jpg"><img loading="lazy" src="assets/support/logs.jpg" alt="The CUPS journal shows a configuration error before the final startup failure."></a>
+<figcaption>The CUPS journal shows a configuration error before the final startup failure.</figcaption></figure>
+<p class="verify"><strong>No results?</strong> Clear the local search, broaden the severity filter and refresh. Confirm the management account can read the journal. This viewer does not search arbitrary files under <code>/var/log</code>.</p>
+<p><a href="#support-report">Document the outcome →</a></p>
+<a class="permalink" href="#read-journal">Link to this guide</a>
+</div>
+</details>
+<details id="network-diagnostics" name="guide">
+<summary><strong>Diagnose a connection from the user’s computer</strong><span>Distinguish a local network problem from a name resolution or destination issue.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Connectivity → Network Diagnostics</strong> and refresh. Find the active interface and compare its addresses, routes and default gateway with the expected network for that location.</li>
+<li>Check the DNS servers, search domains and DHCP information. If the connection dropped recently, choose <strong>NetworkManager Logs</strong> and look near the reported time.</li>
+<li>Choose <strong>Test Destination</strong> for one approved service hostname. The workstation attempts name resolution and two ICMP requests. Compare the resolved address with the address expected for that service.</li>
+<li>If the name fails, repeat with the known address for the same service. A working address with failed name resolution points you toward DNS. A failed ping alone is inconclusive because the destination may filter ICMP.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/netcheck.jpg"><img loading="lazy" src="assets/support/netcheck.jpg" alt="The selected machine reports its IPv4 and IPv6 addresses, routes and gateways."></a>
+<figcaption>The selected machine reports its IPv4 and IPv6 addresses, routes and gateways.</figcaption></figure>
+<p class="verify"><strong>Confirm the original symptom</strong> by opening the service from the workstation. A ping response alone cannot establish that an application is available.</p>
+<p><a href="#read-journal">Review network events →</a></p>
+<a class="permalink" href="#network-diagnostics">Link to this guide</a>
+</div>
+</details>
+<details id="identity-lookup" name="guide">
+<summary><strong>Investigate a directory sign-in problem</strong><span>Check domain membership, SSSD, clock state and account lookup without changing policy.</span></summary>
+<div class="instructions">
+<ol>
+<li>Confirm the target computer and the account name the user entered. Open <strong>System → Identity &amp; Authentication</strong> and refresh the current inventory.</li>
+<li>Check domain membership, configured provider and login policy. Inspect the SSSD service, configuration check, clock state and available Kerberos tooling. Record any unavailable checks.</li>
+<li>Choose <strong>Directory Lookup</strong> and use the expected directory identity. Compare the result with the account’s domain. A local account can also appear in name-service results.</li>
+<li>If the domain or identity cannot be found, check DNS and synchronized time before considering an enrollment change. Collect the findings for the identity administrator.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/identity.jpg"><img loading="lazy" src="assets/support/identity.jpg" alt="Identity &amp; Authentication shows domain membership, login policy and SSSD observations."></a>
+<figcaption>Identity &amp; Authentication shows domain membership, login policy and SSSD observations.</figcaption></figure>
+<p class="verify"><strong>A successful lookup does not grant access.</strong> A readable keytab also does not prove that a directory server is reachable. Keep a working local recovery account before any policy change.</p>
+<p><a href="#network-diagnostics">Check name resolution →</a></p>
+<a class="permalink" href="#identity-lookup">Link to this guide</a>
+</div>
+</details>
+</section>
+<section data-topic="support-1" id="chapter-2">
+<h2>Software and maintenance</h2>
+<details id="software-update" name="guide">
+<summary><strong>Review and apply an RPM or Flatpak update</strong><span>Check the installation scope, candidate and dependency changes before approval.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Software → Installed Software &amp; Updates</strong>. Select system RPMs, system Flatpaks or user Flatpaks. The user scope belongs to the SSH management account, which may differ from the person signed in at the desktop.</li>
+<li>Refresh the installed list. Choose <strong>Check Updates</strong> for current repository metadata. If the query fails, availability is unknown even if the installed list remains visible.</li>
+<li>Search for the application and select the intended rows. Selections can survive a filter change. Use <strong>Clear Selection</strong> and reselect the item if the count is unexpected.</li>
+<li>Choose <strong>Review Update</strong>. Check the target, installed and proposed versions, and predicted RPM dependency changes. For Flatpaks, check the exact refs and commits. Additional runtimes may be needed.</li>
+<li>Confirm only the reviewed transaction. If the installed version or candidate changed, refresh and review the new plan.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/software.jpg"><img loading="lazy" src="assets/support/software.jpg" alt="One CUPS update is selected for review in the system RPM inventory."></a>
+<figcaption>One CUPS update is selected for review in the system RPM inventory.</figcaption></figure>
+<p class="verify"><strong>Verify</strong> the installed version after refreshing. Check Maintenance for services needing a restart and confirm the application opens for the intended user.</p>
+<p><a href="#plan-restart">Plan any required restart →</a></p>
+<a class="permalink" href="#software-update">Link to this guide</a>
+</div>
+</details>
+<details id="notify-session" name="guide">
+<summary><strong>Identify and notify a signed-in user</strong><span>Find the right desktop session before scheduling disruptive work.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Users &amp; Groups → Sessions</strong> and refresh. Check the account, session ID, desktop type and whether the session is local or remote.</li>
+<li>Inspect the idle and lock hints. Choose <strong>User Processes</strong> if you need to understand which applications are running. This view can include processes from other sessions of the same account.</li>
+<li>Choose <strong>Send Notification</strong> from the session actions. Include the proposed maintenance time, what will be interrupted and how to request a delay. Leave out private ticket details.</li>
+<li>Confirm the user is ready through your normal support channel. The desktop notification may appear in more than one session for that account.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/sessions.jpg"><img loading="lazy" src="assets/support/sessions.jpg" alt="The Sessions tab shows a local Wayland session and its Actions menu."></a>
+<figcaption>The Sessions tab shows a local Wayland session and its Actions menu.</figcaption></figure>
+<p class="verify"><strong>Wait for agreement</strong> before restarting. An idle hint or accepted notification does not prove that the user has saved work. Signing out can discard unsaved changes.</p>
+<p><a href="#plan-restart">Schedule a restart →</a></p>
+<a class="permalink" href="#notify-session">Link to this guide</a>
+</div>
+</details>
+<details id="plan-restart" name="guide">
+<summary><strong>Plan and verify a workstation restart</strong><span>Review pending power actions and give the user time to save their work.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>System → Maintenance</strong> and refresh. Check <strong>Restart required</strong>, the services needing restart and the current scheduled power action.</li>
+<li>If another action is pending, coordinate with its owner. Canceling it can affect work scheduled by a different administrator. Check active sessions and notify users before proceeding.</li>
+<li>Under <strong>Actions</strong>, choose the restart option. Enter an agreed delay of 1 to 1,440 minutes. Review the destination, action and delay before confirming.</li>
+<li>Refresh Maintenance and verify the scheduled action. If the window changes, coordinate cancellation and confirm that the schedule has cleared.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/maintenance.jpg"><img loading="lazy" src="assets/support/maintenance.jpg" alt="Maintenance lists the current schedule, restart requirement and affected services."></a>
+<figcaption>Maintenance lists the current schedule, restart requirement and affected services.</figcaption></figure>
+<p class="verify"><strong>After the window</strong>, reconnect, check uptime in Device Information and refresh Health &amp; Diagnostics. A successful scheduling job confirms the schedule, not the next boot.</p>
+<p><a href="#health-check">Run a fresh health check →</a></p>
+<a class="permalink" href="#plan-restart">Link to this guide</a>
+</div>
+</details>
+</section>
+<section data-topic="support-2" id="chapter-3">
+<h2>Desktop profiles</h2>
+<details id="create-profile" name="guide">
+<summary><strong>Build an ASh profile for a classroom</strong><span>Choose which preferences students can change and which settings stay fixed.</span></summary>
+<div class="instructions">
+<ol>
+<li>In <strong>Homburg Support Tool → Profiles</strong>, create a profile named Classroom desktop. Describe which workstations should receive it.</li>
+<li>Select <strong>Add Configuration Step → ASh Desktop settings</strong>. Use an existing ASh step if the profile already has one.</li>
+<li>Choose <strong>Shelf position → Bottom → Enforce this value</strong>. For shelf size, choose <strong>Large</strong> and <strong>Set a default</strong>. Students can change the size, while the shelf stays at the bottom.</li>
+<li>For a floating shelf, turn on both <strong>Rounded shelf</strong> and <strong>Floating shelf</strong>. Leave unrelated settings unmanaged. Save a profile version.</li>
+</ol>
+<a class="zoom" href="assets/profiles/profile-shelf-position.jpg"><img loading="lazy" src="assets/profiles/profile-shelf-position.jpg" alt="Shelf position and policy choices in the ASh profile editor"></a>
+<p class="verify"><strong>Check the saved step</strong> for the expected defaults and locks. A snapped or maximized window temporarily closes the floating gap on its display.</p>
+<p><a href="#apply-profile">Test the profile on one workstation →</a></p>
+<a class="permalink" href="#create-profile">Link to this guide</a>
+</div>
+</details>
+<details id="apply-profile" name="guide">
+<summary><strong>Compare and apply a saved profile</strong><span>Review the destination and configuration changes before using Ansible.</span></summary>
+<div class="instructions">
+<ol>
+<li>Choose a pilot workstation under <strong>Machines</strong> or use <strong>Manual Connect</strong>. Confirm the host and user in the header and verify that you have authorized SSH and sudo access.</li>
+<li>Open <strong>Configuration → Apply Profile</strong>. Select the saved profile and revision, then choose <strong>Compare with Device</strong>.</li>
+<li>Review each difference. An ASh step replaces the policy previously managed by this tool. Preserve any settings you still need before continuing.</li>
+<li>Choose <strong>Review and Apply…</strong>. Check the destination and step order, select the credentials for this operation and confirm <strong>Apply Profile</strong>.</li>
+</ol>
+<a class="zoom" href="assets/profiles/profile-review.jpg"><img loading="lazy" src="assets/profiles/profile-review.jpg" alt="Review of an example profile deployment to a classroom computer"></a>
+<p class="verify"><strong>Verify the result</strong> in Activity and compare again. Check the actual user session for the expected shelf position and lock. If a setting is unavailable, check the installed ASh package before retrying.</p>
+<p><a href="support.html">See the Support Tool walkthrough →</a></p>
+<a class="permalink" href="#apply-profile">Link to this guide</a>
+</div>
+</details>
+</section>
+<section data-topic="support-3" id="chapter-4">
+<h2>Tickets and reports</h2>
+<details id="device-history" name="guide">
+<summary><strong>Add a ticket note and review device history</strong><span>Find what this support console previously recorded for the machine.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Overview → Device History</strong>. Confirm the machine address and SSH port. Different aliases can have separate histories, while a reused address may contain records from another computer.</li>
+<li>Filter by date and search for an action or ticket number. Open <strong>Details</strong> for the relevant job if its output is still available in the current session.</li>
+<li>Choose <strong>Add Note</strong>. Enter a ticket reference and a concise description of the symptom, action and result. Leave out passwords, personal details and sensitive log entries.</li>
+<li>Find the new entry using the ticket number. Choose <strong>Export Report</strong> to preview the filtered records before saving a new local file.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/history.jpg"><img loading="lazy" src="assets/support/history.jpg" alt="A ticket note appears alongside the workstation’s recent inspections."></a>
+<figcaption>A ticket note appears alongside the workstation’s recent inspections.</figcaption></figure>
+<p class="verify"><strong>History is local to this console.</strong> An interrupted job or work performed elsewhere can leave gaps. Clearing history affects the entire endpoint, including records hidden by filters.</p>
+<p><a href="#support-report">Build a before-and-after report →</a></p>
+<a class="permalink" href="#device-history">Link to this guide</a>
+</div>
+</details>
+<details id="support-report" name="guide">
+<summary><strong>Export a before-and-after support report</strong><span>Prepare a PDF, HTML or JSON handoff with selected observations and ticket notes.</span></summary>
+<div class="instructions">
+<ol>
+<li>Before the repair, refresh the diagnostic pages relevant to the ticket. Open <strong>Overview → Support Reports</strong> and choose <strong>Capture Before</strong>. This records the current observations in memory.</li>
+<li>After the work, refresh those same pages and check their timestamps. Return to Support Reports without switching machines. A machine change clears the draft.</li>
+<li>Enter the ticket reference and resolution. Select the relevant inspection snapshots and individual history entries. For the printer example, include the initial failure, corrective work and test print result.</li>
+<li>Choose <strong>Preview</strong> and check for identifying information or sensitive values. Select PDF for a readable attachment, HTML for a browser or JSON for structured data. Save to a new file in an approved location.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/reports.jpg"><img loading="lazy" src="assets/support/reports.jpg" alt="Support Reports lets you choose a ticket, export format and inspection snapshots."></a>
+<figcaption>Support Reports lets you choose a ticket, export format and inspection snapshots.</figcaption></figure>
+<p class="verify"><strong>Open the saved file</strong> and verify the device, dates and resolution. Copy Summary includes ticket text and selected history. Review clipboard contents before sharing.</p>
+<p><a href="#device-history">Check the underlying history →</a></p>
+<a class="permalink" href="#support-report">Link to this guide</a>
+</div>
+</details>
+</section>
+<a class="back" href="admin.html">← All product guides</a>
+</div></div>
+</main>
+<footer>
+<div class="wrap credit" id="credits">
+<h3>Standing on the shoulders of open source</h3>
+<p>The <a href="https://rockylinux.org/">Rocky Linux community</a> and the <a href="https://fedoraproject.org/">Fedora Project</a> build, test and maintain the distributions behind Enterprise and Pulse. Their contributors deserve the credit for that work. We also thank the <a href="https://www.gnome.org/">GNOME community</a> for the desktop that makes ASh Desktop possible.</p>
+<p>Homburg makes independent community spins. We package the ASh Desktop experience, select the apps and prepare offline installation media. We develop Homburg Support Tool separately.</p>
+<small>Neither edition is an official release of, sponsored by or endorsed by either upstream project. Homburg does not own either name. <a href="https://docs.rockylinux.org/teams/web_design/branding/">Rocky Linux™</a> is a trademark of the Rocky Enterprise Software Foundation. <a href="https://fedoraproject.org/wiki/Legal/Licenses/LicenseAgreement20">Fedora</a> is a trademark of Red Hat, Inc.</small>
+</div><div class="wrap bar"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"><a href="#overview">Back to top ↑</a></div></footer>
+<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close screenshot">×</button></form><div class="viewer"><img alt=""></div><div><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div></dialog>
+</body></html>

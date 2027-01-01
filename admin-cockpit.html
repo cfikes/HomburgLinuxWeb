@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit Applications guides · Homburg Linux</title>
+<meta name="description" content="Manage DHCP, DNS, certificates and RADIUS on Enterprise servers.">
+<link rel="icon" href="assets/HomburgMark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="admin.css">
+<script defer src="admin.js"></script>
+</head>
+<body id="overview">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 13h18"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="index.html"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
+<nav id="nav" aria-label="Main">
+<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a><a href="admin.html">Admin Documentation</a>
+</nav>
+<a class="btn" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+
+<main class="manual book" data-product="cockpit">
+<div class="hero"><div class="wrap">
+<a class="back" href="admin.html">← Admin Documentation</a>
+<h1><img src="assets/HomburgMark.svg" width="56" height="56" alt="">Cockpit Applications</h1>
+<p>Manage DHCP, DNS, certificates and RADIUS on Enterprise servers.</p>
+</div></div>
+<div class="wrap library">
+<aside hidden><h2>In this guide</h2>
+<label class="lookup" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" aria-label="Find a task" placeholder="Find a task" autocomplete="off">
+</label>
+<div id="topics"></div></aside>
+<div id="guides">
+<div class="results" hidden><span role="status"></span><button type="button">Clear search</button></div>
+<p class="scope">These server applications are test builds for Homburg Enterprise 10. Each one manages the host selected in Cockpit. Start with an isolated network and one test device. The screenshots use example data.</p>
+<section data-topic="cockpit-0" id="chapter-1">
+<h2>Getting started</h2>
+<details id="cockpit-start" name="guide">
+<summary><strong>Get started with Cockpit server applications</strong><span>Install a server module and learn which changes take effect immediately.</span></summary>
+<div class="instructions">
+<ol>
+<li>Use an Enterprise 10 pilot server with Cockpit web access and the required package repositories. Confirm the selected host and your administrative access. Keep a separate management connection available during network changes.</li>
+<li>Choose the approved test RPM for the role. The package names are <code>cockpit-homburg-dhcp</code>, <code>cockpit-homburg-dns</code>, <code>cockpit-homburg-ca</code> and <code>cockpit-homburg-radius</code>. Install only the module needed on this host with <code>sudo dnf install ./package.rpm</code>, replacing the filename with the verified local RPM.</li>
+<li>Run <code>cockpit-bridge --packages | grep homburg</code> on the host. Reload Cockpit and open the new application. Review the deployed configuration and running state before editing.</li>
+<li>Use <strong>Save Draft</strong> to keep pending work under your account on that host. <strong>Apply Settings</strong> opens a review. Check the full comparison and validate the intended changes before confirming. Reconcile a stale draft with the current host settings.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/overview.jpg"><img loading="lazy" src="assets/cockpit/overview.jpg" alt="DHCP overview showing deployed settings and service state"></a>
+<p class="verify"><strong>Service controls act immediately.</strong> Plan starts, restarts and firewall changes separately. An application can reload an already running service when applying a change. Check the resulting service status before testing a client.</p>
+<p><a href="#dhcp-scope">Configure a pilot subnet →</a></p>
+<a class="permalink" href="#cockpit-start">Link to this guide</a>
+</div>
+</details>
+</section>
+<section data-topic="cockpit-1" id="chapter-2">
+<h2>DHCP and DNS</h2>
+<details id="dhcp-scope" name="guide">
+<summary><strong>DHCP · Configure a Kea IPv4 scope</strong><span>Choose a listening interface, define a lease pool and reserve an address for a printer.</span></summary>
+<div class="instructions">
+<ol>
+<li>On <strong>DHCP → Overview</strong>, check the active service, scopes and interfaces. Verify that no other DHCP server is serving the isolated test subnet.</li>
+<li>Choose <strong>Edit settings → Listening interface</strong>. Match the interface name and IPv4 address to the intended network. Set the default lease time.</li>
+<li>Under <strong>IPv4 scopes</strong>, choose <strong>Add scope</strong>. Enter the subnet, pool ranges and exclusions. Check the resulting pools. Set the gateway, DNS servers and any relay addresses for that network.</li>
+<li>Use <strong>Add reservation</strong> for the printer’s MAC and a free address within the subnet. Keep it outside the dynamic pool. Review the proposed Kea configuration in <strong>Apply Settings</strong> before confirming.</li>
+<li>Check the deployed settings and use <strong>Service</strong> to start Kea if needed. Renew one test client and look it up by MAC under <strong>Leases</strong>.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/scope.jpg"><img loading="lazy" src="assets/cockpit/scope.jpg" alt="Adding an IPv4 scope with a subnet, pool and gateway"></a>
+<p class="verify"><strong>Verify</strong> the assigned address, gateway, DNS servers and lease duration on the client. Test the reserved device separately. If the lease list is temporarily empty, refresh it after file rotation.</p>
+<p><a href="#dns-records">Create matching DNS records →</a></p>
+<a class="permalink" href="#dhcp-scope">Link to this guide</a>
+</div>
+</details>
+<details id="dns-records" name="guide">
+<summary><strong>DNS · Create forward and reverse records</strong><span>Configure a BIND zone and a matching A and PTR record on the primary server.</span></summary>
+<div class="instructions">
+<ol>
+<li>On the primary DNS host, choose <strong>Zones → Add zone → Forward lookup</strong>. Enter a domain your organization controls, the full primary nameserver name, administrator email and record lifetime. Supply the nameserver address if it belongs to this zone.</li>
+<li>Add a <strong>Reverse IPv4 lookup</strong> zone for the client network. The form supports /8, /16 and /24 networks.</li>
+<li>In <strong>Records</strong>, select the forward zone. Add an A record for the host and its IPv4 address. Select the option to create a PTR in the matching reverse zone.</li>
+<li>Open <strong>Apply Settings</strong>. Check the proposed names, file paths and network access. After validation, confirm the service is running. A stopped BIND service stays stopped.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/add-record.jpg"><img loading="lazy" src="assets/cockpit/add-record.jpg" alt="Adding an A record with the matching reverse record option"></a>
+<p class="verify"><strong>Verify both directions.</strong> Query the hostname and the address against the intended DNS server. Review the PTR separately whenever you later change or remove the A record.</p>
+<p><a href="#dns-replication">Check the secondary server →</a></p>
+<a class="permalink" href="#dns-records">Link to this guide</a>
+</div>
+</details>
+<details id="dns-replication" name="guide">
+<summary><strong>DNS · Troubleshoot a stale secondary</strong><span>Compare authoritative zone serials before requesting another transfer.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>DNS → Replication → Check serials</strong> on the configured server. Look up the affected zone and compare the primary and secondary SOA serials.</li>
+<li>If a server is unavailable, check its listener, network reachability and query permissions. A failed query does not tell you which copy is newer.</li>
+<li>For a secondary that is behind, choose <strong>Refresh zone</strong> on that secondary or <strong>Notify peers</strong> on the primary. Confirm the action and allow time for a transfer.</li>
+<li>Check serials again and query the affected name on both authoritative servers. Repeat for the reverse zone if it also changed.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/replication.jpg"><img loading="lazy" src="assets/cockpit/replication.jpg" alt="Replication health table comparing primary and secondary zone serials"></a>
+<p class="verify"><strong>If the secondary is ahead</strong>, investigate the primary and its restore history before making changes. A matching serial alone does not verify the expected record value.</p>
+<p><a href="#dhcp-registration">Investigate a missing DHCP record →</a></p>
+<a class="permalink" href="#dns-replication">Link to this guide</a>
+</div>
+</details>
+<details id="dhcp-registration" name="guide">
+<summary><strong>DHCP · Diagnose a missing DNS registration</strong><span>Trace a lease through Kea D2 and distinguish a missing record from a name conflict.</span></summary>
+<div class="instructions">
+<ol>
+<li>Confirm the client has an active lease on a subnet configured for DNS registration. Keep temporary provisioning addresses out of DNS.</li>
+<li>In <strong>DHCP → DNS Registration</strong>, select <strong>Check DNS</strong>. Use <strong>Find lease</strong> with a hostname or address. Compare the forward and reverse results and inspect the latest failures.</li>
+<li>For a duplicate name or conflicting owner, give the conflicting device a unique hostname and renew its lease. Do not overwrite another device’s record.</li>
+<li>Use <strong>Retry</strong> only for an active lease with missing records and clear ownership on a supported D2 configuration. Allow time for the asynchronous update and replication.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/registration.jpg"><img loading="lazy" src="assets/cockpit/registration.jpg" alt="Kea registration checks and recent DNS update results"></a>
+<p class="verify"><strong>Check DNS again</strong> and confirm both authoritative servers return the expected name and address. Expired leases and unsupported registration policies need separate review.</p>
+<p><a href="#dns-replication">Compare DNS replicas →</a></p>
+<a class="permalink" href="#dhcp-registration">Link to this guide</a>
+</div>
+</details>
+</section>
+<section data-topic="cockpit-2" id="chapter-3">
+<h2>Certificate Authority</h2>
+<details id="ca-create" name="guide">
+<summary><strong>Certificate Authority · Create a standalone CA</strong><span>Initialize a new authority and verify its public certificate before distribution.</span></summary>
+<div class="instructions">
+<ol>
+<li>Use an approved, backed-up Enterprise 10 test host. Check <strong>Certificate Authority → Overview</strong> for an existing authority. This workflow supports one standalone root per host. Stop if a CA already exists.</li>
+<li>Select <strong>Create CA</strong>. Enter the organization, authority name, DNS domain and approved lifetime. Choose a revocation list URL only if you can publish and maintain the signed list at that address.</li>
+<li>Choose <strong>Add to Draft → Apply Settings</strong>. Review the proposed names and lifetime. Enter and confirm a unique CA passphrase in the console and confirm the creation.</li>
+<li>Back up the authority immediately. Store the passphrase separately. Use <strong>Download CA certificate</strong> to export the public <code>root.pem</code>.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/create.jpg"><img loading="lazy" src="assets/cockpit/create.jpg" alt="Standalone certificate authority form with example school values"></a>
+<p class="verify"><strong>Verify before distribution.</strong> Compare the downloaded certificate’s SHA-256 fingerprint with Overview through an independent trusted channel. A configured revocation URL alone does not start a publisher.</p>
+<p><a href="#ca-enrollment">Plan device certificate enrollment →</a></p>
+<a class="permalink" href="#ca-create">Link to this guide</a>
+</div>
+</details>
+<details id="ca-enrollment" name="guide">
+<summary><strong>Certificate Authority · Prepare an EAP-TLS device</strong><span>Choose a delivery method and prepare a one-time enrollment profile for a wired computer.</span></summary>
+<div class="instructions">
+<ol>
+<li>Confirm automatic signing, the publisher and the trusted RADIUS server certificate are ready on the standalone CA. Install the Enterprise device enrollment agent on the intended computer. Never clone its <code>/etc/homburg-eap</code> state.</li>
+<li>Open <strong>Managed devices</strong>. Use automatic delivery for managed SSH deployments or <strong>Approve prepared devices</strong> for machines prepared by imaging or MDM. For a single exception, choose <strong>Enroll device</strong>.</li>
+<li>Enter the computer’s unique full DNS name and select the trusted RADIUS server name. Choose <strong>Download profile</strong> and independently verify the root fingerprint.</li>
+<li>Deliver the single-use profile to that computer over a confidential, authenticated channel. Use it within 24 hours. Have the device agent generate the key on the computer and complete enrollment on the prepared network.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/devices.jpg"><img loading="lazy" src="assets/cockpit/devices.jpg" alt="Managed devices view with enrollment choices and device certificate status"></a>
+<p class="verify"><strong>Check the issued identity.</strong> Compare the installed certificate serial with Managed devices → Details. Check the renewal timer and test a fresh wired authentication before removing temporary enrollment access.</p>
+<p><a href="#radius-provisioning">Review the provisioning network →</a></p>
+<a class="permalink" href="#ca-enrollment">Link to this guide</a>
+</div>
+</details>
+<details id="ca-renew" name="guide">
+<summary><strong>Certificate Authority · Review a certificate replacement</strong><span>Identify the active serial and verify a replacement before retiring an old credential.</span></summary>
+<div class="instructions">
+<ol>
+<li>In <strong>Certificates</strong>, locate the certificate by name. Open <strong>Details</strong> and compare its serial, expiration, profile and names with the deployed service.</li>
+<li>For a planned manual replacement, check the existing renewal arrangement. Disable automatic renewal for that certificate before using <strong>Renew</strong>. Provide a fresh certificate signing request or generate a new key for the same profile and names.</li>
+<li>Deploy the replacement and test a new connection. Check the presented serial and restore the intended renewal arrangement. A replacement does not invalidate the earlier certificate.</li>
+<li>When revocation is required, use <strong>Details → Revoke</strong>. Review the reason and every affected serial before applying. Revoking the latest managed device certificate may include earlier serials. Publish the updated signed revocation list and refresh relying services.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/certificates.jpg"><img loading="lazy" src="assets/cockpit/certificates.jpg" alt="Certificate inventory displaying the profile and expiration of each issued certificate"></a>
+<p class="verify"><strong>If a key is compromised</strong>, follow incident procedures immediately. Check the revocation list at the relying service. If an apply operation is interrupted, inspect the current inventory before retrying.</p>
+<p><a href="#ca-enrollment">Check a managed device →</a></p>
+<a class="permalink" href="#ca-renew">Link to this guide</a>
+</div>
+</details>
+</section>
+<section data-topic="cockpit-3" id="chapter-4">
+<h2>RADIUS</h2>
+<details id="radius-groups" name="guide">
+<summary><strong>RADIUS · Review device groups and VLAN policies</strong><span>Check which policies will change when a registered device moves groups.</span></summary>
+<div class="instructions">
+<ol>
+<li>Go to <strong>RADIUS → Device groups → Add group</strong>. Use a distinct name. Group names are case-sensitive. Review <strong>Referenced by</strong> for policies that name the group, including disabled rules.</li>
+<li>Open <strong>Members</strong> and locate a pilot device by name or permanent MAC. Checking it in another group moves its membership. Removing membership leaves the device registered.</li>
+<li>Check the counts of moves, additions and removals. Select <strong>Stage Changes</strong>. Under <strong>Policies</strong>, review the authentication method, source network and intended VLAN or denial for that device.</li>
+<li>Use <strong>Test policy</strong> for the expected match and a device that should not match. Inspect the proposed changes in <strong>Apply Settings</strong>. Plan any required Homburg RADIUS restart before service activation.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/groups.jpg"><img loading="lazy" src="assets/cockpit/groups.jpg" alt="RADIUS device groups with member counts and referenced policies"></a>
+<p class="verify"><strong>Verify at the switch or access point.</strong> Check the actual VLAN and lease on one test device. A policy preview cannot establish that the network equipment applied the assignment.</p>
+<p><a href="#radius-provisioning">Prepare temporary enrollment access →</a></p>
+<a class="permalink" href="#radius-groups">Link to this guide</a>
+</div>
+</details>
+<details id="radius-provisioning" name="guide">
+<summary><strong>RADIUS · Prepare an isolated provisioning VLAN</strong><span>Separate initial device enrollment from normal authenticated network access.</span></summary>
+<div class="instructions">
+<ol>
+<li>Coordinate a dedicated provisioning VLAN with the switch and DHCP administrators. Confirm client isolation, a restricted route to the enrollment publisher and an independent way to manage the workstation. Keep DNS registration off for this temporary scope.</li>
+<li>In Homburg RADIUS, confirm the correct switch or controller is registered. Open <strong>VLANs → Set up provisioning</strong>. Select the client and enter the dedicated VLAN, a new device group and the source SSID for Wi-Fi.</li>
+<li>Review the staged VLAN, group and scoped MAC policy. If the group or VLAN already exists, review a scoped rule in <strong>Policies</strong> instead. Test that enrollment access is restricted to the intended client and group.</li>
+<li>After approval, apply the changes and activate them in a maintenance window. Test one managed device. Confirm the temporary lease, then verify that EAP-TLS authentication places the machine on its assigned network.</li>
+</ol>
+<a class="zoom" href="assets/cockpit/provisioning.jpg"><img loading="lazy" src="assets/cockpit/provisioning.jpg" alt="Provisioning setup form for a dedicated VLAN and device group"></a>
+<p class="verify"><strong>Finish the handoff.</strong> Remove the temporary MAC registration once final access is verified. Check that the temporary lease has been released or expired and that only the assigned address is registered in DNS.</p>
+<p><a href="#dhcp-registration">Check the registered address →</a></p>
+<a class="permalink" href="#radius-provisioning">Link to this guide</a>
+</div>
+</details>
+</section>
+<a class="back" href="admin.html">← All product guides</a>
+</div></div>
+</main>
+<footer>
+<div class="wrap credit" id="credits">
+<h3>Standing on the shoulders of open source</h3>
+<p>The <a href="https://rockylinux.org/">Rocky Linux community</a> and the <a href="https://fedoraproject.org/">Fedora Project</a> build, test and maintain the distributions behind Enterprise and Pulse. Their contributors deserve the credit for that work. We also thank the <a href="https://www.gnome.org/">GNOME community</a> for the desktop that makes ASh Desktop possible.</p>
+<p>Homburg makes independent community spins. We package the ASh Desktop experience, select the apps and prepare offline installation media. We develop Homburg Support Tool separately.</p>
+<small>Neither edition is an official release of, sponsored by or endorsed by either upstream project. Homburg does not own either name. <a href="https://docs.rockylinux.org/teams/web_design/branding/">Rocky Linux™</a> is a trademark of the Rocky Enterprise Software Foundation. <a href="https://fedoraproject.org/wiki/Legal/Licenses/LicenseAgreement20">Fedora</a> is a trademark of Red Hat, Inc.</small>
+</div><div class="wrap bar"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"><a href="#overview">Back to top ↑</a></div></footer>
+<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close screenshot">×</button></form><div class="viewer"><img alt=""></div><div><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div></dialog>
+</body></html>

@@ -5,7 +5,7 @@
 
 ## Publishing an admin guide
 
-Edit `admin.html`. Paste a block like this inside the relevant `<section data-topic="...">` in `#guides`. Replace the example text and use the same unique, lowercase, hyphenated ID in both places. Keep the ID stable after publication so bookmarks still work.
+Edit the relevant product manual, such as `admin-support.html`. Paste a block like this inside the appropriate `<section data-topic="...">` in `#guides`. Replace the example text and use the same unique, lowercase, hyphenated ID in both places. Keep the ID stable after publication so bookmarks still work.
 
 ```html
 <details id="my-task" name="guide">
@@ -23,6 +23,8 @@ Edit `admin.html`. Paste a block like this inside the relevant `<section data-to
 
 Copy a screenshot link from another guide if useful. Use a compressed JPG in `assets/`, describe the screen in its alt text and keep real identities, tokens and private URLs out of public examples.
 
-For a new topic, copy an entire product section inside `#guides`, change its `data-topic` to a unique key, update the heading and icon, and replace its guides. The page builds the filters, counts and search index from the HTML on load. No separate index or build step is needed.
+For a chapter, copy a section with a unique anchor and update its heading and guides. To add a product, copy an existing product manual to `admin-product.html`, give its main element a unique `data-product` key and add a matching product card in `admin.html`. Give every guide a site-wide unique ID. Use `#guide-id` for links in the same manual and `admin-product.html#guide-id` for another manual.
 
-Preview `admin.html#my-task` locally, test a search for a term from the steps and check the procedure on a pilot machine. Publish the changed HTML and any new assets to the Pages source.
+Run `node tools/index-guides.mjs` from the website directory after changing guide content. This updates `guide-index.js` for hub search and older bookmarks. The utility runs locally and requires no packages. Product pages build their own chapter navigation and local search directly from the HTML.
+
+Open the product page with `#my-task`, search for a phrase from the guide in the hub, and verify the steps on a pilot machine. Publish the edited HTML, new assets and refreshed `guide-index.js` together. The hosted site needs only static files.

@@ -1,95 +1,107 @@
 const manual = document.querySelector('.manual');
 const search = manual.querySelector('input');
-const topics = manual.querySelector('#topics');
-const statusLine = manual.querySelector('[role=status]');
-const clearFilters = manual.querySelector('.results button');
-const sections = [...manual.querySelectorAll('[data-topic]')];
-const guides = [...manual.querySelectorAll('details')];
+const results = manual.querySelector('.results');
+const statusLine = results.querySelector('[role=status]');
+const clearSearch = results.querySelector('button');
 const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const guideText = guides.map(guide => normalize(
-  guide.parentElement.querySelector('h2').textContent + ' ' + guide.textContent
-));
-let topic = '';
-
-function filterGuides() {
-  const words = normalize(search.value).split(' ');
-  let count = 0;
-  guides.forEach((guide, i) => {
-    guide.hidden = (topic && guide.parentElement.dataset.topic !== topic) ||
-      !words.every(word => guideText[i].includes(word));
-    if (!guide.hidden) count++;
-  });
-  for (const section of sections) section.hidden = !section.querySelector('details:not([hidden])');
-  for (const button of topics.children) button.setAttribute('aria-pressed', button.value === topic);
-  clearFilters.hidden = !topic && !search.value;
+const matchesQuery = text => normalize(search.value).split(' ').every(word => text.includes(word));
+function report(count) {
   statusLine.textContent = count ? count + (count === 1 ? ' guide' : ' guides') : 'No guides found. Try a different search.';
 }
 
-function addTopic(key, label, total) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.value = key;
-  const badge = document.createElement('small');
-  badge.textContent = total;
-  button.append(label, badge);
-  button.addEventListener('click', () => {
-    history.replaceState(null, '', key ? '#' + key : location.pathname + location.search);
-    topic = key;
-    filterGuides();
-    if (statusLine.getBoundingClientRect().top < 84) {
-      manual.querySelector('.library').scrollIntoView();
+function setupHub() {
+  // Keep previously published topic and guide URLs working.
+  function followBookmark() {
+    const id = location.hash.slice(1);
+    if (!id || id === 'overview') return;
+    for (const book of guideIndex) {
+      if (id === book.topic) return location.replace(book.file);
+      if (book.entries.some(entry => entry.id === id)) return location.replace(book.file + '#' + id);
     }
-  });
-  topics.append(button);
+  }
+  followBookmark();
+  window.addEventListener('hashchange', followBookmark);
+  const products = manual.querySelector('.products');
+  const heading = manual.querySelector('.directory h2');
+  const matches = manual.querySelector('#matches');
+  function filter() {
+    const active = !!normalize(search.value);
+    products.hidden = active;
+    heading.textContent = active ? 'Search results' : 'Product guides';
+    results.hidden = !active;
+    matches.replaceChildren();
+    if (!active) return;
+    for (const book of guideIndex) {
+      for (const entry of book.entries) {
+        if (!matchesQuery(normalize(book.product) + ' ' + entry.terms)) continue;
+        const link = document.createElement('a');
+        link.href = book.file + '#' + entry.id;
+        const product = document.createElement('small');
+        product.textContent = book.product;
+        link.append(product, entry.title);
+        matches.append(link);
+      }
+    }
+    report(matches.childElementCount);
+  }
+  return filter;
 }
 
-addTopic('', 'All guides', guides.length);
-for (const section of sections) {
-  addTopic(section.dataset.topic, section.querySelector('h2').textContent, section.querySelectorAll('details').length);
+function setupBook() {
+  document.querySelector('#nav a[href="admin.html"]').setAttribute('aria-current', 'location');
+  const topics = manual.querySelector('#topics');
+  const chapters = [...manual.querySelectorAll('section[data-topic]')];
+  const guides = [...manual.querySelectorAll('details')];
+  const text = guides.map(item => normalize(item.parentNode.querySelector('h2').textContent + ' ' + item.textContent));
+  for (const chapter of chapters) {
+    const link = document.createElement('a');
+    link.href = '#' + chapter.id;
+    link.textContent = chapter.querySelector('h2').textContent;
+    topics.append(link);
+  }
+  manual.querySelector('aside').hidden = false;
+  function filter() {
+    let count = 0;
+    guides.forEach((item, i) => {
+      item.hidden = !matchesQuery(text[i]);
+      if (!item.hidden) count++;
+    });
+    chapters.forEach((chapter, i) => {
+      chapter.hidden = !chapter.querySelector('details:not([hidden])');
+      topics.children[i].hidden = chapter.hidden;
+    });
+    results.hidden = !search.value;
+    report(count);
+  }
+  function followGuide() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !manual.contains(target)) return;
+    if (target.hidden) {
+      search.value = '';
+      filter();
+    }
+    if (target.matches('details')) {
+      target.open = true;
+      target.querySelector('summary').focus({preventScroll: true});
+    }
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', followGuide);
+  manual.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) followGuide();
+  });
+  followGuide();
+  return filter;
 }
-for (const control of manual.querySelectorAll('.lookup, aside, .results')) control.hidden = false;
-search.addEventListener('input', filterGuides);
-function resetGuides() {
-  topic = '';
+
+const filterManual = manual.classList.contains('hub') ? setupHub() : setupBook();
+manual.querySelector('.lookup').hidden = false;
+search.addEventListener('input', filterManual);
+clearSearch.addEventListener('click', () => {
   search.value = '';
-  filterGuides();
-}
-clearFilters.addEventListener('click', () => {
-  history.replaceState(null, '', location.pathname + location.search);
-  resetGuides();
+  filterManual();
   search.focus();
 });
-
-function openGuide() {
-  if (!location.hash || location.hash === '#overview') {
-    resetGuides();
-    return;
-  }
-  const group = sections.find(section => section.id && '#' + section.id === location.hash);
-  if (group) {
-    search.value = '';
-    topic = group.dataset.topic;
-    filterGuides();
-    group.querySelector('h2').tabIndex = -1;
-    group.querySelector('h2').focus({preventScroll: true});
-    manual.querySelector('.library').scrollIntoView();
-    return;
-  }
-  const guide = guides.find(item => '#' + item.id === location.hash);
-  if (!guide) return;
-  if (guide.hidden) {
-    topic = guide.parentElement.dataset.topic;
-    search.value = '';
-    filterGuides();
-  }
-  guide.open = true;
-  guide.querySelector('summary').focus({preventScroll: true});
-  guide.scrollIntoView();
-}
-window.addEventListener('hashchange', openGuide);
-manual.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (link && link.hash === location.hash) openGuide();
-});
-filterGuides();
-openGuide();
+window.addEventListener('pageshow', filterManual);
+filterManual();
