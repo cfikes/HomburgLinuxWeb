@@ -174,7 +174,7 @@ const guideIndex = [
       {
         "id": "google-test",
         "title": "Test recovery, student sign-in and screen unlock",
-        "terms": "test recovery student sign in and screen unlock verify the experience at computer before expanding pilot save work out if previous greeter remains active schedule a reboot local account through other user first use an allowed school complete google mfa check home folder file ownership access to gnome keyring create document lock back confirm same is present provider identifies by stable identifier so renamed email retains that excluded cannot start session record results separately for staff policies rejects embedded browser or required claims are missing stop rollout keep checks intact healthy broker successful inventory only confirms part of setup pause recover workstation link this guide"
+        "terms": "test recovery student sign in and screen unlock verify the experience at computer before expanding pilot save work out if previous greeter remains active schedule a reboot local account through other user first use an allowed school complete google mfa check home folder file ownership access to gnome keyring create document lock back confirm same is present provider identifies by stable identifier so renamed email retains that excluded cannot start session record results separately for staff policies required claims are missing stop rollout keep checks intact healthy broker or successful inventory only confirms part of setup pause recover workstation link this guide"
       },
       {
         "id": "google-offline",

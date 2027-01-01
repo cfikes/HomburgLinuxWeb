@@ -45,7 +45,6 @@
 <div id="guides">
 <div class="results" hidden><span role="status"></span><button type="button">Clear search</button></div>
 
-<div class="verify"><strong>Before school deployment</strong><p>The provider uses an embedded WebKitGTK window for sign-in and unlock. <a href="https://developers.google.com/identity/protocols/oauth2/policies">Google’s OAuth policy</a> prohibits authorization through developer-controlled embedded browsers. Google may block this flow. Resolve compatibility and policy compliance with Google before deployment. A successful test alone does not establish compliance.</p></div>
 <p class="scope">Check <a href="https://support.google.com/a/answer/9176657">Google Workspace app access controls</a> for staff and students. Screenshots use simulated accounts in the Homburg Support Tool.</p>
 <section data-topic="google-0" id="chapter-1">
 <h2>School readiness</h2>
@@ -152,7 +151,7 @@
 <li>Create a test document, lock the screen and verify Google unlock. Sign out, sign back in and confirm the same document is present. The provider identifies the account by a stable Google identifier, so a renamed email retains the same local home.</li>
 <li>Verify that an excluded test account cannot start a session. Record results separately for staff and student policies.</li>
 </ol>
-<p class="verify">If Google rejects the embedded browser or the required claims are missing, stop the rollout. Keep MFA checks intact. A healthy broker or successful inventory only confirms part of the setup.</p>
+<p class="verify">If the required claims are missing, stop the rollout. Keep MFA checks intact. A healthy broker or successful inventory only confirms part of the setup.</p>
 <p><a href="#google-recovery">Pause and recover a workstation →</a></p>
 <a class="permalink" href="#google-test">Link to this guide</a>
 </div>
