@@ -1,7 +1,7 @@
 # Homburg Linux Website
 [Public Website](https://homburglinux.com)
 
-[Admin Documentation](https://homburglinux.com/admin.html)
+[Documentation](https://homburglinux.com/admin.html)
 
 ## Publishing an admin guide
 

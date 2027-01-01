@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Credential Provider for Homburg guides · Homburg Linux</title>
+<meta name="description" content="Plan Google Workspace sign-in, student access and recovery for school computers.">
+<link rel="icon" href="assets/HomburgMark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="admin.css">
+<script defer src="admin.js"></script>
+</head>
+<body id="overview">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 13h18"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="index.html"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
+<nav id="nav" aria-label="Main">
+<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a><a href="admin.html">Documentation</a>
+</nav>
+<a class="btn" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+
+<main class="manual book" data-product="google">
+<div class="hero"><div class="wrap">
+<a class="back" href="admin.html">← Documentation</a>
+<h1><img src="assets/credential.svg" width="56" height="56" alt="">Google Credential Provider for Homburg</h1>
+<p>Plan Google Workspace sign-in, student access and recovery for school computers.</p>
+</div></div>
+<div class="wrap library">
+<aside hidden><h2>In this guide</h2>
+<label class="lookup" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" aria-label="Find a task" placeholder="Find a task" autocomplete="off">
+</label>
+<div id="topics"></div></aside>
+<div id="guides">
+<div class="results" hidden><span role="status"></span><button type="button">Clear search</button></div>
+
+<div class="verify"><strong>Before school deployment</strong><p>The provider uses an embedded WebKitGTK window for sign-in and unlock. <a href="https://developers.google.com/identity/protocols/oauth2/policies">Google’s OAuth policy</a> prohibits authorization through developer-controlled embedded browsers. Google may block this flow. Resolve compatibility and policy compliance with Google before deployment. A successful test alone does not establish compliance.</p></div>
+<p class="scope">Check <a href="https://support.google.com/a/answer/9176657">Google Workspace app access controls</a> for staff and students. Screenshots use simulated accounts in the Homburg Support Tool.</p>
+<section data-topic="google-0" id="chapter-1">
+<h2>School readiness</h2>
+<details id="google-pilot" name="guide">
+<summary><strong>Check a school workstation before setup</strong><span>Plan a recovery route and check that the sign-in screen can reach Google.</span></summary>
+<div class="instructions">
+<ol>
+<li>Choose one test computer with Homburg Enterprise on Rocky Linux 10 or Pulse on Fedora 45, x86_64, GNOME on Wayland, GDM and TPM 2.0. ASh and domain membership are optional.</li>
+<li>Check time synchronization, DNS and trusted HTTPS access to Google at the sign-in screen. A Wi-Fi connection that starts only after a student logs in cannot support first sign-in.</li>
+<li>Through <strong>Other User</strong>, test a separate password-protected local administrator with sudo and a UID from 1000 to 199999. Keep an independent recovery path available if the sign-in screen fails.</li>
+<li>Reserve the g_ username prefix and IDs 200000–299999 for managed users and groups. Check for overlaps in local accounts, groups and subordinate ID ranges before provisioning.</li>
+</ol>
+<p class="verify">Back up the pilot. Keep OAuth files, student identities, synchronized passwords and TPM state out of a shared image. Review keyring recovery before any firmware or TPM changes.</p>
+<p><a href="#google-oauth">Check Google Workspace requirements →</a></p>
+<a class="permalink" href="#google-pilot">Link to this guide</a>
+</div>
+</details>
+<details id="google-oauth" name="guide">
+<summary><strong>Prepare the school’s OAuth client and MFA claims</strong><span>Review the Google Workspace organization, app audience and student access.</span></summary>
+<div class="instructions">
+<ol>
+<li>Use an organization-owned Google Cloud project. In <strong>Google Auth Platform → Branding</strong>, provide the school’s app name and monitored contact addresses. Select <strong>Internal</strong> under <strong>Audience</strong> for an eligible single organization.</li>
+<li>Under <strong>Data Access</strong>, request only <code>openid</code> and <code>email</code>. In <strong>Clients → Create client</strong>, choose <strong>Desktop app</strong>. Download the original JSON file and restrict it to deployment administrators.</li>
+<li>Check <strong>Audience → In production</strong> and <strong>Verification Center → Verified</strong>. Under <strong>Settings → Advanced Settings</strong>, enable <strong>Session age claims</strong> and <strong>Authentication strength claims</strong>. Confirm eligibility with Google if either is missing.</li>
+<li>Enroll pilot accounts in 2-Step Verification. In Google Admin, review the client ID for each organizational unit. Check student app restrictions separately from staff permissions.</li>
+</ol>
+<p class="verify">The provider checks the verified email, hosted domain, recent authentication (auth_time) and MFA evidence (mfa in amr). A consent screen alone proves none of these. Keep client JSON out of shared profiles, repositories, screenshots and tickets.</p>
+<p><a href="https://developers.google.com/identity/siwg/security-bundle">Check Google’s security bundle requirements →</a></p>
+<a class="permalink" href="#google-oauth">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="google-1" id="chapter-2">
+<h2>Installation and setup</h2>
+<details id="google-install" name="guide">
+<summary><strong>Install the provider on a pilot computer</strong><span>Check the package and configuration state before choosing a setup method.</span></summary>
+<div class="instructions">
+<ol>
+<li>Enable the matching signed Homburg Stable repository and base operating system repositories. Verify the repository key independently. On Rocky, check that approved sources provide WebKitGTK 6.</li>
+<li>Review any Fleet default configuration first. An eligible device can receive it at the next full inventory.</li>
+<li>Run <code>sudo dnf install homburg-googleauth</code>. Check the installed components with <code>rpm -q homburg-googleauth googleauth googleauth-gnome googleauth-admin</code>.</li>
+<li>Run <code>sudo googleauth-config show</code>. A fresh installation should report configured false and revision unconfigured. If already configured, inspect the current policy before assigning a file.</li>
+</ol>
+<p class="verify">Installing the packages alone leaves the greeter unchanged. Choose one setup route for the pilot, either a single workstation or Fleet.</p>
+<p><a href="#google-single">Configure one computer →</a></p>
+<a class="permalink" href="#google-install">Link to this guide</a>
+</div>
+</details>
+<details id="google-single" name="guide">
+<summary><strong>Configure local sign-in or use the Support Tool</strong><span>Set the recovery administrator and exact domains on one machine.</span></summary>
+<div class="instructions">
+<ol>
+<li>On the workstation, open <strong>Utilities → Google Credential Provider for Homburg</strong> and authorize as an administrator. For remote setup, select the computer in <strong>Homburg Support Tool → System → Google Login</strong> and refresh.</li>
+<li>Check the hostname. Use <strong>Import OAuth JSON</strong> to select the Desktop client file for initial setup. Select the tested local recovery administrator.</li>
+<li>Enter exact hosted domains such as school.example and staff.school.example. Enable Google desktop sign-in. Start with offline access off.</li>
+<li>Select <strong>Apply Settings</strong>. Review the machine, domains and recovery account before confirming. Refresh and check that the broker is running. Save work, then sign out to load the updated sign-in screen.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/google-policy.jpg"><img loading="lazy" src="assets/support/google-policy.jpg" alt="Google Login in the Support Tool on a simulated, already configured workstation. The stored credential stays hidden."></a><figcaption>Google Login in the Support Tool on a simulated, already configured workstation. The stored credential stays hidden.</figcaption></figure>
+<p class="verify">On an initialized machine, leave the import empty to preserve its client. If the revision changes, refresh and review the policy again before applying.</p>
+<p><a href="#google-test">Test sign-in and recovery →</a></p>
+<a class="permalink" href="#google-single">Link to this guide</a>
+</div>
+</details>
+<details id="google-fleet" name="guide">
+<summary><strong>Assign a configuration to a Fleet pilot group</strong><span>Pair a Desktop client file with one approved profile version.</span></summary>
+<div class="instructions">
+<ol>
+<li>Use trusted HTTPS and a dedicated pilot group. In <strong>Settings → Client Permissions</strong>, enable detailed inventory and <strong>Google Authentication setup</strong> for pilot clients. Refresh full inventory after package installation.</li>
+<li>Open <strong>Identity &amp; Access → Google Authentication → Configuration files → Add configuration</strong>. Upload the Desktop JSON (up to 64 KiB), enter the recovery username, exact domains and fallback policy. Leave <strong>Change default</strong> off.</li>
+<li>Publish a profile with an enabled <strong>Google Login</strong> step. Set domains, enable sign-in and leave offline access off. Under <strong>Profile overrides</strong>, select that exact version and <strong>Choose configuration</strong>.</li>
+<li>Approve the version, allow <strong>Ansible and AnsiBUILT</strong> on the test computer and assign the profile to the pilot group. Resolve conflicting assignments.</li>
+<li>Refresh full inventory. Check <strong>Workstations → Last file job</strong> and the workstation’s <strong>Security</strong> tab. Refresh again after the job finishes because inventory precedes execution.</li>
+</ol>
+<p class="verify">A policy alone can update initialized machines. First setup also needs a configuration file. Recheck that selection on every new profile version. Changing an existing version’s file affects its current assignments.</p>
+<p><a href="admin-fleet.html#fleet-profile">Review the Fleet profile workflow →</a></p>
+<a class="permalink" href="#google-fleet">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="google-2" id="chapter-3">
+<h2>Access and testing</h2>
+<details id="google-lists" name="guide">
+<summary><strong>Restrict a lab to selected students</strong><span>Combine a class list with an individual workstation restriction.</span></summary>
+<div class="instructions">
+<ol>
+<li>In the Support Tool profile editor, add <strong>Google Login policy</strong>. Enter exact Workspace domains and use <strong>Allowed Google emails</strong> for the class list. Separate lowercase addresses with spaces.</li>
+<li>For a reserved workstation, set its own allowed list in Fleet. If the class list allows Ana and Lee but the workstation allows only Ana, only Ana can sign in.</li>
+<li>Check every address against the allowed domains. Each list supports up to 100 addresses within 2,048 characters. Only use approved school data because profile exports include addresses.</li>
+<li>Apply an explicitly empty list to remove that list’s restriction. Omitting the field preserves the saved list. Recheck access with allowed and excluded test accounts.</li>
+</ol>
+<p class="verify">The hosted domain and every nonempty list must match. Removing an assignment leaves applied settings in place. Existing sessions stay open.</p>
+<p><a href="#google-accounts">Manage active sessions →</a></p>
+<a class="permalink" href="#google-lists">Link to this guide</a>
+</div>
+</details>
+<details id="google-test" name="guide">
+<summary><strong>Test recovery, student sign-in and screen unlock</strong><span>Verify the experience at the computer before expanding the pilot.</span></summary>
+<div class="instructions">
+<ol>
+<li>Save work and sign out. If the previous greeter remains active, schedule a reboot. Verify the local recovery account through <strong>Other User</strong> first.</li>
+<li>Use an allowed school test account and complete Google MFA. Check the home folder, file ownership and access to the GNOME keyring.</li>
+<li>Create a test document, lock the screen and verify Google unlock. Sign out, sign back in and confirm the same document is present. The provider identifies the account by a stable Google identifier, so a renamed email retains the same local home.</li>
+<li>Verify that an excluded test account cannot start a session. Record results separately for staff and student policies.</li>
+</ol>
+<p class="verify">If Google rejects the embedded browser or the required claims are missing, stop the rollout. Keep MFA checks intact. A healthy broker or successful inventory only confirms part of the setup.</p>
+<p><a href="#google-recovery">Pause and recover a workstation →</a></p>
+<a class="permalink" href="#google-test">Link to this guide</a>
+</div>
+</details>
+<details id="google-offline" name="guide">
+<summary><strong>Decide whether to allow offline sign-in</strong><span>Test a loaner laptop while it is disconnected from the school network.</span></summary>
+<div class="instructions">
+<ol>
+<li>Keep offline access disabled on devices that must check in at every login. For an approved loaner, enable offline login and unlocking and choose 1–30 days since the last successful Google MFA.</li>
+<li>After online MFA, the user completes <strong>Sync Google Password</strong> on that device. The provider cannot check whether the entered password matches Google. Administrators should never collect it.</li>
+<li>Disconnect the test laptop, check offline unlock and a fresh offline login, then reconnect and complete online MFA. After changing a Google password, run <strong>Utilities → Sync Google Password</strong> again.</li>
+</ol>
+<p class="verify">An offline computer cannot immediately learn of a remote suspension. The optional online password unlock setting only resumes a locked desktop. A new online session still requires Google MFA.</p>
+<p><a href="#google-accounts">Revoke a synchronized password →</a></p>
+<a class="permalink" href="#google-offline">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="google-3" id="chapter-4">
+<h2>Accounts and recovery</h2>
+<details id="google-accounts" name="guide">
+<summary><strong>Offboard a student on a shared computer</strong><span>Disable a local managed account, revoke offline access or end sessions.</span></summary>
+<div class="instructions">
+<ol>
+<li>In <strong>Support Tool → System → Google Login</strong>, refresh the selected computer and open <strong>Managed Accounts</strong>. Search by email, Google subject, local username or UID and choose <strong>Look Up</strong>.</li>
+<li>Verify the computer, subject and UID. The email shown is the last one verified on that computer. For a password-only reset, use <strong>Revoke Offline Password</strong>.</li>
+<li>For offboarding, choose <strong>Disable Account</strong> first. This blocks new access, unlock and synchronization and revokes the offline password. An open desktop remains usable.</li>
+<li>If immediate sign-out is required, warn the user about unsaved work and choose <strong>End Sessions</strong>. Look up the account again to verify the result.</li>
+</ol>
+<figure><a class="zoom" href="assets/support/google-accounts.jpg"><img loading="lazy" src="assets/support/google-accounts.jpg" alt="Managed Accounts shows the example student’s UID, session count and available actions on a simulated computer."></a><figcaption>Managed Accounts shows the example student’s UID, session count and available actions on a simulated computer.</figcaption></figure>
+<p class="verify">These actions take effect separately from Apply Settings and affect only this computer. They preserve the local home. Repeat on other affected machines and handle Workspace access separately. Re-enabling requires fresh MFA and a new offline sync.</p>
+<a class="permalink" href="#google-accounts">Link to this guide</a>
+</div>
+</details>
+<details id="google-recovery" name="guide">
+<summary><strong>Pause sign-in or roll back a pilot</strong><span>Preserve local accounts and homes while restoring access.</span></summary>
+<div class="instructions">
+<ol>
+<li>To pause new Google sign-ins, disable sign-in in the assigned policy and verify it on the workstation. Existing sessions can still unlock.</li>
+<li>For a full rollback, stop automatic reapplication in Fleet. Schedule downtime and have users save their work.</li>
+<li>Sign in with the tested local recovery account, run <code>sudo googleauth-deploy deactivate</code> and reboot. Check local sign-in again.</li>
+<li>If restoration reports local edits, stop and investigate them before proceeding. Keep the configuration, account registry, TPM state and keyrings intact.</li>
+</ol>
+<p class="verify">Deactivation retains accounts and home folders. A keyring reset can lose stored secrets even if the home folder survives. Escalate keyring recovery before resetting hardware or deleting data.</p>
+<p><a href="#google-pilot">Review the pilot requirements →</a></p>
+<a class="permalink" href="#google-recovery">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<a class="back" href="admin.html">← All product guides</a>
+</div></div>
+</main>
+<footer>
+<div class="wrap credit" id="credits">
+<h3>Standing on the shoulders of open source</h3>
+<p>The <a href="https://rockylinux.org/">Rocky Linux community</a> and the <a href="https://fedoraproject.org/">Fedora Project</a> build, test and maintain the distributions behind Enterprise and Pulse. Their contributors deserve the credit for that work. We also thank the <a href="https://www.gnome.org/">GNOME community</a> for the desktop that makes ASh Desktop possible.</p>
+<p>Homburg makes independent community spins. We package the ASh Desktop experience, select the apps and prepare offline installation media. We develop Homburg Support Tool separately.</p>
+<small>Neither edition is an official release of, sponsored by or endorsed by either upstream project. Homburg does not own either name. <a href="https://docs.rockylinux.org/teams/web_design/branding/">Rocky Linux™</a> is a trademark of the Rocky Enterprise Software Foundation. <a href="https://fedoraproject.org/wiki/Legal/Licenses/LicenseAgreement20">Fedora</a> is a trademark of Red Hat, Inc.</small>
+</div><div class="wrap bar"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"><a href="#overview">Back to top ↑</a></div></footer>
+<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close screenshot">×</button></form><div class="viewer"><img alt=""></div><div><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div></dialog>
+</body></html>

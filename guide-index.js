@@ -137,19 +137,206 @@ const guideIndex = [
     ]
   },
   {
+    "topic": "google",
+    "file": "admin-google.html",
+    "product": "Google Credential Provider for Homburg",
+    "entries": [
+      {
+        "id": "google-pilot",
+        "title": "Check a school workstation before setup",
+        "terms": "check a school workstation before setup plan recovery route and that the sign in screen can reach google choose one test computer with homburg enterprise on rocky linux 10 or pulse fedora 45 x86 64 gnome wayland gdm tpm 2 0 ash domain membership are optional time synchronization dns trusted https access to at wi fi connection starts only after student logs cannot support first through other user separate password protected local administrator sudo uid from 1000 199999 keep an independent path available if fails reserve g username prefix ids 200000 299999 for managed users groups overlaps accounts subordinate id ranges provisioning back up pilot oauth files identities synchronized passwords state out of shared image review keyring any firmware changes workspace requirements link this guide"
+      },
+      {
+        "id": "google-oauth",
+        "title": "Prepare the school’s OAuth client and MFA claims",
+        "terms": "prepare the school s oauth client and mfa claims review google workspace organization app audience student access use an owned cloud project in auth platform branding provide name monitored contact addresses select internal under for eligible single data request only openid email clients create choose desktop download original json file restrict it to deployment administrators check production verification center verified settings advanced enable session age authentication strength confirm eligibility with if either is missing enroll pilot accounts 2 step admin id each organizational unit restrictions separately from staff permissions provider checks hosted domain recent time evidence amr a consent screen alone proves none of these keep out shared profiles repositories screenshots tickets security bundle requirements link this guide"
+      },
+      {
+        "id": "google-install",
+        "title": "Install the provider on a pilot computer",
+        "terms": "install the provider on a pilot computer check package and configuration state before choosing setup method enable matching signed homburg stable repository base operating system repositories verify key independently rocky that approved sources provide webkitgtk 6 review any fleet default first an eligible device can receive it at next full inventory run sudo dnf googleauth installed components with rpm q gnome admin config show fresh installation should report configured false revision unconfigured if already inspect current policy assigning file installing packages alone leaves greeter unchanged choose one route for either single workstation or configure link to this guide"
+      },
+      {
+        "id": "google-single",
+        "title": "Configure local sign-in or use the Support Tool",
+        "terms": "configure local sign in or use the support tool set recovery administrator and exact domains on one machine workstation open utilities google credential provider for homburg authorize as an remote setup select computer system login refresh check hostname import oauth json to desktop client file initial tested enter hosted such school example staff enable start with offline access off apply settings review account before confirming that broker is running save work then out load updated screen a simulated already configured stored stays hidden initialized leave empty preserve its if revision changes policy again applying test link this guide"
+      },
+      {
+        "id": "google-fleet",
+        "title": "Assign a configuration to a Fleet pilot group",
+        "terms": "assign a configuration to fleet pilot group pair desktop client file with one approved profile version use trusted https and dedicated in settings permissions enable detailed inventory google authentication setup for clients refresh full after package installation open identity access files add upload the json up 64 kib enter recovery username exact domains fallback policy leave change default off publish an enabled login step set sign offline under overrides select that choose approve allow ansible ansibuilt on test computer resolve conflicting assignments check workstations last job workstation s security tab again finishes because precedes execution alone can update initialized machines first also needs recheck selection every new changing existing affects its current review workflow link this guide"
+      },
+      {
+        "id": "google-lists",
+        "title": "Restrict a lab to selected students",
+        "terms": "restrict a lab to selected students combine class list with an individual workstation restriction in the support tool profile editor add google login policy enter exact workspace domains and use allowed emails for separate lowercase addresses spaces reserved set its own fleet if allows ana lee but only can sign check every address against each supports up 100 within 2 048 characters approved school data because exports include apply explicitly empty remove that s omitting field preserves saved recheck access excluded test accounts hosted domain nonempty must match removing assignment leaves applied settings place existing sessions stay open manage active link this guide"
+      },
+      {
+        "id": "google-test",
+        "title": "Test recovery, student sign-in and screen unlock",
+        "terms": "test recovery student sign in and screen unlock verify the experience at computer before expanding pilot save work out if previous greeter remains active schedule a reboot local account through other user first use an allowed school complete google mfa check home folder file ownership access to gnome keyring create document lock back confirm same is present provider identifies by stable identifier so renamed email retains that excluded cannot start session record results separately for staff policies rejects embedded browser or required claims are missing stop rollout keep checks intact healthy broker successful inventory only confirms part of setup pause recover workstation link this guide"
+      },
+      {
+        "id": "google-offline",
+        "title": "Decide whether to allow offline sign-in",
+        "terms": "decide whether to allow offline sign in test a loaner laptop while it is disconnected from the school network keep access disabled on devices that must check at every login for an approved enable and unlocking choose 1 30 days since last successful google mfa after online user completes sync password device provider cannot entered matches administrators should never collect disconnect unlock fresh then reconnect complete changing run utilities again computer immediately learn of remote suspension optional setting only resumes locked desktop new session still requires revoke synchronized link this guide"
+      },
+      {
+        "id": "google-accounts",
+        "title": "Offboard a student on a shared computer",
+        "terms": "offboard a student on shared computer disable local managed account revoke offline access or end sessions in support tool system google login refresh the selected and open accounts search by email subject username uid choose look up verify shown is last one verified that for password only reset use offboarding first this blocks new unlock synchronization revokes an desktop remains usable if immediate sign out required warn user about unsaved work again to result shows example s session count available actions simulated these take effect separately from apply settings affect they preserve home repeat other affected machines handle workspace re enabling requires fresh mfa sync link guide"
+      },
+      {
+        "id": "google-recovery",
+        "title": "Pause sign-in or roll back a pilot",
+        "terms": "pause sign in or roll back a pilot preserve local accounts and homes while restoring access to new google ins disable the assigned policy verify it on workstation existing sessions can still unlock for full rollback stop automatic reapplication fleet schedule downtime have users save their work with tested recovery account run sudo googleauth deploy deactivate reboot check again if restoration reports edits investigate them before proceeding keep configuration registry tpm state keyrings intact deactivation retains home folders keyring reset lose stored secrets even folder survives escalate resetting hardware deleting data review requirements link this guide"
+      }
+    ]
+  },
+  {
     "topic": "ash",
     "file": "admin-ash.html",
     "product": "ASh Desktop",
     "entries": [
       {
+        "id": "shell-settings",
+        "title": "Find a setting or replay the welcome tour",
+        "terms": "find a setting or replay the welcome tour start with guided walk through your own desktop right click an empty stretch of shelf bar that holds apps choose shell settings select help press enter to advance back revisit step esc leave skips features are turned off return and type alignment in search field application control for icons clear browse all pages on page running reset defaults affects editable options current saved file pins custom snap layouts stay place if organization locks option ask administrator about profile create managed link this guide"
+      },
+      {
+        "id": "ash-shortcuts",
+        "title": "Navigate with the keyboard",
+        "terms": "navigate with the keyboard open apps reach shelf controls and check your active shortcuts shell settings on most pc keyboards super is windows key press to launcher type an app name enter try alt tab switch see workspaces ctrl choose ash desktop move arrow keys activate item or shift f10 for its menu lists window actions if a shortcut differs machine bindings shown here quicker access accessibility enable always show in system link this guide"
+      },
+      {
+        "id": "launcher-views",
+        "title": "Choose a launcher style",
+        "terms": "choose a launcher style compare grid list and categories then try centered open shell settings to scan icons read names or browse by task press super inspect the result with search field empty use button beside it change views directly turn on apps for panel an extra column off near again view independent switch application app groups related tools in center of screen enable continue show up four recently used from this session gnome s usage privacy setting can keep area link guide"
+      },
+      {
+        "id": "launcher-search",
+        "title": "Search for apps, files and settings",
+        "terms": "search for apps files and settings find a system control or document without browsing folders press super r start typing try an app name keyword from its description the of panel down to enter results select result you want with arrow keys again using part saved s filename look launcher field above list missing check that are enabled in gnome documents also folder is included locations link this guide"
+      },
+      {
+        "id": "launcher-folders",
+        "title": "Organize apps into folders",
+        "terms": "organize apps into folders build a work folder and keep your most used app on the shelf in grid view drag an onto another wait for create release type press enter drop more open it click title to rename enable at top launcher settings list first from pin stays move out of outside pause until closes over empty space use tiles start esc during cancel change s appearance right its tile choose color manage pinned running link this guide"
+      },
+      {
+        "id": "shelf-position",
+        "title": "Move the shelf and resize its icons",
+        "terms": "move the shelf and resize its icons try a vertical with apps aligned at top go to shell settings position choose left or right free up space bottom for horizontal row set application alignment start on either side of screen puts your center end them down standard large extra under size turn off launcher if you want beside pinned along edge change back lower pins keep their order link this guide"
+      },
+      {
+        "id": "floating-shelf",
+        "title": "Switch between a floating and fixed shelf",
+        "terms": "switch between a floating and fixed shelf control rounded corners edge spacing automatic hiding in shell settings enable restore maximized window to see the gap around maximize or snap meets screen on that workspace display bring back turn off keep position for square more room automatically hide move pointer its reveal it with enabled leaves along bottom brings inner fullscreen video presentation can even when is leave usual behavior set across displays link this guide"
+      },
+      {
+        "id": "ash-transparency",
+        "title": "Adjust transparency and contrast",
+        "terms": "adjust transparency and contrast keep icons labels readable over a busy wallpaper open shell settings appearance move to about 35 check the preview launcher calendar quick against light dark part of your reduce percentage if text is hard read set it 0 for an opaque background with blur off gnome high keeps these surfaces this accessibility setting slider seems have no effect link guide"
+      },
+      {
+        "id": "shelf-pins",
+        "title": "Pin apps and switch between open windows",
+        "terms": "pin apps and switch between open windows read the lines under icons select a specific window drag an app from launcher to shelf along release when its neighbors slide apart two of same hover over icon thumbnail scroll through previews if they extend past panel look at line beside active has wider minimize all shorten then close them leave just preview activities options in shell settings thumbnails are missing turn on show link this guide"
+      },
+      {
+        "id": "shelf-displays",
+        "title": "Use two monitors during a presentation",
+        "terms": "use two monitors during a presentation keep your controls on one screen while presenting the other connect both displays under shell settings shelf show choose all clock and system stay primary display set running apps multiple to this see local windows or for shared list pins appear hide fullscreen only play video check that remains available bring remote window over enable previews button with visible hover app monitor placement hiding is through option hides every pauses ash launcher activities snap bar shortcuts exit resume them link guide"
+      },
+      {
+        "id": "extension-icons",
+        "title": "Choose which tray icons stay visible",
+        "terms": "choose which tray icons stay visible keep a sync client handy and move occasional tools into overflow start an app that publishes icon open shell settings extension select show on shelf for you use often in the others arrow near bell to find them hide remove from both locations return this page it again example choices element nextcloud pomodoro hiding leaves running your list depends apps extensions provide link guide"
+      },
+      {
+        "id": "ash-activities",
+        "title": "Find windows across workspaces",
+        "terms": "find windows across workspaces use activities to focus on one app or reveal your desktop press super tab see select a window preview return it scroll over the button shelf move between enable show workspace position where you are hold shift and click running isolate its esc leave filtered view middle again restore options for highlighting dragging snap if want directly from overview drag in under shell settings link this guide"
+      },
+      {
         "id": "snap-windows",
         "title": "Arrange and restore a window group",
-        "terms": "arrange and restore a window group use the snap bar assist to set up two app workspace open resizable apps such as files text editor on same display drag first by its title top center of keep dragging over pane layout release region when preview appears in select second s thumbnail press space skip or esc finish shared edge resize panes together minimize pair hover grouped shelf choose missing check other monitor if no suggestions appear whether is enabled desktop profile explore layouts link this guide"
+        "terms": "arrange and restore a window group put document beside reference bring the pair back together open two resizable windows on same display workspace under shell settings snap bar enable show assist groups resize drag first title to middle of top edge with shelf aim for its lower keep dragging over pane layout then release left region in choose other s thumbnail press space skip or esc finish shared both panes minimize hover grouped app highlights destination offers another empty preview restores keyboard shortcut focus super z use tab change layouts arrows select enter build three link this guide"
+      },
+      {
+        "id": "snap-layout",
+        "title": "Build a custom Snap Bar layout",
+        "terms": "build a custom snap bar layout give your main app wide pane and stack two tools beside it open shell settings window add name the research split first region left right drag divider so takes about 60 of width select top bottom adjust then choose save cancel to discard draft enable show on for use arrows move near front focus an press super z try with order visibility switches stacked regions each needs at least 10 desktop height hide its switch keep later leave one visible picker link this guide"
       },
       {
         "id": "pin-files",
         "title": "Pin documents and folders to Quick Files",
-        "terms": "pin documents and folders to quick files keep frequently used within reach without moving them open on the shelf right click a recent download choose or drag local document onto button for directory select folder you can also pinned item reorder cards by dragging using ctrl with up down arrow remove shortcut clicking choosing unpin original stays in its see examples link this guide"
+        "terms": "pin documents and folders to quick files keep a project directory its working together open on the shelf right click recent download choose or drag document onto button pause until drop target appears highlight folder selected it use current check cards into order focus one press ctrl up down pinning item from menu under pinned projects alongside unpin removes shortcut keeps original move trash moves file itself undo immediately if you picked wrong action customize previews repair missing pins link this guide"
+      },
+      {
+        "id": "quick-files-settings",
+        "title": "Control previews and repair a broken pin",
+        "terms": "control previews and repair a broken pin choose which downloads screenshots appear on the shelf under shell settings quick files turn show use preview for stack button hover larger inside menu sections to display set items in click section heading collapse it or all find more pins if pinned item has moved right its card locate file folder select new location open repaired trash actions sizes shared screen off both hide recent before presenting link this guide"
+      },
+      {
+        "id": "ash-notifications",
+        "title": "Check notifications and open Quick Settings",
+        "terms": "check notifications and open quick settings read alerts your calendar adjust sound or networking select the date time on shelf to clear remove unread dot bell use shell show app notification indicators choose whether icons also dots separate system status area volume network controls from clock opens a multi monitor setup look for primary display link this guide"
+      },
+      {
+        "id": "desktop-icons",
+        "title": "Arrange desktop icons and undo a sort",
+        "terms": "arrange desktop icons and undo a sort reorder files without moving them out of the folder in wayland session open shell settings enable show choose left or right for icon alignment click wallpaper try by date newest first type to put similar together with focused press ctrl z you can up ten arrangements drag individual only after deciding which arrangement keep control widgets independently menu on manual moves clear history if no appear check your look primary display hiding leaves place link this guide"
+      },
+      {
+        "id": "widget-gallery",
+        "title": "Add, hide and restore widgets",
+        "terms": "add hide and restore widgets start with a calendar another copy of favorite widget in wayland session right click the wallpaper or empty shelf choose manage turn on show search for monthly if it is already present try stickies then done return to gallery open desktop identify remove specific categories buttons several arranged together hides that adding same type can reuse its saved settings everything temporarily off under shell resize lock your layout link this guide"
+      },
+      {
+        "id": "widget-resize",
+        "title": "Resize, move and lock widgets",
+        "terms": "resize move and lock widgets make room for a wider card or it to another display drag widget by its header free grid cells change displays keep dragging across the screen boundary release over highlighted right click choose an edge corner of blue outline press enter save esc cancel use reset default size restore one when arrangement looks enable shell settings desktop positions previews before you prevents accidental moves resizing locking keeps controls usable if disappears after disconnecting reconnect space on primary link this guide"
+      },
+      {
+        "id": "widget-notes",
+        "title": "Plan a lesson with Stickies and Checklist",
+        "terms": "plan a lesson with stickies and checklist keep reference notes separate from tasks you can tick off add in manage widgets click the pencil on note type title press enter directly paper right to change color or choose new for fresh one task per line using it finished use remove row sticky calendar shortcuts arranged together removing hides its saved text clear any no longer want kept before link this guide"
+      },
+      {
+        "id": "widget-focus",
+        "title": "Set a focus timer",
+        "terms": "set a focus timer run timed reading or study session add pause any active before changing its length right click the card open settings and choose duration it resets start on resume for breaks reset to over with 25 minute beside checklist below photo frame remembers deadline across desktop restarts if finishes while hidden shows completion when you display again link this guide"
+      },
+      {
+        "id": "widget-launch",
+        "title": "Create a Quick Launch card",
+        "terms": "create a quick launch card put files class folder and school portal on the desktop add choose or right click open settings application select use for local directory then website your s https arrows to reorder shortcuts return each shortcut check its destination sample list with calculator minus button remove an entry from original app stays in place link this guide"
+      },
+      {
+        "id": "widget-photos",
+        "title": "Turn a folder into a slideshow",
+        "terms": "turn a folder into slideshow rotate local images on photo frame put the in one number their filenames order you want them displayed add right click it and choose settings display select set change every wait interval to verify next image with minute use ordinary files directly inside skips hidden symbolic links subfolders link this guide"
+      },
+      {
+        "id": "widget-web",
+        "title": "Display a website on the desktop",
+        "terms": "display a website on the desktop choose between read only dashboard and an interactive page in manage widgets productivity add web widget right click it settings enter trusted https address for you can drag anywhere to type or scroll then by title bar use manual refresh forms keep private shared devices save check that loads if embedded viewing is unavailable try open browser controls mode zoom sign out of remembered sessions before sharing computer switching back removing card leave previously stored site data disk link this guide"
+      },
+      {
+        "id": "widget-feeds",
+        "title": "Follow school announcements and news",
+        "terms": "follow school announcements and news connect an rss or atom feed choose a section open manage widgets markets add reader select paste the direct address from site save headline to verify link for general right click it settings pick source accepts with world selected if stays empty check that points itself rather than homepage clear url in disconnect this guide"
+      },
+      {
+        "id": "widget-monitor",
+        "title": "Monitor storage and network activity",
+        "terms": "monitor storage and network activity check free space follow a specific connection add system from the category right click open settings select mounted disks to track hover over meter for full path available primary or particular interface transfer file see which carries traffic disk selection optional gpu readings meters side by on desktop an unplugged stays listed as offline reconnect it clear its scroll enlarge widget more rows link this guide"
+      },
+      {
+        "id": "widget-import",
+        "title": "Import a Widget Studio design",
+        "terms": "import a widget studio design add shared classroom from local json file open manage widgets developers select trusted up to 32 kib check the feed addresses and button actions before accepting visible can request data buttons sites or launch installed apps find under my it if needed desktop copy use settings with edit displayed on ash display even when editor is absent create publish your own link this guide"
       }
     ]
   },

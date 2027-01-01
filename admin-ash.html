@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASh Desktop guides · Homburg Linux</title>
-<meta name="description" content="Arrange windows, restore groups and pin files to the shelf.">
+<meta name="description" content="Customize the launcher, shelf, windows, desktop icons and widgets.">
 <link rel="icon" href="assets/HomburgMark.svg">
 <link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script>
@@ -23,7 +23,7 @@
 <header><div class="wrap bar">
 <a href="index.html"><img class="brand" src="assets/HomburgLinux.svg" alt="Homburg Linux"></a>
 <nav id="nav" aria-label="Main">
-<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a><a href="admin.html">Admin Documentation</a>
+<a href="index.html">Overview</a><a href="index.html#editions">Editions</a><a href="ash.html">ASh Desktop</a><a href="studio.html">Widget Studio</a><a href="support.html">Support Tool</a><a href="fleet.html">Fleet</a><a href="admin.html">Documentation</a>
 </nav>
 <a class="btn" href="downloads.html"><svg><use href="#download"/></svg>Downloads</a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
@@ -31,9 +31,9 @@
 
 <main class="manual book" data-product="ash">
 <div class="hero"><div class="wrap">
-<a class="back" href="admin.html">← Admin Documentation</a>
+<a class="back" href="admin.html">← Documentation</a>
 <h1><img src="assets/ash65/logo.svg" width="56" height="56" alt="">ASh Desktop</h1>
-<p>Arrange windows, restore groups and pin files to the shelf.</p>
+<p>Customize the launcher, shelf, windows, desktop icons and widgets.</p>
 </div></div>
 <div class="wrap library">
 <aside hidden><h2>In this guide</h2>
@@ -45,38 +45,436 @@
 <div id="guides">
 <div class="results" hidden><span role="status"></span><button type="button">Clear search</button></div>
 
+<p class="scope">Right-click an empty part of the shelf to open Shell Settings. Desktop icons and widgets require Wayland. Select a screenshot to enlarge it.</p>
 <section data-topic="ash-0" id="chapter-1">
-<h2>Desktop essentials</h2>
-<details id="snap-windows" name="guide">
-<summary><strong>Arrange and restore a window group</strong><span>Use the Snap Bar and Snap Assist to set up a two-app workspace.</span></summary>
+<h2>Getting started</h2>
+<details id="shell-settings" name="guide">
+<summary><strong>Find a setting or replay the welcome tour</strong><span>Start with a guided walk through your own desktop.</span></summary>
 <div class="instructions">
 <ol>
-<li>Open two resizable apps, such as Files and Text Editor, on the same display and workspace.</li>
-<li>Drag the first window by its title bar to the top center of the display. Keep dragging over a two-pane layout on the <strong>Snap Bar</strong>. Release over the first region when its preview appears.</li>
-<li>In <strong>Snap Assist</strong>, select the second app’s thumbnail. Press <kbd>Space</kbd> to skip a region or <kbd>Esc</kbd> to finish.</li>
-<li>Drag the shared edge to resize the panes together. Minimize the pair, hover over a grouped app on the shelf and choose <strong>Restore group</strong>.</li>
+<li>Right-click an empty stretch of the shelf, the bar that holds your apps. Choose <strong>Shell Settings</strong>.</li>
+<li>Select <strong>Help → Replay Tour</strong>. Press <kbd>Enter</kbd> to advance, choose <strong>Back</strong> to revisit a step or press <kbd>Esc</kbd> to leave. The tour skips features that are turned off.</li>
+<li>Return to Shell Settings and type “alignment” in the search field. Choose <strong>Application Alignment</strong> to find the control for your shelf icons. Clear the search to browse all pages.</li>
 </ol>
-<a class="zoom" href="assets/group.jpg"><img loading="lazy" src="assets/group.jpg" alt="Two running applications arranged together on the ASh desktop"></a>
-<p class="verify"><strong>Missing a thumbnail?</strong> Check the other app’s workspace and monitor. If no suggestions appear, check whether Snap Assist is enabled in the desktop profile.</p>
-<p><a href="ash.html#snap">Explore snap layouts →</a></p>
-<a class="permalink" href="#snap-windows">Link to this guide</a>
+<figure><a class="zoom" href="assets/ash-guide/help.jpg"><img loading="lazy" src="assets/ash-guide/help.jpg" alt="Replay Tour on the Help page of Shell Settings."></a><figcaption>Replay Tour on the Help page of Shell Settings.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/tour.jpg"><img loading="lazy" src="assets/ash65/tour.jpg" alt="The welcome tour running on the desktop."></a><figcaption>The welcome tour running on the desktop.</figcaption></figure>
+<p class="verify"><strong>Reset to Defaults</strong> affects editable options on the current page. Your saved file pins and custom snap layouts stay in place. If your organization locks an option, ask your administrator about the desktop profile.</p>
+<p><a href="admin-support.html#create-profile">Create a managed desktop profile →</a></p>
+<a class="permalink" href="#shell-settings">Link to this guide</a>
 </div>
 </details>
-<details id="pin-files" name="guide">
-<summary><strong>Pin documents and folders to Quick Files</strong><span>Keep frequently used files within reach without moving them.</span></summary>
+<details id="ash-shortcuts" name="guide">
+<summary><strong>Navigate with the keyboard</strong><span>Open apps, reach shelf controls and check your active shortcuts.</span></summary>
 <div class="instructions">
 <ol>
-<li>Open <strong>Quick Files</strong> on the shelf. Right-click a recent download and choose <strong>Pin</strong>, or drag a local document onto the Quick Files button.</li>
-<li>For a directory, choose <strong>+ → Pin Folders…</strong> and select the folder. You can also drag the folder onto Quick Files.</li>
-<li>Open the pinned item. Reorder cards by dragging them or using <kbd>Ctrl</kbd> with the up or down arrow.</li>
+<li>Open <strong>Shell Settings → Keyboard Shortcuts</strong>. On most PC keyboards, <strong>Super</strong> is the Windows key.</li>
+<li>Press <kbd>Super</kbd> to open the launcher. Type an app name and press <kbd>Enter</kbd>. Try <kbd>Alt+Tab</kbd> to switch apps and <kbd>Super+Tab</kbd> to see workspaces.</li>
+<li>Press <kbd>Ctrl+Alt+Tab</kbd> and choose <strong>ASh Desktop Shelf</strong>. Move with the arrow keys, press <kbd>Enter</kbd> to activate an item or <kbd>Shift+F10</kbd> for its menu.</li>
 </ol>
-<a class="zoom" href="assets/ash65/quick.jpg"><img loading="lazy" src="assets/ash65/quick.jpg" alt="Quick Files showing a pinned Projects folder and a document"></a>
-<p class="verify"><strong>Remove a shortcut</strong> by right-clicking the pinned document and choosing <strong>Unpin</strong>. The original stays in its folder.</p>
-<p><a href="ash.html#quick-files">See Quick Files examples →</a></p>
-<a class="permalink" href="#pin-files">Link to this guide</a>
+<figure><a class="zoom" href="assets/ash-guide/shortcuts.jpg"><img loading="lazy" src="assets/ash-guide/shortcuts.jpg" alt="Keyboard Shortcuts lists the keys for launcher, shelf and window actions."></a><figcaption>Keyboard Shortcuts lists the keys for launcher, shelf and window actions.</figcaption></figure>
+<p class="verify">If a shortcut differs on your machine, check the bindings shown here. For quicker access to accessibility controls, enable <strong>Always Show Accessibility Menu</strong> in system Accessibility settings.</p>
+<a class="permalink" href="#ash-shortcuts">Link to this guide</a>
 </div>
 </details>
 </section>
+
+<section data-topic="ash-1" id="chapter-2">
+<h2>Launcher and apps</h2>
+<details id="launcher-views" name="guide">
+<summary><strong>Choose a launcher style</strong><span>Compare Grid, List and Categories, then try a centered launcher.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Shell Settings → Launcher</strong>. Choose <strong>Grid</strong> to scan icons, <strong>List</strong> to read names or <strong>Categories</strong> to browse by task.</li>
+<li>Press <kbd>Super</kbd> to inspect the result. With the search field empty, use the button beside it to change views directly.</li>
+<li>Turn on <strong>Apps Style Launcher</strong> for a centered panel with an extra column. Turn it off to open near the launcher button again.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/launcher.jpg"><img loading="lazy" src="assets/ash-guide/launcher.jpg" alt="Launcher View and the independent Apps Style Launcher switch."></a><figcaption>Launcher View and the independent Apps Style Launcher switch.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/launch-grid.jpg"><img loading="lazy" src="assets/ash65/launch-grid.jpg" alt="Grid view with application icons."></a><figcaption>Grid view with application icons.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/launch-list.jpg"><img loading="lazy" src="assets/ash65/launch-list.jpg" alt="List view with app names."></a><figcaption>List view with app names.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/launch-category.jpg"><img loading="lazy" src="assets/ash65/launch-category.jpg" alt="Categories view groups related tools."></a><figcaption>Categories view groups related tools.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/launch-center.jpg"><img loading="lazy" src="assets/ash65/launch-center.jpg" alt="Apps Style Launcher in the center of the screen."></a><figcaption>Apps Style Launcher in the center of the screen.</figcaption></figure>
+<p class="verify">Enable <strong>Continue</strong> to show up to four recently used apps from this session. GNOME’s app usage privacy setting can keep this area empty.</p>
+<a class="permalink" href="#launcher-views">Link to this guide</a>
+</div>
+</details>
+<details id="launcher-search" name="guide">
+<summary><strong>Search for apps, files and settings</strong><span>Find a system control or a document without browsing folders.</span></summary>
+<div class="instructions">
+<ol>
+<li>Press <kbd>Super+R</kbd> and start typing. Try an app name, a keyword from its description or the name of a settings panel.</li>
+<li>Press <kbd>Down</kbd> to enter the results. Select the result you want with the arrow keys and press <kbd>Enter</kbd>.</li>
+<li>Search again using part of a saved document’s filename. Look for results from <strong>Files</strong>.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash65/launch-list.jpg"><img loading="lazy" src="assets/ash65/launch-list.jpg" alt="The launcher search field above the app list."></a><figcaption>The launcher search field above the app list.</figcaption></figure>
+<p class="verify"><strong>Missing results?</strong> Check that Files and Settings are enabled in GNOME Search. For documents, also check that the folder is included in the search locations.</p>
+<a class="permalink" href="#launcher-search">Link to this guide</a>
+</div>
+</details>
+<details id="launcher-folders" name="guide">
+<summary><strong>Organize apps into folders</strong><span>Build a Work folder and keep your most-used app on the shelf.</span></summary>
+<div class="instructions">
+<ol>
+<li>In Grid view, drag an app onto another. Wait for <strong>Create folder</strong>, release, type “Work” and press <kbd>Enter</kbd>.</li>
+<li>Drop more apps on the folder. Open it and click the title to rename it. Enable <strong>Folders at Top</strong> in Launcher settings to list folders first.</li>
+<li>Drag an app from the folder onto the shelf to pin it. It stays in Work.</li>
+<li>To move an app out of Work, drag it outside the folder, pause until the folder closes and release over empty launcher space.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash65/launch-grid.jpg"><img loading="lazy" src="assets/ash65/launch-grid.jpg" alt="Use the app tiles in Grid view to start a folder."></a><figcaption>Use the app tiles in Grid view to start a folder.</figcaption></figure>
+<p class="verify">Press <kbd>Esc</kbd> during a drag to cancel. To change the folder’s appearance, right-click its tile and choose a folder color.</p>
+<p><a href="#shelf-pins">Manage pinned and running apps →</a></p>
+<a class="permalink" href="#launcher-folders">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="ash-2" id="chapter-3">
+<h2>Shelf and displays</h2>
+<details id="shelf-position" name="guide">
+<summary><strong>Move the shelf and resize its icons</strong><span>Try a vertical shelf with apps aligned at the top.</span></summary>
+<div class="instructions">
+<ol>
+<li>Go to <strong>Shell Settings → Shelf → Shelf Position</strong>. Choose <strong>Left</strong> or <strong>Right</strong> to free up vertical space, or <strong>Top</strong> or <strong>Bottom</strong> for a horizontal row.</li>
+<li>Set <strong>Application Alignment</strong> to <strong>Start</strong>. On either side of the screen, Start puts your apps at the top. Try <strong>Center</strong> or <strong>End</strong> to move them down.</li>
+<li>Choose <strong>Standard</strong>, <strong>Large</strong> or <strong>Extra Large</strong> under <strong>Shelf Size</strong>. Turn off <strong>Launcher at the Start of the Shelf</strong> if you want the launcher beside the pinned apps.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/general-example.jpg"><img loading="lazy" src="assets/ash-guide/general-example.jpg" alt="Left shelf with Start alignment and Large icons."></a><figcaption>Left shelf with Start alignment and Large icons.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/shelf-left.jpg"><img loading="lazy" src="assets/ash65/shelf-left.jpg" alt="Large icons start at the top of the left shelf."></a><figcaption>Large icons start at the top of the left shelf.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/shelf-right.jpg"><img loading="lazy" src="assets/ash65/shelf-right.jpg" alt="Extra Large icons start at the top of the right shelf."></a><figcaption>Extra Large icons start at the top of the right shelf.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/shelf-top.jpg"><img loading="lazy" src="assets/ash65/shelf-top.jpg" alt="A horizontal shelf along the top edge."></a><figcaption>A horizontal shelf along the top edge.</figcaption></figure>
+<p class="verify">Change back to <strong>Bottom</strong> and <strong>Center</strong> to center your apps along the lower edge. Your pins keep their order.</p>
+<a class="permalink" href="#shelf-position">Link to this guide</a>
+</div>
+</details>
+<details id="floating-shelf" name="guide">
+<summary><strong>Switch between a floating and fixed shelf</strong><span>Control rounded corners, edge spacing and automatic hiding.</span></summary>
+<div class="instructions">
+<ol>
+<li>In <strong>Shell Settings → Shelf</strong>, enable <strong>Rounded Shelf</strong> and <strong>Floating Shelf</strong>. Restore a maximized window to see the gap around the shelf.</li>
+<li>Maximize or snap the window. The shelf meets the screen edge on that workspace and display. Restore the window to bring the gap back.</li>
+<li>Turn off <strong>Floating Shelf</strong> to keep rounded corners in a fixed position. Turn off <strong>Rounded Shelf</strong> for square corners.</li>
+<li>For more room, turn on <strong>Automatically Hide Shelf</strong>. Move the pointer to its screen edge to reveal it.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/general.jpg"><img loading="lazy" src="assets/ash-guide/general.jpg" alt="Shelf settings with Rounded Shelf and Floating Shelf enabled."></a><figcaption>Shelf settings with Rounded Shelf and Floating Shelf enabled.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/shelf-bottom.jpg"><img loading="lazy" src="assets/ash65/shelf-bottom.jpg" alt="The floating shelf leaves a gap along the bottom."></a><figcaption>The floating shelf leaves a gap along the bottom.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/edge.jpg"><img loading="lazy" src="assets/ash65/edge.jpg" alt="A maximized window brings the shelf to the edge."></a><figcaption>A maximized window brings the shelf to the edge.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/flush.jpg"><img loading="lazy" src="assets/ash65/flush.jpg" alt="Fixed shelf with rounded inner corners."></a><figcaption>Fixed shelf with rounded inner corners.</figcaption></figure>
+<p class="verify">A fullscreen video or presentation can hide the shelf even when automatic hiding is off. Leave fullscreen to restore the usual behavior.</p>
+<p><a href="#shelf-displays">Set fullscreen behavior across displays →</a></p>
+<a class="permalink" href="#floating-shelf">Link to this guide</a>
+</div>
+</details>
+<details id="ash-transparency" name="guide">
+<summary><strong>Adjust transparency and contrast</strong><span>Keep icons and labels readable over a busy wallpaper.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Shell Settings → Appearance</strong>. Move <strong>Transparency</strong> to about 35% and check the preview.</li>
+<li>Open the launcher, calendar and Quick Settings against a light and a dark part of your wallpaper.</li>
+<li>Reduce the percentage if text is hard to read. Set it to <strong>0%</strong> for an opaque background with blur off.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/appearance-example.jpg"><img loading="lazy" src="assets/ash-guide/appearance-example.jpg" alt="Appearance preview with Transparency set to 35%."></a><figcaption>Appearance preview with Transparency set to 35%.</figcaption></figure>
+<p class="verify">GNOME High Contrast keeps these surfaces opaque. Check this accessibility setting if the slider seems to have no effect.</p>
+<a class="permalink" href="#ash-transparency">Link to this guide</a>
+</div>
+</details>
+<details id="shelf-pins" name="guide">
+<summary><strong>Pin apps and switch between open windows</strong><span>Read the lines under icons and select a specific window.</span></summary>
+<div class="instructions">
+<ol>
+<li>Drag an app from the launcher to the shelf. Drag the pin along the shelf and release when its neighbors slide apart.</li>
+<li>Open two windows of the same app. Hover over the icon and select a window thumbnail. Scroll through the previews if they extend past the panel.</li>
+<li>Look at the line beside the icon. The active app has a wider line. Minimize all its windows to shorten the line, then close them to leave just the pin.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/windows.jpg"><img loading="lazy" src="assets/ash-guide/windows.jpg" alt="Window preview and Activities options in Shell Settings."></a><figcaption>Window preview and Activities options in Shell Settings.</figcaption></figure>
+<p class="verify">If thumbnails are missing, turn on <strong>Shell Settings → Windows → Show Window Previews</strong>.</p>
+<a class="permalink" href="#shelf-pins">Link to this guide</a>
+</div>
+</details>
+<details id="shelf-displays" name="guide">
+<summary><strong>Use two monitors during a presentation</strong><span>Keep your controls on one screen while presenting on the other.</span></summary>
+<div class="instructions">
+<ol>
+<li>Connect both displays. Under <strong>Shell Settings → Shelf → Show Shelf On</strong>, choose <strong>All Displays</strong>. The clock and system controls stay on the primary display.</li>
+<li>Set <strong>Running Apps on Multiple Displays</strong> to <strong>This Display</strong> to see local windows, or <strong>All Displays</strong> for a shared list. Pins appear on both.</li>
+<li>Set <strong>Hide Shelf During Fullscreen</strong> to <strong>Fullscreen Display Only</strong>. Play a fullscreen video on the presentation screen and check that the other shelf remains available.</li>
+<li>To bring a remote window over, enable <strong>Show Window Previews</strong> and <strong>Show Bring to This Display Button</strong> under <strong>Windows</strong>. With all running apps visible, hover over the app and use the monitor button.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/general-example.jpg"><img loading="lazy" src="assets/ash-guide/general-example.jpg" alt="All Displays for shelf placement and Fullscreen Display Only for hiding."></a><figcaption>All Displays for shelf placement and Fullscreen Display Only for hiding.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash-guide/windows.jpg"><img loading="lazy" src="assets/ash-guide/windows.jpg" alt="The monitor button is available through window previews."></a><figcaption>The monitor button is available through window previews.</figcaption></figure>
+<p class="verify">The <strong>All Displays</strong> fullscreen option hides every shelf and pauses ASh launcher, Activities and Snap Bar shortcuts during fullscreen. Exit fullscreen to resume them.</p>
+<a class="permalink" href="#shelf-displays">Link to this guide</a>
+</div>
+</details>
+<details id="extension-icons" name="guide">
+<summary><strong>Choose which tray icons stay visible</strong><span>Keep a sync client handy and move occasional tools into overflow.</span></summary>
+<div class="instructions">
+<ol>
+<li>Start an app that publishes a tray icon. Open <strong>Shell Settings → Extension Icons</strong>.</li>
+<li>Select <strong>Show on Shelf</strong> for icons you use often. Choose <strong>Keep in Overflow</strong> for the others and open the arrow near the bell to find them.</li>
+<li>Choose <strong>Hide</strong> to remove an icon from both locations. Return to this page to show it again.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/extension-icons-example.jpg"><img loading="lazy" src="assets/ash-guide/extension-icons-example.jpg" alt="Example choices for Element, Nextcloud and Pomodoro."></a><figcaption>Example choices for Element, Nextcloud and Pomodoro.</figcaption></figure>
+<p class="verify">Hiding an icon leaves the app running. Your list depends on the apps and extensions that provide icons.</p>
+<a class="permalink" href="#extension-icons">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="ash-3" id="chapter-4">
+<h2>Windows and workspaces</h2>
+<details id="ash-activities" name="guide">
+<summary><strong>Find windows across workspaces</strong><span>Use Activities to focus on one app or reveal your desktop.</span></summary>
+<div class="instructions">
+<ol>
+<li>Press <kbd>Super+Tab</kbd> to see Activities. Select a window preview to return to it.</li>
+<li>Scroll over the Activities button on the shelf to move between workspaces. Enable <strong>Windows → Show Workspace Position</strong> to see where you are.</li>
+<li>Hold <kbd>Shift</kbd> and click a running app on the shelf to isolate its windows. Press <kbd>Esc</kbd> to leave the filtered view.</li>
+<li>Middle-click Activities to show the desktop. Middle-click again to restore the windows.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/windows.jpg"><img loading="lazy" src="assets/ash-guide/windows.jpg" alt="Activities options for workspace position, highlighting and dragging to snap."></a><figcaption>Activities options for workspace position, highlighting and dragging to snap.</figcaption></figure>
+<p class="verify">If you want to snap windows directly from the overview, enable <strong>Drag to Snap in Activities</strong> under <strong>Shell Settings → Windows</strong>.</p>
+<a class="permalink" href="#ash-activities">Link to this guide</a>
+</div>
+</details>
+<details id="snap-windows" name="guide">
+<summary><strong>Arrange and restore a window group</strong><span>Put a document beside a reference window and bring the pair back together.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open two resizable windows on the same display and workspace. Under <strong>Shell Settings → Window Snap Bar</strong>, enable <strong>Show Snap Bar</strong>, <strong>Snap Assist</strong>, <strong>Snap Groups</strong> and <strong>Resize Together</strong>.</li>
+<li>Drag the first title bar to the middle of the top edge. With a top shelf, aim for its lower edge. Keep dragging over a two-pane layout, then release over the left region.</li>
+<li>In <strong>Snap Assist</strong>, choose the other window’s thumbnail. Press <kbd>Space</kbd> to skip a region or <kbd>Esc</kbd> to finish.</li>
+<li>Drag the shared edge to resize both panes. Minimize the pair, hover over a grouped app on the shelf and choose <strong>Restore group</strong>.</li>
+</ol>
+<figure><a class="zoom" href="assets/bar.jpg"><img loading="lazy" src="assets/bar.jpg" alt="The Snap Bar highlights the destination for the first window."></a><figcaption>The Snap Bar highlights the destination for the first window.</figcaption></figure>
+<figure><a class="zoom" href="assets/assist.jpg"><img loading="lazy" src="assets/assist.jpg" alt="Snap Assist offers another open window for the empty region."></a><figcaption>Snap Assist offers another open window for the empty region.</figcaption></figure>
+<figure><a class="zoom" href="assets/group.jpg"><img loading="lazy" src="assets/group.jpg" alt="A grouped preview on the shelf restores the pair."></a><figcaption>A grouped preview on the shelf restores the pair.</figcaption></figure>
+<p class="verify"><strong>Keyboard shortcut</strong> — Focus a window and press <kbd>Super+Z</kbd>. Use <kbd>Tab</kbd> to change layouts, the arrows to select a region and <kbd>Enter</kbd> to snap.</p>
+<p><a href="#snap-layout">Build a three-pane layout →</a></p>
+<a class="permalink" href="#snap-windows">Link to this guide</a>
+</div>
+</details>
+<details id="snap-layout" name="guide">
+<summary><strong>Build a custom Snap Bar layout</strong><span>Give your main app a wide pane and stack two tools beside it.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Shell Settings → Window Snap Bar → Add Layout</strong>. Name the layout “Research”.</li>
+<li>Split the first region left and right. Drag the divider so the left pane takes about 60% of the width.</li>
+<li>Select the right pane and split it top and bottom. Adjust the divider, then choose <strong>Save</strong>. Choose <strong>Cancel</strong> to discard the draft.</li>
+<li>Enable <strong>Show on Snap Bar</strong> for Research and use the arrows to move it near the front. Focus an app and press <kbd>Super+Z</kbd> to try it.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/snap-bar.jpg"><img loading="lazy" src="assets/ash-guide/snap-bar.jpg" alt="Window Snap Bar settings with the layout order and visibility switches."></a><figcaption>Window Snap Bar settings with the layout order and visibility switches.</figcaption></figure>
+<figure><a class="zoom" href="assets/layout-editor.jpg"><img loading="lazy" src="assets/layout-editor.jpg" alt="A wide pane on the left and two stacked regions on the right."></a><figcaption>A wide pane on the left and two stacked regions on the right.</figcaption></figure>
+<p class="verify">Each region needs at least 10% of the desktop width and height. Hide a layout with its switch to keep it for later. Leave at least one layout visible to use the picker.</p>
+<a class="permalink" href="#snap-layout">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="ash-4" id="chapter-5">
+<h2>Files and notifications</h2>
+<details id="pin-files" name="guide">
+<summary><strong>Pin documents and folders to Quick Files</strong><span>Keep a project directory and its working documents together.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Quick Files</strong> on the shelf. Right-click a recent download and choose <strong>Pin</strong>, or drag a document onto the shelf button and pause until the drop target appears.</li>
+<li>Choose <strong>+ → Pin Folders…</strong>. Highlight a folder and choose <strong>Pin Selected</strong>, or open it and use <strong>Pin Current Folder</strong>.</li>
+<li>Open the pin to check it. Drag the cards into order or focus one and press <kbd>Ctrl+Up</kbd> or <kbd>Ctrl+Down</kbd>.</li>
+</ol>
+<figure><a class="zoom" href="assets/files-pin.jpg"><img loading="lazy" src="assets/files-pin.jpg" alt="Pinning a recent item from its Quick Files menu."></a><figcaption>Pinning a recent item from its Quick Files menu.</figcaption></figure>
+<figure><a class="zoom" href="assets/files-pinned.jpg"><img loading="lazy" src="assets/files-pinned.jpg" alt="The document appears under Pinned Files."></a><figcaption>The document appears under Pinned Files.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/quick.jpg"><img loading="lazy" src="assets/ash65/quick.jpg" alt="A pinned Projects folder alongside a document."></a><figcaption>A pinned Projects folder alongside a document.</figcaption></figure>
+<p class="verify"><strong>Unpin</strong> removes the shortcut and keeps the original. <strong>Move to Trash</strong> moves the file itself. Choose <strong>Undo</strong> immediately if you picked the wrong action.</p>
+<p><a href="#quick-files-settings">Customize previews and repair missing pins →</a></p>
+<a class="permalink" href="#pin-files">Link to this guide</a>
+</div>
+</details>
+<details id="quick-files-settings" name="guide">
+<summary><strong>Control previews and repair a broken pin</strong><span>Choose which downloads and screenshots appear on the shelf.</span></summary>
+<div class="instructions">
+<ol>
+<li>Under <strong>Shell Settings → Quick Files</strong>, turn on <strong>Show Quick Files</strong>. Use <strong>Shelf Preview</strong> for a stack on the button and <strong>Hover Previews</strong> for larger previews inside the menu.</li>
+<li>Choose the sections to display and set <strong>Items to Show</strong>. In Quick Files, click a section heading to collapse it or choose <strong>Show All</strong> to find more pins.</li>
+<li>If a pinned item has moved, right-click its card and choose <strong>Locate File…</strong> or <strong>Locate Folder…</strong>. Select the new location and open the repaired pin.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/quick-files.jpg"><img loading="lazy" src="assets/ash-guide/quick-files.jpg" alt="Quick Files settings for previews, Trash actions and section sizes."></a><figcaption>Quick Files settings for previews, Trash actions and section sizes.</figcaption></figure>
+<p class="verify">On a shared screen, turn off both previews and hide recent downloads and screenshots before presenting.</p>
+<a class="permalink" href="#quick-files-settings">Link to this guide</a>
+</div>
+</details>
+<details id="ash-notifications" name="guide">
+<summary><strong>Check notifications and open Quick Settings</strong><span>Read alerts, check your calendar and adjust sound or networking.</span></summary>
+<div class="instructions">
+<ol>
+<li>Select the date and time on the shelf to open notifications and the calendar. Clear read alerts to remove the unread dot on the bell.</li>
+<li>Use <strong>Shell Settings → Shelf → Show App Notification Indicators</strong> to choose whether app icons also show dots.</li>
+<li>Select the separate system status area to open <strong>Quick Settings</strong>. Adjust the volume or choose the network controls.</li>
+</ol>
+<figure><a class="zoom" href="assets/notifications-open.jpg"><img loading="lazy" src="assets/notifications-open.jpg" alt="Notifications and calendar open from the clock."></a><figcaption>Notifications and calendar open from the clock.</figcaption></figure>
+<figure><a class="zoom" href="assets/settings-open.jpg"><img loading="lazy" src="assets/settings-open.jpg" alt="Quick Settings opens from the system status area."></a><figcaption>Quick Settings opens from the system status area.</figcaption></figure>
+<p class="verify">On a multi-monitor setup, look for the clock and system controls on the primary display.</p>
+<a class="permalink" href="#ash-notifications">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="ash-5" id="chapter-6">
+<h2>Desktop and widgets</h2>
+<details id="desktop-icons" name="guide">
+<summary><strong>Arrange desktop icons and undo a sort</strong><span>Reorder files without moving them out of the Desktop folder.</span></summary>
+<div class="instructions">
+<ol>
+<li>In a Wayland session, open <strong>Shell Settings → Desktop</strong>. Enable <strong>Show Desktop Icons</strong> and choose <strong>Left</strong> or <strong>Right</strong> for <strong>Icon Alignment</strong>.</li>
+<li>Right-click the wallpaper and choose <strong>Arrange</strong>. Try <strong>By Date</strong> for newest first or <strong>By Type</strong> to put similar files together.</li>
+<li>With the desktop focused, press <kbd>Ctrl+Z</kbd> or choose <strong>Undo Arrange</strong>. You can undo up to ten arrangements. Drag individual icons only after deciding which arrangement to keep.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/desktop.jpg"><img loading="lazy" src="assets/ash-guide/desktop.jpg" alt="Desktop settings control icons and widgets independently."></a><figcaption>Desktop settings control icons and widgets independently.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/arrange-menu.jpg"><img loading="lazy" src="assets/ash65/arrange-menu.jpg" alt="The Arrange menu on the desktop."></a><figcaption>The Arrange menu on the desktop.</figcaption></figure>
+<p class="verify">Manual moves clear the undo history. If no icons appear, check your Desktop folder in Files and look on the primary display. Hiding icons leaves the files in place.</p>
+<a class="permalink" href="#desktop-icons">Link to this guide</a>
+</div>
+</details>
+<details id="widget-gallery" name="guide">
+<summary><strong>Add, hide and restore widgets</strong><span>Start with a calendar and add another copy of a favorite widget.</span></summary>
+<div class="instructions">
+<ol>
+<li>In a Wayland session, right-click the wallpaper or empty shelf and choose <strong>Manage Widgets…</strong>. Turn on <strong>Show Widgets</strong>.</li>
+<li>Search for <strong>Monthly Calendar</strong>. If it is already present, try <strong>Stickies</strong>. Choose <strong>Add</strong>, then <strong>Done</strong>.</li>
+<li>Return to the gallery to add another copy. Open <strong>On Desktop</strong> to identify and remove a specific copy.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/gallery.jpg"><img loading="lazy" src="assets/ash-guide/gallery.jpg" alt="Widget Gallery with categories, search and Add buttons."></a><figcaption>Widget Gallery with categories, search and Add buttons.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/office.jpg"><img loading="lazy" src="assets/ash65/office.jpg" alt="A desktop with several widgets arranged together."></a><figcaption>A desktop with several widgets arranged together.</figcaption></figure>
+<p class="verify"><strong>Remove</strong> hides that copy. Adding the same type can reuse its saved settings. To hide everything temporarily, turn off <strong>Show Desktop Widgets</strong> under <strong>Shell Settings → Desktop</strong>.</p>
+<p><a href="#widget-resize">Resize and lock your layout →</a></p>
+<a class="permalink" href="#widget-gallery">Link to this guide</a>
+</div>
+</details>
+<details id="widget-resize" name="guide">
+<summary><strong>Resize, move and lock widgets</strong><span>Make room for a wider card or move it to another display.</span></summary>
+<div class="instructions">
+<ol>
+<li>Drag a widget by its header to free grid cells. To change displays, keep dragging across the screen boundary and release over the highlighted cells.</li>
+<li>Right-click the widget and choose <strong>Resize Widget</strong>. Drag an edge or corner of the blue outline. Press <kbd>Enter</kbd> to save or <kbd>Esc</kbd> to cancel.</li>
+<li>Use <strong>Reset to Default Size</strong> to restore one card. When the arrangement looks right, enable <strong>Shell Settings → Desktop → Lock Widget Positions</strong>.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash65/widget-corner-preview.jpg"><img loading="lazy" src="assets/ash65/widget-corner-preview.jpg" alt="The blue outline previews a resize before you save it."></a><figcaption>The blue outline previews a resize before you save it.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash-guide/desktop.jpg"><img loading="lazy" src="assets/ash-guide/desktop.jpg" alt="Lock Widget Positions prevents accidental moves and resizing."></a><figcaption>Lock Widget Positions prevents accidental moves and resizing.</figcaption></figure>
+<p class="verify">Locking keeps the controls usable. If a widget disappears after disconnecting a display, reconnect it or free space on the primary display.</p>
+<a class="permalink" href="#widget-resize">Link to this guide</a>
+</div>
+</details>
+<details id="widget-notes" name="guide">
+<summary><strong>Plan a lesson with Stickies and Checklist</strong><span>Keep reference notes separate from tasks you can tick off.</span></summary>
+<div class="instructions">
+<ol>
+<li>Add <strong>Stickies</strong> and <strong>Checklist</strong> in Manage Widgets. Click the pencil on the note, type a lesson title and press <kbd>Enter</kbd>.</li>
+<li>Type the notes directly on the paper. Right-click to change color or choose <strong>New Stickies</strong> for a fresh note.</li>
+<li>In Checklist, enter one task per line using <kbd>Enter</kbd> to add it. Tick finished tasks or use <strong>×</strong> to remove a row.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash65/planner.jpg"><img loading="lazy" src="assets/ash65/planner.jpg" alt="A sticky note, calendar, shortcuts and checklist arranged together."></a><figcaption>A sticky note, calendar, shortcuts and checklist arranged together.</figcaption></figure>
+<p class="verify">Removing a sticky hides its saved text. Clear any text you no longer want kept before removing the note.</p>
+<a class="permalink" href="#widget-notes">Link to this guide</a>
+</div>
+</details>
+<details id="widget-focus" name="guide">
+<summary><strong>Set a focus timer</strong><span>Run a timed reading or study session.</span></summary>
+<div class="instructions">
+<ol>
+<li>Add <strong>Focus Timer</strong>. Pause any active session before changing its length.</li>
+<li>Right-click the card, open <strong>Settings…</strong> and choose a session duration. Changing it resets the timer.</li>
+<li>Start the session on the card. Pause and resume for breaks or reset to start over.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/focus-timer.jpg"><img loading="lazy" src="assets/ash-guide/focus-timer.jpg" alt="Focus Timer Settings with a 25-minute session."></a><figcaption>Focus Timer Settings with a 25-minute session.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/photos.jpg"><img loading="lazy" src="assets/ash65/photos.jpg" alt="The timer beside a checklist below a photo frame."></a><figcaption>The timer beside a checklist below a photo frame.</figcaption></figure>
+<p class="verify">The timer remembers its deadline across desktop restarts. If it finishes while hidden, the card shows completion when you display it again.</p>
+<a class="permalink" href="#widget-focus">Link to this guide</a>
+</div>
+</details>
+<details id="widget-launch" name="guide">
+<summary><strong>Create a Quick Launch card</strong><span>Put Files, a class folder and a school portal on the desktop.</span></summary>
+<div class="instructions">
+<ol>
+<li>Add <strong>Quick Launch</strong>. Choose <strong>+</strong> or right-click the card and open <strong>Settings…</strong>.</li>
+<li>Choose <strong>Application</strong> and select Files. Use <strong>Folder</strong> for a local class directory, then <strong>Website</strong> for your school’s HTTPS portal.</li>
+<li>Use the arrows to reorder shortcuts. Return to the card and open each shortcut to check its destination.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/quick-launch.jpg"><img loading="lazy" src="assets/ash-guide/quick-launch.jpg" alt="A sample shortcut list with Files, Calculator and a school portal."></a><figcaption>A sample shortcut list with Files, Calculator and a school portal.</figcaption></figure>
+<p class="verify">Use the minus button to remove an entry from the card. The original app or directory stays in place.</p>
+<a class="permalink" href="#widget-launch">Link to this guide</a>
+</div>
+</details>
+<details id="widget-photos" name="guide">
+<summary><strong>Turn a folder into a slideshow</strong><span>Rotate local images on a Photo Frame.</span></summary>
+<div class="instructions">
+<ol>
+<li>Put the images in one local folder. Number their filenames in the order you want them displayed.</li>
+<li>Add <strong>Photo Frame</strong>, right-click it and choose <strong>Settings… → Display → Slideshow</strong>.</li>
+<li>Select <strong>Choose Folder…</strong> and set <strong>Change Photo Every</strong>. Wait one interval to verify the next image.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/photo-frame.jpg"><img loading="lazy" src="assets/ash-guide/photo-frame.jpg" alt="Slideshow settings with a one-minute interval."></a><figcaption>Slideshow settings with a one-minute interval.</figcaption></figure>
+<p class="verify">Use ordinary image files directly inside the folder. The slideshow skips hidden files, symbolic links and subfolders.</p>
+<a class="permalink" href="#widget-photos">Link to this guide</a>
+</div>
+</details>
+</section>
+
+<section data-topic="ash-6" id="chapter-7">
+<h2>Dashboards and feeds</h2>
+<details id="widget-web" name="guide">
+<summary><strong>Display a website on the desktop</strong><span>Choose between a read-only dashboard and an interactive page.</span></summary>
+<div class="instructions">
+<ol>
+<li>In <strong>Manage Widgets → Productivity</strong>, add <strong>Web Widget</strong>. Right-click it, choose <strong>Settings…</strong> and enter a trusted HTTPS address.</li>
+<li>Choose <strong>Display</strong> for a dashboard you can drag anywhere. Choose <strong>Interactive</strong> to type or scroll, then drag by the title bar. Use manual refresh for forms.</li>
+<li>Keep <strong>Private</strong> on shared devices. Choose <strong>Save</strong> and check that the page loads. If embedded viewing is unavailable, try <strong>Open in Browser</strong>.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/web.jpg"><img loading="lazy" src="assets/ash-guide/web.jpg" alt="Web Widget controls for website, mode, zoom and refresh."></a><figcaption>Web Widget controls for website, mode, zoom and refresh.</figcaption></figure>
+<p class="verify">Sign out of remembered sessions before sharing a computer. Switching back to Private or removing a card can leave previously stored site data on disk.</p>
+<a class="permalink" href="#widget-web">Link to this guide</a>
+</div>
+</details>
+<details id="widget-feeds" name="guide">
+<summary><strong>Follow school announcements and news</strong><span>Connect an RSS or Atom feed and choose a news section.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Manage Widgets → News &amp; Markets</strong> and add <strong>RSS Reader</strong>.</li>
+<li>Select <strong>Add Feed…</strong>, paste the direct RSS or Atom address from the school site and choose <strong>Save</strong>. Open a headline to verify the link.</li>
+<li>For general news, add <strong>News</strong>. Right-click it and choose <strong>Settings…</strong> to pick the source and section.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/rss.jpg"><img loading="lazy" src="assets/ash-guide/rss.jpg" alt="RSS Reader accepts a direct feed address."></a><figcaption>RSS Reader accepts a direct feed address.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash-guide/news.jpg"><img loading="lazy" src="assets/ash-guide/news.jpg" alt="News settings with the World section selected."></a><figcaption>News settings with the World section selected.</figcaption></figure>
+<p class="verify">If a feed stays empty, check that the address points to the feed itself rather than the school homepage. Clear the URL in Settings to disconnect it.</p>
+<a class="permalink" href="#widget-feeds">Link to this guide</a>
+</div>
+</details>
+<details id="widget-monitor" name="guide">
+<summary><strong>Monitor storage and network activity</strong><span>Check free space and follow a specific network connection.</span></summary>
+<div class="instructions">
+<ol>
+<li>Add <strong>System Monitor</strong> and <strong>Network Monitor</strong> from the System category.</li>
+<li>Right-click System Monitor, open <strong>Settings…</strong> and select the mounted disks to track. Hover over a meter for the full path and available space.</li>
+<li>Open Network Monitor settings. Follow the primary connection or select a particular interface. Transfer a file to see which connection carries the traffic.</li>
+</ol>
+<figure><a class="zoom" href="assets/ash-guide/system-monitor.jpg"><img loading="lazy" src="assets/ash-guide/system-monitor.jpg" alt="System Monitor disk selection and optional GPU readings."></a><figcaption>System Monitor disk selection and optional GPU readings.</figcaption></figure>
+<figure><a class="zoom" href="assets/ash65/monitor.jpg"><img loading="lazy" src="assets/ash65/monitor.jpg" alt="Network and system meters side by side on the desktop."></a><figcaption>Network and system meters side by side on the desktop.</figcaption></figure>
+<p class="verify">An unplugged disk stays listed as <strong>Offline</strong>. Reconnect it or clear its selection. Scroll or enlarge the widget to see more rows.</p>
+<a class="permalink" href="#widget-monitor">Link to this guide</a>
+</div>
+</details>
+<details id="widget-import" name="guide">
+<summary><strong>Import a Widget Studio design</strong><span>Add a shared classroom widget from a local JSON file.</span></summary>
+<div class="instructions">
+<ol>
+<li>Open <strong>Manage Widgets → Developers → Import JSON</strong>. Select a trusted Widget Studio design up to 32 KiB.</li>
+<li>Check the feed addresses and button actions before accepting. A visible widget can request data, and buttons can open sites or launch installed apps.</li>
+<li>Find the design under <strong>My Widgets</strong>, add it if needed and check the desktop copy. Use <strong>Settings…</strong> with Widget Studio installed to edit the design.</li>
+</ol>
+<figure><a class="zoom" href="assets/studio/desk-published.jpg"><img loading="lazy" src="assets/studio/desk-published.jpg" alt="A Widget Studio design displayed on the ASh desktop."></a><figcaption>A Widget Studio design displayed on the ASh desktop.</figcaption></figure>
+<p class="verify">The desktop can display a shared design even when the editor is absent.</p>
+<p><a href="admin-studio.html#publish-widget">Create and publish your own design →</a></p>
+<a class="permalink" href="#widget-import">Link to this guide</a>
+</div>
+</details>
+</section>
+
 <a class="back" href="admin.html">← All product guides</a>
 </div></div>
 </main>

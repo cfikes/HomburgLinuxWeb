@@ -103,3 +103,11 @@
   .product:last-child:nth-child(6n+1) h3,.product:last-child:nth-child(6n+1) p{margin:0;grid-column:2}
   .product:last-child:nth-child(6n+1) span{grid-column:3;grid-row:1/3;margin:0}
 }
+.book[data-product="ash"] .instructions img{width:auto;max-width:100%;margin-inline:auto}
+.book .instructions,.book h1,.hub h1{overflow-wrap:anywhere}
+.book .verify a{text-decoration:underline}
+.book .verify p{margin:8px 0 0}
+@media screen and (min-width:821px){
+  .book aside{max-height:calc(100vh - 130px);overflow-y:auto}
+}
+.book .instructions code{white-space:normal;overflow-wrap:anywhere}
