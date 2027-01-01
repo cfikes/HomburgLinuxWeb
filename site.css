@@ -32,7 +32,7 @@ h1,h2,h3{font-family:Display,Arial,sans-serif;margin:0;line-height:1.1;letter-sp
 h1{font-size:clamp(50px,5.58vw,80px);line-height:1.035;margin:20px 0 23px;font-weight:800;letter-spacing:-.048em}
 h1 span,.link{color:var(--wine)}
 p{color:#52555b;margin:0}
-.copy p,#support p{font-size:clamp(17px,1.4vw,20px);max-width:470px;line-height:1.58}
+.copy p,main > #support p{font-size:clamp(17px,1.4vw,20px);max-width:470px;line-height:1.58}
 .actions{gap:14px;margin-top:34px}
 .preview{position:relative;top:12px;margin-left:3%}
 .laptop{position:relative;padding-bottom:3.1%;filter:drop-shadow(0 19px 13px #44232b26)}
@@ -66,7 +66,7 @@ h2{font-size:clamp(36px,3.4vw,50px);text-align:center;margin-bottom:36px}
 .art img{width:44%}
 .pair article+article .art{background-image:url(assets/Pulse.jpg)}
 .info{padding:6%}
-.info p,#support p{margin:16px 0}
+.info p,main > #support p{margin:16px 0}
 .link{gap:10px;margin-top:22px;font-weight:bold;width:fit-content}
 .link:hover,.row a[download]:first-of-type{text-decoration:underline}
 .gallery{gap:30px 22px;font-weight:600}
@@ -74,11 +74,11 @@ h2{font-size:clamp(36px,3.4vw,50px);text-align:center;margin-bottom:36px}
 .zoom{cursor:zoom-in}
 .zoom img{transition:.2s}
 .zoom:hover img{filter:brightness(1.07)}
-#support{background:#222327;color:white}
-#support h2{text-align:left;margin:20px 0}
-#support p{color:#eee}
-#support .product-name{color:#ff9dbb}
-#support small{color:#c9c9cf;font-size:15px;display:block;max-width:440px}
+main > #support{background:#222327;color:white}
+main > #support h2{text-align:left;margin:20px 0}
+main > #support p{color:#eee}
+main > #support .product-name{color:#ff9dbb}
+main > #support small{color:#c9c9cf;font-size:15px;display:block;max-width:440px}
 #downloads{max-width:920px}
 #downloads h2{margin-bottom:14px}
 #downloads p{text-align:center;margin-bottom:36px;color:var(--ink);font-size:18px}
@@ -106,13 +106,13 @@ nav.open{display:flex;flex-direction:column}
 .split,.features{grid-template-columns:1fr}
 .hero .split{text-align:center;padding:52px 0 36px}
 .label,.actions{justify-content:center}
-.copy p,.preview,#support .split{max-width:610px;margin:auto}
+.copy p,.preview,main > #support .split{max-width:610px;margin:auto}
 .preview{top:0;margin-top:40px;width:100%}
 h1{font-size:clamp(42px,9vw,68px)}
 .features{gap:28px;max-width:610px;padding:40px 0}
 .features article,.features article+article{padding:0;border:none;gap:20px}
-#support .product-name{justify-content:start}
-#support p,#support small{max-width:none}
+main > #support .product-name{justify-content:start}
+main > #support p,main > #support small{max-width:none}
 .gallery{grid-template-columns:1fr 1fr}
 .pair{gap:16px}
 }
@@ -130,11 +130,11 @@ p a,.credit a{color:var(--wine);text-decoration:underline;text-underline-offset:
 .intro{max-width:740px;margin:-14px auto 38px;text-align:center;font-size:19px}
 .more{width:fit-content;margin-top:26px}
 .center{margin:42px auto 0}
-#support .more{background:#fff;color:var(--wine)}
-#fleet .wrap{max-width:780px;text-align:center}
-#fleet .label{justify-content:center}
-#fleet h2{margin:14px 0}
-#fleet p{font-size:19px}
+main > #support .more{background:#fff;color:var(--wine)}
+main > #fleet .wrap{max-width:780px;text-align:center}
+main > #fleet .label{justify-content:center}
+main > #fleet h2{margin:14px 0}
+main > #fleet p{font-size:19px}
 .credit{border-top:1px solid var(--line);padding:44px 0 26px;border-bottom:1px solid var(--line)}
 .credit p,.credit small{display:block;max-width:1050px;margin-top:14px;color:#56555b}
 .detail .split{grid-template-columns:42% 53%;gap:5%}
