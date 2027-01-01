@@ -2,22 +2,22 @@
   "enabled": true,
   "enterprise": {
     "iso": {
-      "enabled": false,
-      "url": "downloads/Homburg-enterprise-offline-r7-x86_64.iso"
+      "enabled": true,
+      "url": "https://drive.google.com/file/d/162VL2Pxfc0jHypMbo8lxXscNrplDEXdE/view?usp=sharing"
     },
     "sha256": {
-      "enabled": false,
-      "url": "downloads/Homburg-enterprise-offline-r7-x86_64.iso.sha256"
+      "enabled": true,
+      "url": "https://drive.google.com/file/d/1g_E7MVwfRjddRwRn1cGUFMoCn_dOrB_R/view?usp=sharing"
     }
   },
   "pulse": {
     "iso": {
-      "enabled": false,
-      "url": "downloads/Homburg-pulse-offline-r7-x86_64.iso"
+      "enabled": true,
+      "url": "https://drive.google.com/file/d/1V5T6J74nkph128lxYJQX3R8h9kuIXdbH/view?usp=sharing"
     },
     "sha256": {
-      "enabled": false,
-      "url": "downloads/Homburg-pulse-offline-r7-x86_64.iso.sha256"
+      "enabled": true,
+      "url": "https://drive.google.com/file/d/1jhI9D6T4HukiqjfpLlLWspZq0uZa1BzY/view?usp=sharing"
     }
   },
   "studio": {
