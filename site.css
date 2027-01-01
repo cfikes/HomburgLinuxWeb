@@ -135,6 +135,12 @@ main > #fleet .wrap{max-width:780px;text-align:center}
 main > #fleet .label{justify-content:center}
 main > #fleet h2{margin:14px 0}
 main > #fleet p{font-size:19px}
+.mission{display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px;padding:34px 0;border-top:1px solid var(--line)}
+.mission>div{flex:1 1 480px;max-width:720px}
+.mission h3{margin:0 0 8px}
+.mission .sponsor{color:var(--ink);border-left:3px solid var(--wine);padding-left:18px}
+.mission strong{display:block;font:700 24px/1.3 Display,Arial,sans-serif;color:var(--wine)}
+@media(min-width:900px){.mission .sponsor{margin-left:auto}}
 .credit{border-top:1px solid var(--line);padding:44px 0 26px;border-bottom:1px solid var(--line)}
 .credit p,.credit small{display:block;max-width:1050px;margin-top:14px;color:#56555b}
 .detail .split{grid-template-columns:42% 53%;gap:5%}
@@ -425,3 +431,16 @@ button.btn:disabled{background:#e5e6e8;border-color:#d5d7db;color:#535962;cursor
   #menu{margin-left:8px}
 }
 .manual-link{text-align:center;padding:28px 5%;border-top:1px solid var(--line);font-weight:600}
+.mission .sponsor a{display:inline-block;margin-top:5px;font-size:15px;color:var(--wine);font-weight:650}
+.mission .sponsor a:hover{text-decoration:underline}
+.sponsorship .hero p{max-width:700px;margin:auto}
+.sponsor-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:6%;max-width:1050px;padding:60px 0}
+.sponsor-panels>section{padding:0}
+.sponsor-panels .label{margin-bottom:14px;justify-content:flex-start}
+.sponsor-panels .link{margin:18px 0 0}
+.sponsor-panels #contact{background:#faf5f6;border:1px solid var(--line);padding:clamp(22px,3vw,42px);border-radius:16px}
+.sponsor-panels .btn{width:fit-content;padding-inline:16px;text-align:center;margin:24px 0 10px}
+.sponsor-panels .address{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:850px){
+  .sponsor-panels{grid-template-columns:1fr;gap:32px;padding:36px 0}
+}
