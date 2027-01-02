@@ -437,6 +437,9 @@ button.btn:disabled{background:#e5e6e8;border-color:#d5d7db;color:#535962;cursor
 .sponsor-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:6%;max-width:1050px;padding:60px 0}
 .sponsor-panels>section{padding:0}
 .sponsor-panels .label{margin-bottom:14px;justify-content:flex-start}
+.sponsor-logo{display:block;width:min(100%,320px);padding:18px 24px;background:var(--ink);border-radius:12px}
+.sponsor-panels .sponsor-logo img{width:100%;height:auto}
+.sponsor-logo:hover,.sponsor-logo:focus-visible{background:var(--wine)}
 .sponsor-panels .link{margin:18px 0 0}
 .sponsor-panels #contact{background:#faf5f6;border:1px solid var(--line);padding:clamp(22px,3vw,42px);border-radius:16px}
 .sponsor-panels .btn{width:fit-content;padding-inline:16px;text-align:center;margin:24px 0 10px}
